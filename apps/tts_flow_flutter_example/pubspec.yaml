@@ -51,7 +51,7 @@ dependencies:
   dart_edge_tts:
     git:
       url: https://github.com/vonhezhou/dart_edge_tts.git
-      ref: cd02058c512e1beca5ec69eb83889304e97ea182
+      ref: 50bdd7d84bc230b545f2c04a8df3778d3d873b10
 
 dev_dependencies:
   http: ^1.6.0

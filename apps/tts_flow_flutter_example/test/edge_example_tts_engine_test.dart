@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:typed_data';
 
 import 'package:dart_edge_tts/dart_edge_tts.dart' as edge;
+import 'package:dart_edge_tts/exceptions.dart' show WebsocketCloseException;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:tts_flow_dart/tts_flow_dart.dart';
 import 'package:tts_flow_flutter_example/edge_example_tts_engine.dart';
@@ -103,6 +104,40 @@ void main() {
         await engine.dispose();
       },
     );
+  }
+
+  for (final (mode, code, reason) in [
+    ('before audio', 1002, null),
+    ('partial', 1002, null),
+    ('explicit', 1002, 'bad frame'),
+    ('different code', 1008, null),
+  ]) {
+    test('forwards SDK failure without another subscription: $mode', () async {
+      final failure = edge.TtsSynthesisException(
+        request.requestKey,
+        WebsocketCloseException(code, reason),
+      );
+      var attempts = 0;
+      final client = _FakeEdgeClient(() async* {
+        attempts++;
+        if (mode == 'partial') {
+          yield edge.TtsAudioChunk('request-1', Uint8List(1));
+        }
+        throw failure;
+      });
+      final engine = EdgeExampleTtsEngine(client: client);
+      await engine.init();
+      addTearDown(engine.dispose);
+      await expectLater(
+        engine.synthesize(request, SynthesisControl(), spec),
+        emitsError(
+          isA<TtsError>()
+              .having((e) => e.code, 'code', TtsErrorCode.networkError)
+              .having((e) => e.cause, 'cause', same(failure)),
+        ),
+      );
+      expect(attempts, 1);
+    });
   }
 
   test(
