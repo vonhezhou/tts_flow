@@ -1,131 +1,66 @@
 # tts_flow_flutter
 
-Native complete-payload decoding can be checked offline from
-`apps/tts_flow_flutter_example` with
-`flutter test integration_test/decoder_regression_test.dart -d macos`.
-It uses captured MP3 and verifies full-duration, non-silent 24/16 kHz PCM through
-`audio_decoder 0.8.1`; platform unit tests continue to exercise the converter
-boundary without native plugins.
-
-Flutter playback and optional conversion adapters for `tts_flow_dart`.
-
-`JustAudioBackend` is the low-latency playback path: when the provider and
-target platform support the negotiated encoded format (for example MP3), bytes
-are handed to `just_audio` unchanged. `Decoder` is an explicit whole-payload
-conversion output for a non-critical branch that needs PCM; it is not a
-streaming decoder and should not sit on the latency-critical playback path.
-
-## Install
-
-```sh
-flutter pub add tts_flow_dart tts_flow_flutter
-```
-
-Provider engines are separate optional packages, such as `tts_flow_mimo`
-and `tts_flow_gemini`.
-
-## Quick start
-
-This complete example uses the built-in deterministic engine. Replace it with
-an online engine in an application and keep the `SpeakerOutput` wiring.
+Flutter 3.47+ 和 Dart 3.13+。联调时将包含 AudioSequence 的 stream_audio 仓库放在 tts_flow 旁边，在工作区根目录执行 flutter pub get。当前适配包使用本地路径，暂不发布。
 
 ```dart
-import 'package:tts_flow_dart/tts_flow_dart.dart';
-import 'package:tts_flow_flutter/tts_flow_flutter.dart';
+final output = StreamAudioOutput();
+final flow = TtsFlow(engine: engine, defaultOutput: output);
+await flow.init();
+final request = flow.speak('Hello');
+final terminal = request.events.last;
+final result = await request.synthesisResult;
+final lastEvent = await terminal;
+```
 
-Future<void> main() async {
-  final flow = TtsFlow(
-    engine: SineTtsEngine(
-      engineId: 'demo-engine',
-      supportsStreaming: true,
-      chunkCount: 3,
+`result` 表示合成与写入的结果。`lastEvent.type` 为 `TtsRequestEventType.requestPlaybackCompleted` 才表示正常播完，停止和失败也会结束事件流。连续朗读时可先提交后继请求，避免每句等待前一句播放结束。output.playbackPositionEvents 提供请求进度。关闭页面时释放 Flow。暂停和恢复作用于整个播放序列，停止可以移除单个请求。
+
+默认起播水位 60 ms、恢复水位 120 ms、解码容量 500 ms。写入容量包含已提交但尚未播放的 PCM。独立 MP3、ADTS 和 Ogg Opus 请求可共享兼容的 PCM 输出。文件内的网络分块继续按顺序写入同一个请求。
+
+短句使用同格式裸 PCM 时，可以显式允许第三段提前写入。下例同时放宽合成准入和输出准入，两个开关默认都保留两段上限。提前发起的合成在用户取消时可能已经消耗额度。
+
+```dart
+final flow = TtsFlow(
+  engine: engine,
+  defaultOutput: StreamAudioOutput(prefetchThirdPcm: true),
+  config: const TtsFlowConfig(
+    synthesisAdmissionPolicy: TtsBoundedPlaybackBacklogPolicy(
+      maxOutstandingPlaybackRequests: 3,
     ),
-    defaultOutput: SpeakerOutput(backend: JustAudioBackend()),
-  );
-
-  await flow.init();
-  flow.preferredFormat = TtsAudioFormat.pcm;
-  await flow.speak('Hello from tts_flow').synthesisResult;
-  await flow.dispose();
-}
-```
-
-For a real Flutter application, see
-[`apps/tts_flow_flutter_example`](../../apps/tts_flow_flutter_example). It can
-run with a bundled fixture, MiMo, or Gemini.
-
-## Streaming playback contract
-
-`JustAudioBackend` appends finite `StreamAudioSource` segments to a source
-list. Each frozen segment must be suitable as a finite source-list input on
-the target platform; this does not require every segment to be a standalone
-audio file. Arbitrary network fragments can split frames or omit required
-container initialization and are not generally suitable for this path.
-It preserves encoded provider audio rather than decoding or packetizing
-it in Dart. A provider must therefore keep encoding parameters compatible for
-the lifetime of one response; provider-specific discontinuities belong in that
-provider adapter or in an application fallback.
-
-The original design was informed by the maintainer's prior MiMo TTS and
-edge-tts experience: provider MP3 audio fragments were observed to end at
-complete frame boundaries. Preserve those protocol-level audio boundaries
-through the adapter instead of treating HTTP reads as audio fragments. Frame
-alignment alone does not prove independent decodability; compatible parameters
-and native source-list replay still need verification. The committed MiMo MP3
-fixture passed macOS replay; edge-tts has no corresponding repository fixture
-or platform regression yet. These observations do not establish an AAC/Opus
-provider chunking contract. The current `tts_flow_mimo` adapter still exposes
-PCM; the MP3 observations and capture do not change its output contract.
-
-Keep the default `bufferEncodedAudio: false` for a verified provider/platform
-path with suitable segment boundaries. Full buffering is an explicit fallback
-for arbitrary or unknown compressed-byte boundaries when whole-response
-latency is acceptable; it is not required just because the format is compressed.
-The backend does not automatically detect which contract the input satisfies.
-
-For one compressed file arriving in arbitrary network fragments, opt into
-complete-payload playback:
-
-```dart
-final output = SpeakerOutput(
-  backend: JustAudioBackend(bufferEncodedAudio: true),
+  ),
 );
 ```
 
-This buffers MP3/AAC/Opus bytes until `finalizePlayback()`, then submits one
-finite source with the original bytes. It does not decode or re-encode audio.
-It trades first-audio latency for safe frame/container reassembly, and is not
-low-latency streaming playback. PCM keeps the normal progressive path.
-`maxBufferedEncodedBytes` limits each encoded request to 64 MiB by default;
-exceeding the limit stops that session without playing a partial prefix.
-Cancellation before finalization discards the buffered bytes.
-Full buffering cannot repair corrupt audio, incompatible encoding changes, or
-an unsupported platform format. If arbitrary compressed-byte fragmentation
-and low first-audio latency are both required, a continuous decoding/output
-path is needed; alternatively request PCM when the provider supports it.
+Linux、Windows 和新版 Android、iOS、macOS 输出支持三个边界。前两段已共享同一输出且三段均为同采样率同声道的裸 PCM 时，第三段才可提前提交。旧插件未声明容量时仍限两段。Android API 24–30 在不足设备起播门槛时仍会单独排空短段。仅启用上述选项时，混排仍按两个播放名额执行。详见[接缝验证](../../docs/stream_audio_migration.md#三段裸-pcm-提前写入)。
 
-Platform errors after audio has reached `just_audio` are exposed through
-`JustAudioBackend.playbackErrorStream` and the core request event
-`requestPlaybackFailed`. This is distinct from a completed synthesis result.
+另可独立设置 `StreamAudioOutput(prefetchDecoderAfterPcm: true)`。前两条已封口的裸 PCM 共用输出，后端支持三个边界和独立解码时，第三条压缩请求可提前解码。首块格式不同则等待原输出完成。该选项默认关闭，仍需合成策略允许三个在途请求。见[混排对照](../../docs/stream_audio_migration.md#两段裸-pcm-后提前解码)。
 
-On Linux and Windows the backend initializes `just_audio_media_kit` before
-constructing its player. Calling `JustAudioBackend.ensureInitialized()` in
-`main()` is safe but optional.
+页面关闭时等待 `flow.dispose()`，由 Flow 释放托管的输出。单独使用 `StreamAudioOutput` 时等待 `output.dispose()`。销毁会等待尚未返回的初次设备创建并清理连接，已销毁的实例不能再次初始化。暂停的订阅会保留待交付事件，恢复后才收到结束通知。页面不再使用时应取消订阅。
 
-Read the repository [JustAudioBackend guide](../../docs/just_audio_backend.md)
-before shipping: it documents source lifecycle, Android localhost/cleartext
-requirements, iOS/macOS ATS, and macOS sandbox network entitlements.
+开流、写入或封口时的非取消音频错误会让合成返回 outputWriteFailed。通过错误的 cause 查看原始 AudioException，通过请求失败事件的 outputId 定位输出。播放失败单独上报 outputPlaybackFailed。同一次设备失效可能同时影响受阻的写入和已经开始的播放。
 
-## Tests
+直接使用 StreamAudioOutput 或通过 PrioritizedOutput 主输出、MulticastOutput 分支嵌套使用时，flow.stopSession() 通过 PlaybackSessionStop 一次丢弃整个播放序列，避免为另一条也要停止的请求冻结游标和重开设备。单句跳过仍用 request.stopPlayback()，保留其余请求的播放进度。会话停止可以打断尚未确认的会话暂停和续播，清理结果以 stopSession() 为准。
 
-```sh
-flutter test
+恢复期间如果设备先返回 routeChanged，resumeSession() 会报告错误并保留会话暂停。旧请求播放失败后，可再次调用 resumeSession() 让排队请求在新输出播放，无需等待旧设备的控制回执。旧请求不会自动重播。
+
+等待输入封口或输出重连时，可用 request.stopSynthesis() 取消合成。若封口被打断且未交付产物，后继请求仍能继续。迟到的重连结果会释放，旧请求的音频不会自动重放。已取得播放凭证后使用 request.stopPlayback() 停止播放。
+
+每个输出最多同时处理两次重连，包含取消后仍在创建或释放的连接。清理失效连接期间若取消合成，后继请求可使用空余名额创建新连接，无需等待旧连接的释放回执。名额占满时，下一次重连会等待，仍可取消。最终销毁会等待仍在途的重连清理。若平台始终不返回，销毁也无法完成。
+
+输入由设备能力决定，包含 8–192 kHz 单或双声道 s16le PCM、MP3、AAC-LC ADTS 和 Ogg Opus。每个压缩请求独立解码。相邻请求输出的 PCM 采样率和声道相同，且下一段及时就绪时，共用原生输出。供给中断、输出格式变化、旧插件回退和编码器填充仍可能产生段间间隙。宿主管理音频焦点、音频会话，Linux 系统依赖见 stream_audio README。
+
+希望尽早起播时，可分别配置起播水位和解码容量。下面是 [Linux 三路混排对照](../../docs/stream_audio_migration.md#linux-短队列容量与起播水位)使用的一组参数。首批 PCM 达到 15 ms 即可起播，后续允许积累到 120 ms。实际首音还受输入到达、解码和系统输出延迟影响。若上游容易断供，可单独调高恢复水位。
+
+```dart
+import 'package:stream_audio/stream_audio.dart' show AudioBufferLimits;
+import 'package:tts_flow_flutter/tts_flow_flutter.dart';
+
+final output = StreamAudioOutput(
+  buffers: AudioBufferLimits(
+    decodedCapacity: const Duration(milliseconds: 120),
+    startupWatermark: const Duration(milliseconds: 15),
+    resumeWatermark: const Duration(milliseconds: 15),
+  ),
+);
 ```
 
-The repository's native jitter regression lives in the Flutter example and is
-run explicitly on a desktop device:
-
-```sh
-cd apps/tts_flow_flutter_example
-flutter test integration_test/just_audio_jitter_test.dart -d macos
-```
+显式 Decoder 输出仍用于完整音频转换。详见[迁移设计](../../docs/stream_audio_migration.md)和[原生回归](../../docs/playback_regression.md)。

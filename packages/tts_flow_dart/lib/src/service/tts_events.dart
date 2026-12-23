@@ -53,6 +53,8 @@ final class TtsRequestEvent implements TtsFlowEvent {
     required this.timestamp,
     this.state,
     this.chunk,
+    this.audioByteCount,
+    this.audioSequenceNumber,
     this.error,
     this.outputId,
     this.outputError,
@@ -68,7 +70,11 @@ final class TtsRequestEvent implements TtsFlowEvent {
   final String utteranceId;
   final DateTime timestamp;
   final TtsRequestState? state;
+
+  /// Only semantic chunks retain their payload. Audio bytes travel via the output.
   final TtsChunk? chunk;
+  final int? audioByteCount;
+  final int? audioSequenceNumber;
   final TtsError? error;
   final String? outputId;
   final TtsError? outputError;

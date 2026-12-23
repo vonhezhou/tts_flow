@@ -8,8 +8,8 @@ permissions:
   contents: read
 
 jobs:
-  just-audio-jitter:
-    name: JustAudio playback integration suites
+  stream-audio-jitter:
+    name: StreamAudio playback integration suites
     runs-on: macos-latest
     timeout-minutes: 20
     steps:
@@ -18,8 +18,12 @@ jobs:
         with:
           flutter-version-file: .fvmrc
           cache: true
+      - uses: ./.github/actions/stream-audio
       - run: flutter pub get
-      - run: flutter test integration_test/just_audio_jitter_test.dart -d macos
+      - run: flutter test integration_test/provider_backpressure_test.dart -d macos
+        working-directory: apps/tts_flow_flutter_example
+      - run: flutter test integration_test/stream_audio_jitter_test.dart -d macos
+        if: ${{ !cancelled() }}
         working-directory: apps/tts_flow_flutter_example
       - run: flutter test integration_test/playback_regression_test.dart -d macos
         if: ${{ !cancelled() }}

@@ -1,101 +1,123 @@
-# 原生播放控制与延迟观测
+# 原生播放回归
 
-这些测试以服务音频分片适合有限 Source 播放为前提，不处理任意压缩字节分片。
-入口为 `apps/tts_flow_flutter_example/integration_test/playback_regression_test.dart`，
-使用已入库的音频，不依赖服务凭据或网络请求。
-Windows/macOS 原生 workflow 通过 `workflow_dispatch` 手动运行，用于平台诊断。
-日常 CI 在 `packages/tts_flow_flutter/test/src/just_audio_backend_test.dart`
-注入 mock `AudioPlayer`，显式控制完成、欠载、错误事件和暂停确认，验证后端契约。
-原生套件继续验证真实解码器、系统播放时钟和平台回调。
+[默认参数业务验收与复现步骤](default_playback_acceptance.md)
 
-## 覆盖内容
-
-- PCM、MP3：合成已完成但设备仍在播放时暂停，等待原生位置连续稳定 300 ms 后，独立观察 250 ms 内漂移不超过 80 ms，再恢复并完成。
-- PCM、MP3：播放中停止，立即开始下一请求。两请求重用 `utteranceId`，
-  断言终态按 `requestKey` 隔离，被停止请求不会随后收到正常播放完成事件。
-- 长 MP3：保留 MiMo 的 137 个服务音频分片，逐一等到平台请求上一 Source 后再交付下一块，
-  确保真正发生 137 项 Source 切换。在第 34、69、104 项耗尽后分别暂停供给 700 ms，
-  验证三次恢复、唯一完成事件和 30–60 秒的总播放时长。
-
-长样本来自此前已完成的 [MiMo MP3 复测](mimo_mp3_probe_2026-10-22.md)中 `narrative`
-样本，共 448032 字节。原始分片和时序保存在 `mimo_mp3/long_continuous`；
-压力测试保留字节和顺序，但显式改变交付时序，不声称复现真实服务延迟。
-其独立分片与拼接解码的时长有差异；不把 FFmpeg 的裁剪行为当成原生播放器的定值，
-也不根据完成事件断言没有填充静音或爆音。
-
-## 延迟字段的含义
-
-测试输出 `PLAYBACK_METRICS` JSON，供后续设备与版本比较：
-
-| 字段 | 测量区间 |
-| --- | --- |
-| `requestToFirstAudioMs` | 本地 `speak()` 调用到首个音频 chunk 的请求事件。 |
-| `firstAudioToSourceReadMs` | 首个音频事件到平台首次请求 Source 字节。 |
-| `waitingToSourceReadMs` | 播放列表耗尽到后续 Source 被平台请求，包含人为供给暂停。 |
-| `newAudioToSourceReadMs` | 恢复供给的音频事件到后续 Source 被平台请求。 |
-| `sourceReadCount` | 该请求被平台读取的 Source 数量。 |
-| `playedDurationMs` | 完成事件中后端汇报的累计媒体时长。 |
-
-**首包来自离线回放，不是云服务首包延迟；Source 被读取也不等于扬声器已经出声。**
-这些事件由同一个单调时钟观测，包含 Dart 事件分发开销，不能从中推断端到端出声延迟。
-测试验证事件顺序、完整播放和恢复；输出单次观测值，不设置跨设备统一的毫秒级性能 SLA，
-也不把一次运行当成 P95 等统计结果。
-
-## 模拟器与真机如何分工
-
-模拟器适合测试控制调用、位置保持与恢复、停止后的资源清理、后续请求播放、事件归属。
-它可以作为开发和持续集成的第一道回归，不要求每次改动都使用真机。
-
-真实音频格式兼容性与系统 codec 行为仍需目标真机验证。实际出声延迟、爆音和拼接间隙，
-以及音频焦点、来电打断、后台、蓝牙/耳机切换等场景，不能由模拟器事件测试代替。
-声学结论还需要录制或捕获实际输出。当前控制测试不覆盖这些设备场景。
-
-性能验收使用目标真机的 profile/release 构建；debug 模式和模拟器数据仅用于功能诊断。
-Flutter 的[构建模式说明](https://docs.flutter.dev/testing/build-modes)与
-[性能测量指南](https://docs.flutter.dev/perf/ui-performance)也明确区分这两类环境。
-
-## 运行方式
-
-在 Flutter 示例目录执行：
+在示例目录运行下列命令。使用仓库内的本地音频，不需要服务凭证。Windows 需要可用的音频设备。
 
 ```sh
-# macOS：控制、延迟观测和长 MP3 压力回放。
+flutter test integration_test/stream_audio_jitter_test.dart -d macos
 flutter test integration_test/playback_regression_test.dart -d macos
-
-# 用 flutter devices 获取已启动模拟器的 ID，只跑四项控制回归。
-flutter test integration_test/playback_regression_test.dart -d <simulator-id> --plain-name native
-
-# 真机 profile 跑完整套件，需要宿主工程正常的签名和设备配置。
-flutter drive --driver test_driver/integration_test.dart \
-  --target integration_test/playback_regression_test.dart -d <physical-device-id> --profile
+flutter test integration_test/example_ui_test.dart -d macos
 ```
 
-iOS 示例工程使用 Flutter 生成的 Swift Package Manager 插件集成，最低部署版本为 iOS 15。
-`Flutter/ephemeral` 下的生成依赖不入库；这里没有变更 Dart 包对宿主应用的版本声明。
+## Android 离线回放的首帧
 
-## 已执行的验证（2026-10-22）
+在示例目录设置 `DEVICE` 为 Android 模拟器 ID。Gradle 8.14 使用 JDK 17。如果 Flutter 取到了 Android Studio 自带的 JDK 25，可在当前终端为 Gradle 指定本机 JDK 17。
 
-| 环境 | 结果 |
-| --- | --- |
-| macOS 原生，debug | PCM/MP3 四项控制回归通过；137 Source 长 MP3、三次欠载恢复通过。 |
-| iPhone 17，iOS 26.5 Simulator，debug | PCM/MP3 四项控制回归通过；未执行长 MP3 压力回放。 |
-| Android 模拟器、Android/iOS 真机 | 本次未验证。 |
+```sh
+export GRADLE_OPTS="-Dorg.gradle.java.home=$(/usr/libexec/java_home -v 17)"
+flutter test --no-pub -d "$DEVICE" integration_test/stream_audio_jitter_test.dart -r expanded
+flutter test --no-pub -d "$DEVICE" integration_test/playback_regression_test.dart -r expanded
+flutter test --no-pub -d "$DEVICE" integration_test/mimo_mp3_replay_test.dart -r expanded
+```
 
-macOS 长 MP3 单次观测中，首包到 Source 请求约 48.8 ms；三次欠载到重新请求约
-736.7–743.7 ms，其中包含 700 ms 人为暂停；恢复供给到请求约 4.5–9.0 ms。
-这些数值是调试构建的诊断记录，不是产品延迟承诺。
+这三组用例默认通过 [playbackTest](../apps/tts_flow_flutter_example/integration_test/support/playback_test_host.dart) 绘制空白首帧，再启动播放和计时。没有预播音频，也不改变输入到达时间。API 37 模拟器上，原先未绘制首帧的连续 Opus 分片测试出现一次等待，MiMo 单流 MP3 在启动画面下也反复耗尽。绘制首帧后，分片和合成 MP3 的 9 项测试均通过，包括 AAC 和 Opus 的 2.5 秒断供及恢复。详见[首帧时序对照](mimo_mp3_probe_2026-10-22.md#android-首帧和通道调度对照)。
 
-该压力测试还暴露并推动修复了一个时间线问题：`just_audio.durationStream` 会过滤相同值，
-仅监听时长变化会漏记相邻等时长 Source。后端现在也在 Source 索引切换时登记当前时长；
-对应单元回归验证三个 320 ms Source 汇总为 960 ms，位置偏移也连续累积。
+API 37 模拟器完整复测中，分片与抖动 33 项、播放控制 10 项、MiMo 双边界回放 2 项均通过。共用首帧入口后，单请求和逐事件请求分别耗时 55.924、52.661 秒，播放时钟仍为 55.848、52.584 秒。两组均消费 137 个音频事件共 448,032 字节，按序完成，应用层缓冲回退均为零。
 
-## CI 时序回归修复（2026-11-02）
+验证启动期播放时，单独启动测试进程并添加 `--dart-define=PLAY_BEFORE_FIRST_FRAME=true`。这个开关只影响离线测试宿主，保留原有断供断言、输入容量与超时。Android 插件调整后，原先失败的连续 Opus 和长 MP3 已在启动窗口仍存在时通过。见[未绘制首帧的复测](mimo_mp3_probe_2026-10-22.md#android-首帧前播放复测)。
 
-macOS 托管 runner 曾出现暂停位置漂移超过阈值，以及长 MP3 在第 41 项 Source 请求前超时。
-暂停测试不再假定原生位置回调会在固定 60 ms 内送达，改为有界等待位置稳定，
-保留后续位置保持、未提前完成和恢复播放断言。
-后端也处理追加下一项后才收到 `completed` 的情况：列表仍有下一项时继续播放，
-不将其误记为等待供给。单元回归覆盖追加时为 `ready`、随后收到 `completed` 的顺序。
+### API 24 长 MP3 断供
 
-本地验证：Flutter 包单元测试 30/30 通过；macOS 原生播放回归 5/5 通过，
-长 MP3 读取 137 项 Source 并完成三次欠载恢复。托管 runner 仍需后续 CI 验证。
+2026-12-22，Android API 24 default arm64，Debug，关闭宿主音频和麦克风。首次播放控制回归通过 12 项，长 MP3 第二次等待耗尽时超过 15 秒。异常为 underflow 1 超时，当时仍在 playing，位置 27.804625 秒，缓冲 500 ms。按本地录音 MPEG 帧头逐帧计数，原始事件区间 [35, 70) 和 [70, 105) 各 595 帧，24 kHz 下每帧 576 个样本，各 14.280 秒。模拟器的墙钟耗时可能超过这段时长。
+
+[断供测试](../apps/tts_flow_flutter_example/integration_test/playback_regression_test.dart)改为等待耗尽时检查播放位置，连续 5 秒没有推进即失败。保留交付 75 秒和整例 100 秒的上限。每次停止供给前检查已有的耗尽次数，最终只接受三次耗尽，每次必须有唯一一次恢复且覆盖注入的 700 ms。
+
+| 已交付事件数 | 等待耗尽的墙钟时间 | 播放位置 | 耗尽到恢复 |
+| ---: | ---: | ---: | ---: |
+| 35 | 13.178356 s | 14.065958 s | 733 ms |
+| 70 | 15.573709 s | 28.345958 s | 755 ms |
+| 105 | 15.570310 s | 42.625958 s | 736 ms |
+
+整组 13 项通过，长 MP3 播放时长 55,848 ms。第二、三段等待均超过旧期限，位置增量各 14.280 秒。本次调整只涉及测试，未修改播放器或缓冲配置。设备调度较慢的具体原因未定位，播放位置不证明物理输出无缺帧。
+
+## 提供方背压与取消
+
+在示例目录执行以下测试。原生测试播放本地 MP3 和合成静音，已纳入手动 macOS 工作流。在 Android 上沿用上文的 JDK 配置和模拟器 ID。
+
+```sh
+flutter test --no-pub test/provider_backpressure_test.dart
+flutter test --no-pub -d macos integration_test/provider_backpressure_test.dart
+flutter test --no-pub -d "$DEVICE" integration_test/provider_backpressure_test.dart -r expanded
+```
+
+- 可控 HTTP 流每个传输块含一个音频事件，阻塞首个输出写入。MiMo 为判断末块预读，首块阻塞时共读 2 份。Gemini 使用 googleai_dart 13.1.0 实测共读 5 份。恢复后 64 份按序交付，512 份取消组停止读取并释放订阅。预读量仅适用于本夹具和当前 SDK。
+- 原生回归使用真实 TtsFlow、提供方适配器、StreamAudioOutput 和 AudioSequence，仅替换 HTTP 来源。两个 10 ms 小块之后暂停播放器，继续提供每份 48,000 字节的 PCM。连续两个暂停快照的缓冲与读取计数相同。MiMo 和 Gemini 本次分别读取 7 和 9 份大块，原生缓冲均为 5,961,333 微秒，含输入环形队列和已排定 PCM。stopSession 释放响应体，无需恢复播放。后续新请求完整播放 200 ms。
+- 在两个提供方包内分别运行 `dart test`。本地回环 HTTP 服务保持超限事件未结束，两端均主动报 unsupportedFormat，新请求可复用客户端。Gemini 回归确认默认 failFast 会停止先前排队的请求。上限针对单个 SSE 事件，默认 1 MiB，错误正文处理最多 16 KiB。与离线 MP3 探针的编码队列预算独立。
+- 在 tts_flow_dart 内运行 `dart test test/m3_engine_test.dart test/m2_service_test.dart`。文件源停供和限速取消在修复前均超过 1 秒，修复后原期限内结束并释放订阅。自定义提供方仍须自行响应订阅取消。
+- 没有访问付费服务或移动真机。客户端停读不能证明代理、操作系统或服务端停止缓存。
+
+### API 24 编码输入与取消
+
+2026-12-22，[原生背压回归](../apps/tts_flow_flutter_example/integration_test/provider_backpressure_test.dart)在 Android API 24 default arm64 临时模拟器通过 3 项。MiMo 和 Gemini 的 HTTP 桩分别读取 7 和 9 份大块，两个暂停快照均为 5,961,333 微秒，恢复请求均完成 200 ms。
+
+MP3 单独用 FileTtsEngine 回放已有录音。137 个事件共 448,032 字节，按原始到达偏移交付一个连续请求。首次出现播放进度后只暂停设备，等待超过最后一块的到达偏移 8,883 ms。源读到 85 块共 273,744 字节，公开 chunks 收到写入确认的 83 块共 267,576 字节。另有一块等待写入和一块末尾判断预读。以上均为累计量，不能用来表示队列驻留字节数。
+
+调用 stopSession 后源退出，原请求为停止，读取计数保持不变。下一条使用独立短录音，完成于 2,976 ms。该回归验证编码流背压和释放，不调用 MiMo 网络接口，也不将传输块当成独立文件。尚未在其他宿主运行新增 MP3 用例。
+
+## 移动端会话与路由
+
+在示例目录设置 `DEVICE` 为 Flutter 设备 ID，运行离线 MP3 会话用例。Android 示例的 Gradle 8.14 使用 JDK 17。
+
+```sh
+flutter test --no-pub -d "$DEVICE" integration_test/playback_regression_test.dart --plain-name 'session pause' -r expanded
+```
+
+在 `packages/tts_flow_flutter` 执行 `flutter test --no-pub test/src/stream_audio_output_test.dart`。共享 PCM 连接桩模拟暂停期间的路由失效，验证当前段与预存段分别收到一次带 `routeChanged` 原因的播放失败，第三段等待显式恢复，旧设备迟到的失败事件不影响新一代播放。
+
+同一测试文件还覆盖 MP3 创建未返回时取消 startWrite，随后播放 PCM，再交付旧创建错误。macOS 示例用本地样本执行下列 5 项，覆盖 PCM、MP3、ADTS、Ogg Opus 双请求及预存时暂停、清空和重启。2026-12-21 全部通过，构建输出含 Swift 弱引用捕获与窗口未置前提示，测试命令退出 0。
+
+```sh
+flutter test --no-pub -d macos integration_test/playback_regression_test.dart --name 'prefetched|session pause' -r expanded
+```
+
+下列 6 项在 macOS Debug 通过。嵌套用例把扬声器和单独包装的 MemoryOutput 放进 MulticastOutput，再作为 PrioritizedOutput 的主输出。暂停会话后确认位置，恢复并观察到进度前进超过 100 ms 再停止会话。两条预存 MP3 各收到一次停止事件，第三条重启播放。三份内存副本逐字节匹配原始分块拼接结果。窗口未置前提示不影响测试退出码，未测物理声卡回采。
+
+```sh
+flutter test --no-pub -d macos integration_test/playback_regression_test.dart --name 'nested skip|session pause|nested session stop|stop followed immediately' -r expanded
+```
+
+两项 nested skip 分别跳过正在播放和已预存的 MP3。确认停止事件仅对应被跳过的请求，保留段和新追加段依次完成，播放时长相同且在 2600–3000 ms 内。此处比较的是播放器时钟，无法据此判断有无音频缺口。移动端模拟器可单独执行以下三项。
+
+```sh
+flutter test --no-pub -d "$DEVICE" integration_test/playback_regression_test.dart --name 'nested skip|nested session stop' -r expanded
+```
+
+原生路由注入由相邻仓库的测试宿主提供，命令见 `stream_audio/docs/VALIDATION.md`。模拟通知只覆盖应用接收事件后的处理。蓝牙连接、拔插和系统路由检测需要实物设备验证。
+
+## 回归范围
+
+- 分片回归覆盖 PCM、MP3、ADTS、Ogg Opus 的供给间隔、错误与完成事件。欠载按播放后重新进入 buffering 统计。
+- 双请求回归覆盖 PCM、MP3、ADTS、Ogg Opus 的完成顺序和每段独立时长。
+- 会话回归使用两段预存 MP3 和一条排队文本，检查暂停时的位置漂移、恢复、停止事件和重新播放。
+- 控制回归覆盖暂停保持、恢复、停止后立即换段，以及长 MP3 在三个供给间隔后的恢复。
+- PLAYBACK_METRICS 的 requestToFirstAudioMs 从请求到首块写入确认，firstAudioToPlayingMs 从首块确认到原生状态变化。两者均不能推断实际出声时刻。
+- 界面回归覆盖桌面与窄屏布局、阅读器和音源切换。
+
+macOS Debug 的长 MP3 曾在第二次断供时等待欠载超时。Apple PCM 输出修复不足 10 ms 的短尾调度后，原有三次断供和等待期限保持不变，播放时长为 55,848 ms。三次从进入 buffering 到恢复的耗时分别为 724、714、724 ms，包含每次主动停供的 700 ms。可在 stream_audio 的 pcm_sequence_test.dart 中用独立 PCM 用例复现短尾边界。
+
+单测通过可控 AudioConnection 检查背压下取消、请求归属、能力协商和播放终态。跨段缺帧、静音或重复需要额外的已知波形回采，见[迁移计划](stream_audio_migration.md)。
+
+### Apple 冻结位置和暂停续播
+
+2026-12-22，macOS 27.3 Debug 加载含[冻结与续播修正](../../stream_audio/docs/VALIDATION.md#apple-播放中冻结与暂停续播)的相邻工作树。在示例目录运行以下命令，10 项通过。构建后提示 Failed to foreground app，测试进程完整退出 0。期间另有 macOS 和 iOS 模拟器的独立原生静音长播。
+
+```sh
+flutter test --no-pub -d macos integration_test/playback_regression_test.dart --name 'prefetched|nested skip|session pause|nested session stop|stop followed immediately' -r expanded
+```
+
+覆盖四种格式的预存与独立时钟、会话暂停恢复、嵌套输出停止与重启、跳过当前或后继 MP3、停止后立即提交下一条。该回归核对上层归属与状态，逐帧内容由原生探针另行核对。
+
+同日使用更新后的[断供恢复逻辑](../../stream_audio/docs/VALIDATION.md#apple-断供后冻结位置)复测本地长 MP3。在上述命令中改用 `--name 'long MiMo MP3 stream recover from three supply gaps'`，时长 55,848 ms，三次恢复分别为 724、745、725 ms，包含每次主动停供 700 ms。应用共报告四次进入 playing。窗口置前命令返回 1，测试退出 0。这条用例检查输出时长与恢复事件，节点上的重复帧另由原生探针核对。
+
+普通暂停引入[短时渲染等待](../../stream_audio/docs/VALIDATION.md#apple-连续暂停与立即冻结)后，在 macOS 27.3 和 iOS 27.2 模拟器的 Debug 构建上复测本地夹具，使用 `--name 'session pause, resume and stop|nested session stop|native pause resumes finalized audio|native stop followed immediately'`，每端 6 项通过。覆盖预存期间的会话控制、嵌套停止与重启，以及 PCM 和 MP3 暂停续播与立即重开。另用 `--name 'nested skip'` 分别跳过当前和预存的 MP3，每端 2 项通过，保留的请求和下一条均按序完成。macOS 仍有窗口置前提示，四次测试命令均退出 0。

@@ -32,6 +32,7 @@ jobs:
         with:
           flutter-version-file: .fvmrc
           cache: true
+      - uses: ./.github/actions/stream-audio
       - run: flutter pub get
       - run: dart run tool/live_contract_check.dart
         working-directory: packages/tts_flow_mimo

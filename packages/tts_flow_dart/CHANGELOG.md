@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+- Add opt-in `TtsFlowConfig.openPcmPlaybackEarly` for fixed-format PCM on
+  idle, controllable playback outputs.
+
+- Interrupt pending file reads and rate-limit waits when `FileTtsEngine`
+  synthesis is cancelled.
+
+- Add flow-wide pause, resume and stop controls for active synthesis, queued
+  requests and prefetched playback.
+
 - Refresh `meta`, test, lint and coverage dependency constraints to the current
   workspace-compatible versions; coverage uses 1.16.
 

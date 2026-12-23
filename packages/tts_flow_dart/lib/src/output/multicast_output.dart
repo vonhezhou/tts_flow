@@ -9,6 +9,7 @@ import 'package:tts_flow_dart/src/core/tts_output.dart';
 import 'package:tts_flow_dart/src/core/tts_output_write_context.dart';
 import 'package:tts_flow_dart/src/core/tts_policy.dart';
 import 'package:tts_flow_dart/src/output/capability_intersection.dart';
+import 'package:tts_flow_dart/src/output/session_playback.dart';
 
 part 'multicast_output_playback_controls.dart';
 
@@ -25,7 +26,8 @@ enum MulticastOutputErrorPolicy {
 
 /// A TtsOutput that wraps multiple child outputs
 /// and forwards all calls to them.
-final class MulticastOutput implements TtsOutput, PlaybackControllableOutput {
+final class MulticastOutput
+    implements TtsOutput, SessionPlaybackGroup, PendingPlaybackResume {
   MulticastOutput({
     required List<TtsOutput> outputs,
     this.outputId = 'multicast-output',
@@ -89,6 +91,8 @@ final class MulticastOutput implements TtsOutput, PlaybackControllableOutput {
   final Map<String, TtsOutput> _activeOutputs = <String, TtsOutput>{};
   final Map<String, TtsError> _outputErrors = <String, TtsError>{};
   final _playbackControls = _MulticastPlaybackControls();
+  List<void Function()>? _openingEvents;
+  TtsOutput? _openingOutput;
 
   @override
   Stream<TtsOutputPlaybackCompletedEvent> get playbackCompletedEvents =>
@@ -142,11 +146,31 @@ final class MulticastOutput implements TtsOutput, PlaybackControllableOutput {
     _activeOutputs.clear();
     _outputErrors.clear();
 
+    // 子输出可能在 startWrite 内同步结束。等本请求的分支全部登记后再
+    // 处理这些终态，避免漏删已结束的分支或提前释放其他分支的播放名额。
+    final events = _openingEvents = <void Function()>[];
+    try {
+      await _startOutputs(writeContext);
+    } finally {
+      _openingEvents = null;
+      for (final deliver in events) {
+        deliver();
+      }
+    }
+  }
+
+  Future<void> _startOutputs(TtsOutputWriteContext writeContext) async {
     for (final output in _outputs) {
       try {
-        await output.startWrite(writeContext);
+        _openingOutput = output;
+        try {
+          await output.startWrite(writeContext);
+        } finally {
+          _openingOutput = null;
+        }
         _activeOutputs[output.outputId] = output;
-        if (output case final PlaybackControllableOutput playbackOutput) {
+        if (output case final PlaybackControllableOutput playbackOutput
+            when supportsPlayback<PlaybackControllableOutput>(output)) {
           _playbackControls.register(writeContext.requestKey, playbackOutput);
         }
       } catch (error) {
@@ -193,18 +217,7 @@ final class MulticastOutput implements TtsOutput, PlaybackControllableOutput {
           stage: 'writeChunk',
           outputId: entry.key,
         );
-        _outputErrors[entry.key] = converted;
-        _activeOutputs.remove(entry.key);
-        if (errorPolicy == MulticastOutputErrorPolicy.failFast) {
-          await _rollbackOutputs(
-            entries: _activeOutputs.entries.toList(),
-            requestKey: writeContext.requestKey,
-            stage: 'writeChunk',
-            failingOutputId: entry.key,
-          );
-          _clearSession();
-          throw TtsOutputFailure(outputId: entry.key, error: converted);
-        }
+        await _handleWriteFailure(entry, writeContext, converted, 'writeChunk');
       }
     }
 
@@ -223,6 +236,9 @@ final class MulticastOutput implements TtsOutput, PlaybackControllableOutput {
       try {
         final artifact = await entry.value.finishWrite();
         artifacts[entry.key] = artifact;
+        if (lostPlayback(entry.value, artifact)) {
+          _removePlaybackControl(entry.value, writeContext.requestKey);
+        }
       } catch (error) {
         final converted = _toOutputError(
           error,
@@ -230,18 +246,12 @@ final class MulticastOutput implements TtsOutput, PlaybackControllableOutput {
           stage: 'finishWrite',
           outputId: entry.key,
         );
-        _outputErrors[entry.key] = converted;
-        _activeOutputs.remove(entry.key);
-        if (errorPolicy == MulticastOutputErrorPolicy.failFast) {
-          await _rollbackOutputs(
-            entries: _activeOutputs.entries.toList(),
-            requestKey: writeContext.requestKey,
-            stage: 'finishWrite',
-            failingOutputId: entry.key,
-          );
-          _clearSession();
-          throw TtsOutputFailure(outputId: entry.key, error: converted);
-        }
+        await _handleWriteFailure(
+          entry,
+          writeContext,
+          converted,
+          'finishWrite',
+        );
       }
     }
 
@@ -264,12 +274,12 @@ final class MulticastOutput implements TtsOutput, PlaybackControllableOutput {
   @override
   Future<void> cancelWrite(SynthesisControl control) async {
     final requestKey = _writeContext?.requestKey;
+    TtsOutputFailure? firstFailure;
     final activeEntries = _activeOutputs.entries.toList();
     for (final entry in activeEntries) {
       try {
         await entry.value.cancelWrite(control);
       } catch (error) {
-        final requestKey = _writeContext?.requestKey;
         final converted = _toOutputError(
           error,
           requestKey: requestKey,
@@ -277,16 +287,21 @@ final class MulticastOutput implements TtsOutput, PlaybackControllableOutput {
           outputId: entry.key,
         );
         _outputErrors[entry.key] = converted;
-        if (errorPolicy == MulticastOutputErrorPolicy.failFast) {
-          _clearSession();
-          throw TtsOutputFailure(outputId: entry.key, error: converted);
-        }
+        // 取消时即使 failFast 也要释放其余分支，最后报告第一个错误。
+        firstFailure ??= TtsOutputFailure(
+          outputId: entry.key,
+          error: converted,
+        );
       }
     }
     if (requestKey != null) {
       _playbackControls.removeRequest(requestKey);
     }
     _clearSession();
+    if (firstFailure != null &&
+        errorPolicy == MulticastOutputErrorPolicy.failFast) {
+      throw firstFailure;
+    }
   }
 
   @override
@@ -300,6 +315,32 @@ final class MulticastOutput implements TtsOutput, PlaybackControllableOutput {
   @override
   Future<void> resumePlayback(String requestKey) =>
       _playbackControls.resume(requestKey);
+
+  @override
+  Future<void> resumePendingPlayback(String key) async {
+    if (_writeContext?.requestKey != key) return;
+    // 分支串行开流，只通知当前正在等待的分支。
+    if (_openingOutput case final PendingPlaybackResume pending) {
+      await pending.resumePendingPlayback(key);
+    }
+  }
+
+  @override
+  Future<void> stopForSession(String key, PlaybackStopBatch stop) =>
+      _playbackControls.stopForSession(key, stop);
+
+  @override
+  bool forwardsPlayback<T>(AudioArtifact? artifact) {
+    final delivered = (artifact as MulticastAudioArtifact?)?.artifacts;
+    return _outputs.any((child) {
+      final result = delivered?[child.outputId];
+      if (delivered != null && result == null) return false;
+      return supportsPlayback<T>(child, result);
+    });
+  }
+
+  @override
+  bool retainsPlayback(String key) => _playbackControls.has(key);
 
   @override
   Future<void> stopPlayback(String requestKey) =>
@@ -333,8 +374,8 @@ final class MulticastOutput implements TtsOutput, PlaybackControllableOutput {
     for (final subscription in _playbackFailedSubscriptions) {
       await subscription.cancel();
     }
-    await _playbackCompletedController.close();
-    await _playbackFailedController.close();
+    unawaited(_playbackCompletedController.close());
+    unawaited(_playbackFailedController.close());
     if (firstFailure != null &&
         errorPolicy == MulticastOutputErrorPolicy.failFast) {
       throw firstFailure;
@@ -384,16 +425,38 @@ final class MulticastOutput implements TtsOutput, PlaybackControllableOutput {
     TtsOutput source,
     TtsOutputPlaybackCompletedEvent event,
   ) {
-    _removePlaybackControl(source, event.requestKey);
-    _playbackCompletedController.add(event);
+    _forwardTerminal(
+      source,
+      event.requestKey,
+      () => _playbackCompletedController.add(event),
+    );
   }
 
   void _forwardPlaybackFailed(
     TtsOutput source,
     TtsOutputPlaybackFailedEvent event,
   ) {
-    _removePlaybackControl(source, event.requestKey);
-    _playbackFailedController.add(event);
+    _forwardTerminal(
+      source,
+      event.requestKey,
+      () => _playbackFailedController.add(event),
+    );
+  }
+
+  void _forwardTerminal(TtsOutput source, String key, void Function() send) {
+    void deliver() {
+      _removePlaybackControl(source, key);
+      send();
+    }
+
+    final events = _openingEvents;
+    if (events != null && _writeContext?.requestKey == key) {
+      // 已登记分支的终态先解除控制等待。同步开流的终态仍要在登记后再清理一次。
+      _removePlaybackControl(source, key);
+      events.add(deliver);
+    } else {
+      deliver();
+    }
   }
 
   void _removePlaybackControl(TtsOutput source, String requestKey) {
@@ -401,28 +464,62 @@ final class MulticastOutput implements TtsOutput, PlaybackControllableOutput {
         source is PlaybackControllableOutput
         ? source as PlaybackControllableOutput
         : null;
-    if (playbackControl == null) {
+    if (playbackControl == null ||
+        (playbackControl is SessionPlaybackGroup &&
+            playbackControl.retainsPlayback(requestKey))) {
       return;
     }
     _playbackControls.remove(requestKey, playbackControl);
   }
 
+  Future<void> _handleWriteFailure(
+    MapEntry<String, TtsOutput> entry,
+    TtsOutputWriteContext context,
+    TtsError error,
+    String stage,
+  ) async {
+    _outputErrors[entry.key] = error;
+    // 写入或封口失败时，该分支仍可能持有设备和写入上下文。
+    // 取消期间不再继续封口尚未交付的其他分支。
+    final abort =
+        errorPolicy == MulticastOutputErrorPolicy.failFast ||
+        (context.control?.isCanceled ?? false);
+    await _rollbackOutputs(
+      entries: abort ? _activeOutputs.entries.toList() : [entry],
+      requestKey: context.requestKey,
+      stage: stage,
+      failingOutputId: entry.key,
+    );
+    if (abort) {
+      _clearSession();
+      throw TtsOutputFailure(outputId: entry.key, error: error);
+    }
+  }
+
   Future<void> _rollbackOutputs({
     required List<MapEntry<String, TtsOutput>> entries,
-    required String? requestKey,
+    required String requestKey,
     required String stage,
     required String failingOutputId,
   }) async {
-    final rollbackControl = SynthesisControl()
-      ..cancel(
-        CancelReason.stopCurrent,
-        message:
-            'Rollback after failFast failure in $stage ($failingOutputId).',
-      );
+    final control = _writeContext?.control;
+    final rollbackControl = control != null && control.isCanceled
+        ? control
+        : (SynthesisControl()..cancel(
+            CancelReason.stopCurrent,
+            message: 'Rollback after failure in $stage ($failingOutputId).',
+          ));
 
     for (final entry in entries) {
       try {
-        await entry.value.cancelWrite(rollbackControl);
+        final output = entry.value;
+        await output.cancelWrite(rollbackControl);
+        // 已封口分支的写入上下文已释放，撤销播放只能按请求处理。
+        if (output case final PlaybackControllableOutput player) {
+          if (player.hasActivePlayback(requestKey)) {
+            await player.stopPlayback(requestKey);
+          }
+        }
       } catch (error) {
         final converted = _toOutputError(
           error,
@@ -430,9 +527,10 @@ final class MulticastOutput implements TtsOutput, PlaybackControllableOutput {
           stage: '$stage.rollback.cancelWrite',
           outputId: entry.key,
         );
-        _outputErrors[entry.key] = converted;
+        _outputErrors.putIfAbsent(entry.key, () => converted);
       } finally {
         _activeOutputs.remove(entry.key);
+        _removePlaybackControl(entry.value, requestKey);
       }
     }
   }

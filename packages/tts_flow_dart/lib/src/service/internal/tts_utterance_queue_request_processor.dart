@@ -10,6 +10,7 @@ extension _TtsUtteranceQueueRequestProcessor on TtsUtteranceQueueMixin {
 
     final control = SynthesisControl();
     state.activeControl = control;
+    state.activeSynthesis = item.synthesisResultCompleter.future;
     state.activeRequestKey = request.requestKey;
 
     emitQueueEvent(
@@ -23,6 +24,7 @@ extension _TtsUtteranceQueueRequestProcessor on TtsUtteranceQueueMixin {
       state: TtsRequestState.running,
     );
 
+    var outputWriteStarted = false;
     try {
       await ensureOutputInitialized(effectiveOutput);
       await _registerPlaybackEventListeners(
@@ -40,12 +42,19 @@ extension _TtsUtteranceQueueRequestProcessor on TtsUtteranceQueueMixin {
         );
       }
       var activeAudioSpec = audioSpec;
-      var outputWriteStarted = false;
+
+      Future<void> waitForSession() async {
+        while (!control.isCanceled && state.sessionResume != null) {
+          await Future.any<void>([
+            state.sessionResume!.future,
+            control.whenCanceled,
+          ]);
+        }
+      }
 
       Future<void> ensureOutputWriteStarted(TtsAudioSpec spec) async {
-        if (outputWriteStarted) {
-          return;
-        }
+        if (state.sessionResume != null) await waitForSession();
+        if (control.isCanceled) return;
         if (!effectiveOutput.acceptsSpec(spec)) {
           throw TtsError(
             code: TtsErrorCode.formatNegotiationFailed,
@@ -64,6 +73,7 @@ extension _TtsUtteranceQueueRequestProcessor on TtsUtteranceQueueMixin {
           TtsOutputWriteContext(
             requestKey: request.requestKey,
             audioSpec: spec,
+            control: control,
             voice: request.voice,
             options: request.options,
             params: request.params,
@@ -73,37 +83,73 @@ extension _TtsUtteranceQueueRequestProcessor on TtsUtteranceQueueMixin {
         outputWriteStarted = true;
       }
 
-      await for (final chunk in engine.synthesize(
-        request,
-        control,
-        audioSpec,
-      )) {
-        if (control.isCanceled) {
-          break;
+      AudioArtifact? artifact;
+      try {
+        // 仅空闲播放器提前开流。已有播放时不能让无数据的后继阻塞前段排空。
+        if (config.openPcmPlaybackEarly &&
+            audioSpec.format == TtsAudioFormat.pcm &&
+            outstandingPlaybackRequestCount == 0 &&
+            supportsPlayback<PlaybackControllableOutput>(effectiveOutput)) {
+          await ensureOutputWriteStarted(audioSpec);
         }
+        await for (final chunk in engine.synthesize(
+          request,
+          control,
+          audioSpec,
+        )) {
+          if (control.isCanceled) {
+            break;
+          }
 
-        if (chunk is TtsAudioChunk) {
-          if (!outputWriteStarted) {
-            await ensureOutputWriteStarted(chunk.audioSpec);
-          } else if (chunk.audioSpec != activeAudioSpec) {
-            throw TtsError(
-              code: TtsErrorCode.invalidRequest,
-              message:
-                  'Chunk audio spec changed after output writing started. '
-                  'expected: $activeAudioSpec, received: ${chunk.audioSpec}',
-              requestKey: request.requestKey,
-            );
+          if (chunk is TtsAudioChunk) {
+            if (!outputWriteStarted) {
+              await ensureOutputWriteStarted(chunk.audioSpec);
+            } else if (chunk.audioSpec != activeAudioSpec) {
+              throw TtsError(
+                code: TtsErrorCode.invalidRequest,
+                message:
+                    'Chunk audio spec changed after output writing started. '
+                    'expected: $activeAudioSpec, received: ${chunk.audioSpec}',
+                requestKey: request.requestKey,
+              );
+            }
+          }
+
+          // startWrite 等待设备期间也可能收到暂停。取消必须能独立唤醒此处。
+          if (state.sessionResume != null) await waitForSession();
+          if (control.isCanceled) break;
+          await handleSynthesizedChunk(item, request, chunk, effectiveOutput);
+          if (control.isCanceled) {
+            break;
           }
         }
-
-        await handleSynthesizedChunk(item, request, chunk, effectiveOutput);
-        if (control.isCanceled) {
-          break;
+        if (!control.isCanceled && !outputWriteStarted) {
+          await ensureOutputWriteStarted(audioSpec);
         }
+        if (!control.isCanceled) {
+          // 取消可以打断原生封口。已成功交付的文件或播放凭证则保留完成结果。
+          artifact = await effectiveOutput.finishWrite();
+          outputWriteStarted = false;
+          if (lostPlayback(effectiveOutput, artifact)) {
+            unregisterPlaybackControl(request.requestKey);
+            if (!supportsPlayback<PlaybackAwareOutput>(
+                  effectiveOutput,
+                  artifact,
+                ) &&
+                !supportsPlayback<PlaybackFailureAwareOutput>(
+                  effectiveOutput,
+                  artifact,
+                )) {
+              await _cancelPlaybackEventListenersForRequest(request.requestKey);
+            }
+          }
+        }
+      } catch (_) {
+        if (!control.isCanceled) rethrow;
       }
-
-      if (control.isCanceled) {
+      if (artifact == null) {
         if (outputWriteStarted) {
+          outputWriteStarted = false;
           await effectiveOutput.cancelWrite(control);
         }
         await _cancelPlaybackEventListenersForRequest(request.requestKey);
@@ -124,10 +170,6 @@ extension _TtsUtteranceQueueRequestProcessor on TtsUtteranceQueueMixin {
         );
         releaseRequestIdentity(request.requestKey);
       } else {
-        if (!outputWriteStarted) {
-          await ensureOutputWriteStarted(audioSpec);
-        }
-        final artifact = await effectiveOutput.finishWrite();
         emitRequestEvent(
           TtsRequestEventType.requestSynthesisCompleted,
           requestKey: request.requestKey,
@@ -149,6 +191,13 @@ extension _TtsUtteranceQueueRequestProcessor on TtsUtteranceQueueMixin {
       unawaited(item.controller.close());
       return false;
     } catch (error) {
+      if (outputWriteStarted) {
+        try {
+          await effectiveOutput.cancelWrite(control);
+        } catch (_) {
+          // 保留触发本次终止的首个错误。
+        }
+      }
       final failure = _mapRequestFailure(error, request);
       await _cancelPlaybackEventListenersForRequest(request.requestKey);
       unregisterPlaybackControl(request.requestKey);
@@ -185,6 +234,7 @@ extension _TtsUtteranceQueueRequestProcessor on TtsUtteranceQueueMixin {
       return false;
     } finally {
       state.activeControl = null;
+      state.activeSynthesis = null;
       state.activeRequestKey = null;
     }
   }
@@ -210,7 +260,11 @@ extension _TtsUtteranceQueueRequestProcessor on TtsUtteranceQueueMixin {
     }
 
     await effectiveOutput.writeChunk(chunk);
-    item.controller.add(chunk);
+    // 扬声器已经消费字节，未订阅或暂停的观察者不应留存整段音频。
+    if (!supportsPlayback<PlaybackControllableOutput>(effectiveOutput) ||
+        (item.controller.hasListener && !item.controller.isPaused)) {
+      item.controller.add(chunk);
+    }
     emitRequestEvent(
       TtsRequestEventType.requestChunkReceived,
       requestKey: request.requestKey,

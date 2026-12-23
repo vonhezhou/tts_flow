@@ -37,7 +37,9 @@ final class TtsRequestHandle {
   /// This is a single-subscription stream. It is the only audio-stream entry
   /// on this request handle. Attach one listener promptly after
   /// [TtsFlow.speak] when handing the request to an application-owned realtime
-  /// processing system.
+  /// processing system. With a controllable playback output, audio is live:
+  /// bytes produced before subscription or during listener pause are dropped.
+  /// Use an explicit file or memory output for lossless capture.
   ///
   /// This stream deliberately is not an application-level fanout API. Use
   /// [MulticastOutput] for backpressure-coupled outputs, [PrioritizedOutput]

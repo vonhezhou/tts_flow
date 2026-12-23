@@ -5,7 +5,19 @@ architecture and its public extension boundaries. It contains accumulated
 breaking changes that were previously listed under `Unreleased` while the core
 package still declared `0.1.0`.
 
-## Package versions
+## Playback changes after 0.2.0
+
+For the current checkout, place the matching `stream_audio` repository next
+to `tts_flow` and run `flutter pub get` at the workspace root. The Flutter
+adapter uses a local path and has publishing disabled. The version constraints
+below describe the original 0.2.0 release.
+
+Replace `SpeakerOutput` and `JustAudioBackend` with `StreamAudioOutput()`.
+Custom outputs implement `TtsOutput`. Subscribe to request events before
+awaiting synthesis to observe playback completion or failure. See the
+[adapter guide](../packages/tts_flow_flutter/README.md) for queue options.
+
+## Package versions for the original release
 
 Upgrade the core, Flutter adapter, and any provider adapters together:
 
@@ -16,9 +28,6 @@ dependencies:
   tts_flow_mimo: ^0.2.0   # only when used
   tts_flow_gemini: ^0.2.0 # only when used
 ```
-
-`tts_flow_flutter` is now a publishable public adapter package. It is no
-longer marked `publish_to: none`.
 
 The repository now maintains MiMo and Gemini adapters. Azure and OpenAI
 adapters have been removed from the workspace, examples, and release jobs.

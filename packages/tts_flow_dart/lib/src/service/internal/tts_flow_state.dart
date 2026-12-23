@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:tts_flow_dart/src/core/synthesis_control.dart';
 
 enum ServiceLifecycle { created, initialized, disposed }
@@ -20,6 +22,8 @@ final class TtsFlowState {
   QueueMode queueMode = QueueMode.running;
   SynthesisControl? activeControl;
   String? activeRequestKey;
+  Future<void>? activeSynthesis;
+  Completer<void>? sessionResume;
 
   bool get isInitialized => lifecycle == ServiceLifecycle.initialized;
   bool get isDisposed => lifecycle == ServiceLifecycle.disposed;
@@ -30,12 +34,17 @@ final class TtsFlowState {
     lifecycle = ServiceLifecycle.initialized;
   }
 
-  void markDisposed() {
+  void beginDispose() {
+    lifecycle = ServiceLifecycle.disposed;
+  }
+
+  void finishDispose() {
     activeControl = null;
+    sessionResume = null;
+    activeSynthesis = null;
     activeRequestKey = null;
     queueActivity = QueueActivity.idle;
     queueMode = QueueMode.running;
-    lifecycle = ServiceLifecycle.disposed;
   }
 
   bool tryEnterProcessing() {

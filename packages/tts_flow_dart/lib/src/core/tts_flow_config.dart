@@ -10,17 +10,26 @@ final class TtsFlowConfig {
       TtsAudioFormat.aac,
       TtsAudioFormat.pcm,
     ],
+    this.openPcmPlaybackEarly = false,
     this.queueFailurePolicy = TtsQueueFailurePolicy.failFast,
-    this.synthesisAdmissionPolicy = const TtsEagerSynthesisAdmissionPolicy(),
+    this.synthesisAdmissionPolicy = const TtsBoundedPlaybackBacklogPolicy(
+      maxOutstandingPlaybackRequests: 2,
+    ),
     this.activeSynthesisShutdownTimeout = const Duration(seconds: 5),
   });
+
+  /// Start an idle playback output before synthesis for fixed-format PCM.
+  /// Enable only when the engine honors the negotiated PCM descriptor and
+  /// the output starts device preparation asynchronously in startWrite.
+  /// Following requests with outstanding playback still wait for audio.
+  final bool openPcmPlaybackEarly;
 
   final List<TtsAudioFormat> preferredFormatOrder;
   final TtsQueueFailurePolicy queueFailurePolicy;
 
   /// Determines how far synthesis may run ahead of physical playback.
   ///
-  /// The default keeps the existing eager behavior: when one request's output
+  /// The default allows one request of lookahead: when one request's output
   /// write ends, the next queued request may begin even if prior audio is
   /// still playing.
   final TtsSynthesisAdmissionPolicy synthesisAdmissionPolicy;

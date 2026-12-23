@@ -10,6 +10,10 @@ final class EdgeExampleTtsEngine with TtsEngineDefaults implements TtsEngine {
     : _client = client ?? edge.EdgeTts();
 
   final edge.EdgeTts _client;
+
+  /// 记录 SDK 首个非空音频包，区分网络耗时与后续分块、解码和起播耗时。
+  void Function(String requestKey)? onFirstAudio;
+
   List<edge.Voice> _voices = const [];
   bool _disposed = false;
 
@@ -104,29 +108,15 @@ final class EdgeExampleTtsEngine with TtsEngineDefaults implements TtsEngine {
         requestKey: request.requestKey,
       );
     }
-    final events = StreamIterator(
-      _client
-          .stream(
-            edge.TtsUtterance(id: request.requestKey, text: request.text),
-            voice: voice,
-            options: edge.TtsOptions(
-              rate: request.options?.speed ?? 1,
-              volume: request.options?.volume ?? 1,
-              pitch: request.options?.pitch ?? 1,
-            ),
-          )
-          .timeout(const Duration(seconds: 30)),
+    final utterance = edge.TtsUtterance(
+      id: request.requestKey,
+      text: request.text,
     );
-    final canceled = Completer<bool>();
-    // SynthesisControl 没有通知流；轮询只负责中断等待，不改写音频到达时间。
-    final cancellation = Timer.periodic(const Duration(milliseconds: 50), (
-      timer,
-    ) {
-      if (control.isCanceled) {
-        timer.cancel();
-        canceled.complete(false);
-      }
-    });
+    final options = edge.TtsOptions(
+      rate: request.options?.speed ?? 1,
+      volume: request.options?.volume ?? 1,
+      pitch: request.options?.pitch ?? 1,
+    );
     var sequence = 0;
     Uint8List? pending;
     var completed = false;
@@ -139,15 +129,48 @@ final class EdgeExampleTtsEngine with TtsEngineDefaults implements TtsEngine {
       timestamp: DateTime.now().toUtc(),
     );
     try {
-      while (await Future.any([events.moveNext(), canceled.future])) {
-        if (control.isCanceled) return;
-        final event = events.current;
-        if (event is edge.TtsAudioChunk && event.bytes.isNotEmpty) {
-          if (pending != null) yield chunk(pending, false);
-          pending = event.bytes;
-        } else if (event is edge.TtsUtteranceCompleted) {
-          completed = true;
+      // SDK 统一管理连接复用和重试，每个请求只订阅一次。
+      final events = StreamIterator(
+        _client
+            .stream(utterance, voice: voice, options: options)
+            .timeout(const Duration(seconds: 30)),
+      );
+      Future<void>? closing;
+      Future<void> cancel() => closing ??= events.cancel();
+      control.whenCanceled.then((_) => cancel()).ignore();
+      try {
+        while (await events.moveNext()) {
+          if (control.isCanceled) return;
+          final event = events.current;
+          if (event.utteranceId != request.requestKey ||
+              completed ||
+              event is edge.TtsUtteranceCancelled) {
+            throw StateError('Unexpected Edge event');
+          }
+          if (event is edge.TtsAudioChunk && event.bytes.isNotEmpty) {
+            final bytes = event.bytes;
+            if (pending == null) {
+              onFirstAudio?.call(request.requestKey);
+              // 首包有多个 MP3 帧时立即交付前缀，保留末帧供流结束时标记。
+              final frame = Mp3FrameHeader.tryParse(bytes)?.frameLengthBytes;
+              if (frame != null &&
+                  bytes.length >= frame * 2 &&
+                  bytes.length % frame == 0) {
+                final split = bytes.length - frame;
+                pending = Uint8List.sublistView(bytes, split);
+                yield chunk(Uint8List.sublistView(bytes, 0, split), false);
+                continue;
+              }
+            } else {
+              yield chunk(pending, false);
+            }
+            pending = bytes;
+          } else if (event is edge.TtsUtteranceCompleted) {
+            completed = true;
+          }
         }
+      } finally {
+        await cancel();
       }
       if (control.isCanceled) return;
       if (!completed || pending == null) {
@@ -162,9 +185,6 @@ final class EdgeExampleTtsEngine with TtsEngineDefaults implements TtsEngine {
         requestKey: request.requestKey,
         cause: error,
       );
-    } finally {
-      cancellation.cancel();
-      await events.cancel();
     }
   }
 

@@ -109,7 +109,27 @@ abstract interface class PlaybackControllableOutput
 
   Future<void> pausePlayback(String requestKey);
   Future<void> resumePlayback(String requestKey);
+
+  /// If stopping throws after playback has already ceased, clear the
+  /// association before reporting the error. A still-active request remains
+  /// controllable so the caller can retry.
   Future<void> stopPlayback(String requestKey);
+}
+
+/// A shared playback queue can retain a session pause while [TtsOutput.startWrite]
+/// is still waiting for admission. Release that hold only for the matching
+/// pending request. Do not wait for admission or resume unrelated requests.
+abstract interface class PendingPlaybackResume {
+  Future<void> resumePendingPlayback(String requestKey);
+}
+
+/// Optional fast path for an output that can discard its entire playback queue.
+/// The owning flow has requested synthesis cancellation, but a write may still
+/// be pending. Stop must unblock it and be safe alongside [TtsOutput.cancelWrite].
+/// A single request is still skipped through [PlaybackControllableOutput.stopPlayback].
+abstract interface class PlaybackSessionStop
+    implements TtsOutput, PlaybackControllableOutput {
+  Future<void> stopAllPlayback();
 }
 
 final class TtsOutputPlaybackCompletedEvent {

@@ -14,10 +14,21 @@ The default model is `gemini-3.1-flash-tts-preview`, with prebuilt voice `Kore`.
 It uses `streamGenerateContent`, emitting **24 kHz, 16-bit, mono signed
 little-endian PCM** through `TtsFlow`. This adapter targets the Gemini 3.1
 prebuilt-voice schema; newer model IDs are not assumed wire-compatible.
-It rejects unexpected encodings, incomplete streams and abnormal finish
-reasons. Requests are not automatically retried. Header and idle HTTP chunk
-deadlines default to 45 seconds. Cancellation is checked on SDK responses;
-it does not promise immediate upstream abort during an idle response.
+Each audio part must declare `audio/L16` and `rate=24000`. When present,
+`channels` must be `1` and `codec` must be `pcm`. Conflicting declarations,
+incomplete streams and abnormal finish reasons fail with `unsupportedFormat`.
+Requests are not automatically retried. Header and idle HTTP chunk
+deadlines default to 45 seconds. Cancellation reaches the SDK while waiting
+for headers or streaming audio. This requires googleai_dart 13.1.0 or later
+within the supported major version. A custom HTTP client must honor the abort
+trigger to interrupt the underlying network operation.
+
+The constructor option `maxSseEventBytes` defaults to 1 MiB per SSE event.
+It counts UTF-8 bytes including field names and normalized line endings,
+excluding the terminating blank line. A larger event fails the request with
+`TtsErrorCode.unsupportedFormat`. Error response processing stops at 16 KiB
+and preserves HTTP status classification. These limits do not bound transport
+buffers or total process memory.
 
 ```dart
 import 'package:tts_flow_dart/tts_flow_dart.dart';
@@ -51,7 +62,7 @@ From the repository root:
 ```sh
 dart test packages/tts_flow_gemini/test
 cd apps/tts_flow_flutter_example
-flutter test integration_test/just_audio_jitter_test.dart -d macos
+flutter test integration_test/stream_audio_jitter_test.dart -d macos
 ```
 
 Tests run the actual SDK against mock HTTP streams, exercise TtsFlow WAV

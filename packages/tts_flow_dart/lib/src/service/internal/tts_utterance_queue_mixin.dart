@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:meta/meta.dart';
+import 'package:tts_flow_dart/src/core/audio_artifact.dart';
 import 'package:tts_flow_dart/src/core/audio_spec.dart';
 import 'package:tts_flow_dart/src/core/synthesis_control.dart';
 import 'package:tts_flow_dart/src/core/tts_chunk.dart';
@@ -13,6 +14,7 @@ import 'package:tts_flow_dart/src/core/tts_policy.dart';
 import 'package:tts_flow_dart/src/core/tts_request.dart';
 import 'package:tts_flow_dart/src/core/tts_synthesis_result.dart';
 import 'package:tts_flow_dart/src/core/tts_synthesis_admission_policy.dart';
+import 'package:tts_flow_dart/src/output/session_playback.dart';
 import 'package:tts_flow_dart/src/service/format_negotiator.dart';
 import 'package:tts_flow_dart/src/service/queue_scheduler.dart';
 import 'package:tts_flow_dart/src/service/tts_events.dart';
@@ -94,7 +96,7 @@ mixin TtsUtteranceQueueMixin on TtsFlowEventBus {
       while (!scheduler.isEmpty && !state.isDisposed) {
         // Pause gates only the start of the next request. An already-active
         // request continues its low-latency output path unchanged.
-        if (state.isPaused) {
+        if (state.isPaused || state.sessionResume != null) {
           break;
         }
 
@@ -132,9 +134,12 @@ mixin TtsUtteranceQueueMixin on TtsFlowEventBus {
     ];
     _playbackCompletionSubscriptions.clear();
     _playbackFailureSubscriptions.clear();
-    for (final subscription in subscriptions) {
-      await subscription.cancel();
-    }
+    // 一个输出取消监听失败时，其他输出也必须解除订阅。
+    await Future.wait(
+      subscriptions.map((subscription) async {
+        await subscription.cancel();
+      }),
+    );
   }
 
   /// Stops forwarding physical-playback terminal events for [requestKey].
@@ -154,11 +159,12 @@ mixin TtsUtteranceQueueMixin on TtsFlowEventBus {
     await _cancelPlaybackEventListenersForRequest(requestKey);
 
     final PlaybackControllableOutput? controllableOutput =
-        output is PlaybackControllableOutput
+        supportsPlayback<PlaybackControllableOutput>(output)
         ? output as PlaybackControllableOutput
         : null;
 
-    if (output case final PlaybackAwareOutput playbackAwareOutput) {
+    if (supportsPlayback<PlaybackAwareOutput>(output)) {
+      final playbackAwareOutput = output as PlaybackAwareOutput;
       final events = playbackAwareOutput.playbackCompletedEvents.where(
         (event) => event.requestKey == requestKey,
       );
@@ -173,6 +179,10 @@ mixin TtsUtteranceQueueMixin on TtsFlowEventBus {
                 playbackId: event.playbackId,
                 playedDuration: event.playedDuration,
               );
+              if (controllableOutput is SessionPlaybackGroup &&
+                  controllableOutput.retainsPlayback(requestKey)) {
+                return;
+              }
               // A matching event is the output's authoritative physical
               // terminal signal. Do not require its active-state map to have
               // been updated first: implementations may emit before clearing
@@ -188,7 +198,8 @@ mixin TtsUtteranceQueueMixin on TtsFlowEventBus {
       _playbackCompletionSubscriptions[requestKey] = subscription;
     }
 
-    if (output case final PlaybackFailureAwareOutput failureAwareOutput) {
+    if (supportsPlayback<PlaybackFailureAwareOutput>(output)) {
+      final failureAwareOutput = output as PlaybackFailureAwareOutput;
       final events = failureAwareOutput.playbackFailedEvents.where(
         (event) => event.requestKey == requestKey,
       );
@@ -205,6 +216,10 @@ mixin TtsUtteranceQueueMixin on TtsFlowEventBus {
                 playbackId: event.playbackId,
                 error: event.error,
               );
+              if (controllableOutput is SessionPlaybackGroup &&
+                  controllableOutput.retainsPlayback(requestKey)) {
+                return;
+              }
               unregisterPlaybackControl(requestKey);
               unawaited(_finishPhysicalPlayback(requestKey));
             },

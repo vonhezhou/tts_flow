@@ -51,13 +51,13 @@
 
 同一个 Flow 对同一个 `TtsOutput` 的写入严格串行：前一个请求必须完成 `finishWrite()` 或 `cancelWrite()`，下一个请求才会调用 `startWrite()`。因此 `TtsOutput` 只需维护一个活跃写入，不承担并行合成、并行写入或音频图调度。
 
-这不等同于“设备上没有任何旧音频仍在播放”。`SpeakerOutput` 等播放 Output 可以在写入结束后保留某个 request 的物理播放控制与事件关联；该能力只用于观测和控制已交给设备的音频，不承诺多个请求混播。
+这不等同于“设备上没有任何旧音频仍在播放”。`StreamAudioOutput` 等播放 Output 可以在写入结束后保留某个 request 的物理播放控制与事件关联；该能力只用于观测和控制已交给设备的音频，不承诺多个请求混播。
 
 ### 合成前瞻与播放积压
 
-默认的 `TtsEagerSynthesisAdmissionPolicy` 保持低延迟预合成：A 的
+默认的 `TtsBoundedPlaybackBacklogPolicy`（上限两个请求） 保持低延迟预合成：A 的
 `finishWrite()` 完成后，Flow 即可开始合成 B，而 A 仍可能在设备上播放。
-对于 `JustAudioBackend` 这类按顺序接收多个播放 session 的后端，B 的音频会排在
+对于 `StreamAudioOutput` 这类按顺序接收多个播放 session 的后端，B 的音频会排在
 A 后面；现代流式 TTS 通常比音频实际播放更快，这能显著降低朗读场景的段落间等待。
 
 `TtsOutput` 的串行写入约束不改变上述行为。它只保证 Flow 不会在 A 的写入尚未
@@ -69,7 +69,7 @@ A 后面；现代流式 TTS 通常比音频实际播放更快，这能显著降�
 ```dart
 final flow = TtsFlow(
   engine: engine,
-  defaultOutput: SpeakerOutput(backend: backend),
+  defaultOutput: StreamAudioOutput(),
   config: const TtsFlowConfig(
     synthesisAdmissionPolicy: TtsBoundedPlaybackBacklogPolicy(
       maxOutstandingPlaybackRequests: 2,
@@ -105,7 +105,7 @@ Output/Backend 一起使用。
 
 ```text
 在线 TTS（MP3）
-  ├─ SpeakerOutput：MP3 直通播放
+  ├─ StreamAudioOutput：MP3 直通播放
   ├─ Mp3FileOutput：MP3 原样保存
   └─ Decoder → WavFileOutput：仅这个分支解码为 PCM/WAV
 ```
@@ -120,7 +120,7 @@ Output/Backend 一起使用。
 
 ```text
 在线 TTS（MP3）
-  ├─ primary: SpeakerOutput：MP3 直通播放，参与背压
+  ├─ primary: StreamAudioOutput：MP3 直通播放，参与背压
   └─ auxiliaries: 录制 / 指标 / 应用处理：只接收旁路通知
 ```
 
@@ -166,6 +166,13 @@ Output/Backend 一起使用。
 
 队列/合成控制与物理播放控制也必须分离。队列暂停只影响后续合成请求的启动；已交给设备的音频由 `TtsRequestHandle.pausePlayback()`、`resumePlayback()` 与 `stopPlayback()` 控制。可控制播放的 Output 必须在音频提交完成后继续保留 request 到 playback 的关联，直到物理播放终止。
 
+同一 `TtsFlow` 的默认输出和请求指定输出属于同一个控制范围。需要独立暂停的播放器应使用不同的 Flow。
+
+- `pauseSession()` 暂停可控播放，阻止新请求启动和后续分片交付。已发出的网络请求或正在进行的写入可能继续，尚未打开的输出会等待恢复。
+- `resumeSession()` 恢复活动播放并解除交付等待，保留显式的 `pauseQueue()`。会话暂停时，单句句柄不能绕过会话恢复播放。
+- `stopSession()` 清空待处理请求（`queueCleared`），取消当前合成（`requested`），等待写入清理后从预存段开始停止播放。成功后可继续提交新文本。自定义引擎和输出需要响应取消信号。
+- 会话命令按调用顺序执行。某个输出失败时继续处理其余输出，向调用方报告首个错误，并保持交付暂停。可再次停止或恢复。
+
 `TtsRequestHandle.synthesisResult` 是请求合成与 Output 写入的终态结果：成功时携带 `TtsOutput.finishWrite()` 返回的 `AudioArtifact`，停止或失败时携带对应原因。它始终正常完成，避免仅播放的调用方因未监听 result 而得到未处理的 Future 错误。它不等待设备实际播完；物理播放仍通过 playback 事件和控制接口表达。
 
 每次 `speak()` 都由 Flow 生成唯一、不透明的 `requestKey`，它是 engine、chunk、output write 和物理播放路由的唯一键。调用方可传入 Android 风格的 `utteranceId`，它只用于业务关联并随 Flow 事件与请求句柄公开；该值允许重复，绝不能参与底层会话寻址。
@@ -192,4 +199,4 @@ Output/Backend 一起使用。
 如果一项设计主要服务于通用媒体编排，而不能直接改善上述目标，它通常不应进入 `tts_flow` 核心。
 
 Flutter 平台播放实现的专门约束与演进方案见
-[JustAudioBackend 设计说明](just_audio_backend.md)。
+[StreamAudioOutput 设计说明](stream_audio_migration.md)。

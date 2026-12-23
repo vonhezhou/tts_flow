@@ -71,18 +71,17 @@ final class Decoder implements TtsOutput {
   ///   If not specified, the format will be negotiated with [output].
   ///   If specified, this format will be used regardless of
   ///   [output]'s capabilities.
-  Decoder({
+  new({
     required this.outputId,
     required this.output,
     this.pcmFormat,
     this.defaultPcmFormat = const PcmDescriptor.s16Mono24KHz(),
     this.maxBufferedBytes = 64 * 1024 * 1024,
-    AudioPcmConverter converter = _convertWithPlatformAudioDecoder,
+    this._converter = _convertWithPlatformAudioDecoder,
   }) : assert(
          maxBufferedBytes == null || maxBufferedBytes > 0,
          'maxBufferedBytes must be positive or null.',
-       ),
-       _converter = converter;
+       );
 
   @override
   final String outputId;

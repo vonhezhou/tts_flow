@@ -15,6 +15,8 @@ import 'package:url_launcher/url_launcher.dart';
 import 'edge_example_tts_engine.dart';
 import 'example_source_selector.dart';
 import 'example_ui.dart';
+import 'playback_ready.dart';
+import 'provider_playback_fixture.dart';
 
 part 'tts_flow_example_page_recording_output.dart';
 part 'tts_flow_example_page_service_factory.dart';
@@ -39,7 +41,7 @@ class TtsFlowExamplePage extends StatelessWidget {
   /// Development-only key supplied with `--dart-define=GEMINI_API_KEY=...`.
   final String geminiApiKey;
 
-  /// Optional source selector: `sample`, `mimo`, `gemini`, or `edge`.
+  /// Optional source selector: `sample`, `replay`, `mimo`, `gemini`, or `edge`.
   final String ttsSource;
 
   @override
@@ -65,9 +67,11 @@ class _SpeakerPlaybackPage extends StatefulWidget {
 
 class _TtsFlowExamplePageState extends State<_SpeakerPlaybackPage> {
   final _log = Logger('TtsFlowExamplePage');
-  final JustAudioBackend _backend = JustAudioBackend();
-  final _textController = TextEditingController(
-    text: 'Hello from TtsFlow. This is playing through JustAudioBackend.',
+  final StreamAudioOutput _backend = StreamAudioOutput();
+  late final _textController = TextEditingController(
+    text: _source == ExampleTtsSource.edge
+        ? '清晨，阳光穿过窗帘，落在书桌上。一只鸟飞过窗前，停在树枝上。我翻开书。'
+        : 'Hello from TtsFlow. This is playing through StreamAudioOutput.',
   );
   final _eventLog = <String>[];
 
@@ -75,19 +79,15 @@ class _TtsFlowExamplePageState extends State<_SpeakerPlaybackPage> {
   StreamSubscription<TtsQueueEvent>? _queueSub;
   StreamSubscription<TtsRequestEvent>? _requestSub;
   StreamSubscription<TtsPlaybackPositionEvent>? _playbackPosSub;
-  StreamSubscription<Duration>? _playerPosSub;
-  StreamSubscription<Duration?>? _playerDurationSub;
 
   var _isReady = false;
   var _isBusy = false;
-  var _isPaused = false;
+  bool get _isPaused => _service?.isSessionPaused ?? false;
   var _requestCounter = 0;
-  TtsRequestHandle? _playbackRequest;
+  String? _latestRequest;
   var _status = 'Initializing TtsFlow...';
 
   Duration _backendPos = Duration.zero;
-  Duration _playerPos = Duration.zero;
-  Duration _playerDuration = Duration.zero;
   String? _outputDirPath;
   String? _outputAudioPath;
   List<TtsVoice> _voices = const <TtsVoice>[];
@@ -109,6 +109,7 @@ class _TtsFlowExamplePageState extends State<_SpeakerPlaybackPage> {
       ExampleTtsSource.gemini => 'Google Gemini Flash TTS (live)',
       ExampleTtsSource.mimo => 'Xiaomi MiMo V2.5 TTS (live)',
       ExampleTtsSource.edge => 'Edge TTS (experimental)',
+      ExampleTtsSource.replay => 'recorded Edge MP3',
       ExampleTtsSource.sample => 'Bundled WAV sample',
     };
   }
@@ -126,8 +127,6 @@ class _TtsFlowExamplePageState extends State<_SpeakerPlaybackPage> {
     unawaited(_queueSub?.cancel());
     unawaited(_requestSub?.cancel());
     unawaited(_playbackPosSub?.cancel());
-    unawaited(_playerPosSub?.cancel());
-    unawaited(_playerDurationSub?.cancel());
     unawaited(_releaseResources(_service));
     _textController.dispose();
     super.dispose();
@@ -162,7 +161,7 @@ class _TtsFlowExamplePageState extends State<_SpeakerPlaybackPage> {
         await _releaseResources(service);
         return;
       }
-      service.preferredFormat = _source == ExampleTtsSource.edge
+      service.preferredFormat = _source.usesMp3
           ? TtsAudioFormat.mp3
           : TtsAudioFormat.pcm;
 
@@ -198,39 +197,21 @@ class _TtsFlowExamplePageState extends State<_SpeakerPlaybackPage> {
           _backendPos = event.position;
         });
       });
-      _playerPosSub = _backend.player.positionStream.listen((event) {
-        if (!mounted) {
-          return;
-        }
-        setState(() {
-          _playerPos = event;
-          if (_playerDuration < event) {
-            _playerDuration = event;
-          }
-        });
-      });
-      _playerDurationSub = _backend.player.durationStream.listen((event) {
-        if (!mounted || event == null) {
-          return;
-        }
-        setState(() {
-          _playerDuration = event;
-        });
-      });
-
       if (!mounted) {
         await _releaseResources(service);
         return;
       }
 
+      PlaybackReady(service, _backend).dispatch(context);
       _log.info('TtsFlow initialized successfully.');
       setState(() {
         _service = service;
         _isReady = true;
         _voices = voices;
         _selectedVoiceId = selectedVoiceId;
-        _status =
-            'Ready using $_engineLabel. Tap "Speak" to play it through the device speaker.';
+        _status = _source == ExampleTtsSource.replay
+            ? 'Ready to play the recorded Edge MP3.'
+            : 'Ready using $_engineLabel. Tap "Speak" to play it through the device speaker.';
       });
     } catch (error, stackTrace) {
       _log.severe('Failed to initialize TtsFlow.', error, stackTrace);
@@ -254,19 +235,25 @@ class _TtsFlowExamplePageState extends State<_SpeakerPlaybackPage> {
   }
 
   void _onRequestEvent(TtsRequestEvent event) {
+    // 合成封口后仍有设备缓冲，旧请求的回执也可能晚于下一次点击。
+    if (mounted && event.requestKey == _latestRequest) {
+      final message = switch (event.type) {
+        TtsRequestEventType.requestPlaybackCompleted => 'Playback completed.',
+        TtsRequestEventType.requestPlaybackFailed => 'Playback failed.',
+        TtsRequestEventType.requestSynthesisFailed => 'Synthesis failed.',
+        _ => null,
+      };
+      if (message != null) {
+        _latestRequest = null;
+        _status = message;
+      }
+    }
     _log.fine(
       'request event type=${event.type.name} req=${event.requestKey} playback=${event.playbackId ?? '-'}',
     );
     _pushEvent(
       'request ${event.type.name} req=${event.requestKey} playback=${event.playbackId ?? '-'}',
     );
-    if (event.requestKey == _playbackRequest?.requestKey &&
-        (event.type == TtsRequestEventType.requestPlaybackCompleted ||
-            event.type == TtsRequestEventType.requestPlaybackFailed ||
-            event.type == TtsRequestEventType.requestPlaybackStopped ||
-            event.type == TtsRequestEventType.requestSynthesisStopped)) {
-      _playbackRequest = null;
-    }
   }
 
   Future<void> _speak() async {
@@ -282,30 +269,22 @@ class _TtsFlowExamplePageState extends State<_SpeakerPlaybackPage> {
     });
 
     final utteranceId = 'flutter-example-${++_requestCounter}';
-    final request = service.speak(text, utteranceId: utteranceId);
-    _playbackRequest = request;
-    _log.info(
-      'Starting speech request ${request.requestKey} with ${text.length} chars.',
-    );
-
     try {
-      final chunks = await request.chunks.toList();
-      if (!mounted) {
-        return;
-      }
+      final request = service.speak(text, utteranceId: utteranceId);
+      _latestRequest = request.requestKey;
       _log.info(
-        'Finished request ${request.requestKey} with ${chunks.length} chunks.',
+        'Starting speech request ${request.requestKey} with ${text.length} chars.',
       );
-      setState(() {
-        _status =
-            'Finished request ${request.requestKey}. Engine emitted ${chunks.length} chunks.';
-      });
+
+      final result = await request.synthesisResult;
+      if (!mounted || _latestRequest != request.requestKey) return;
+      if (result is TtsSynthesisCompletedResult && !_isPaused) {
+        setState(
+          () => _status = 'Audio received. Waiting for playback to finish.',
+        );
+      }
     } catch (error, stackTrace) {
-      _log.severe(
-        'Speak failed for request ${request.requestKey}.',
-        error,
-        stackTrace,
-      );
+      _log.severe('Speak failed for $utteranceId.', error, stackTrace);
       if (!mounted) {
         return;
       }
@@ -321,66 +300,29 @@ class _TtsFlowExamplePageState extends State<_SpeakerPlaybackPage> {
     }
   }
 
-  Future<void> _stopCurrent() async {
+  Future<void> _stopSession() =>
+      _controlSession((flow) => flow.stopSession(), 'Session stopped.');
+
+  Future<void> _pausePlayback() =>
+      _controlSession((flow) => flow.pauseSession(), 'Playback paused.');
+
+  Future<void> _resumePlayback() =>
+      _controlSession((flow) => flow.resumeSession(), 'Playback resumed.');
+
+  Future<void> _controlSession(
+    Future<void> Function(TtsFlow) command,
+    String success,
+  ) async {
     final service = _service;
-    if (!_isReady || service == null) {
-      return;
+    if (!_isReady || service == null) return;
+    var message = success;
+    try {
+      await command(service);
+    } catch (error) {
+      message = 'Playback control failed: $error';
     }
-    _log.info('Stopping current request.');
-    final request = _playbackRequest;
-    // 先取消生产，避免关闭播放器期间仍有新分片写入已停止的输出。
-    await request?.stopSynthesis();
-    if (request?.hasActivePlayback ?? false) {
-      await request!.stopPlayback();
-    }
-    if (!mounted) {
-      return;
-    }
-    setState(() {
-      _status = 'Current request stopped.';
-      _isBusy = false;
-      _isPaused = false;
-    });
-  }
-
-  Future<void> _pausePlayback() async {
-    if (!_isReady) {
-      return;
-    }
-
-    final service = _service;
-    final request = _playbackRequest;
-    if (service == null || request == null || !request.hasActivePlayback) {
-      return;
-    }
-    await request.pausePlayback();
-    if (!mounted) {
-      return;
-    }
-    setState(() {
-      _isPaused = true;
-      _status = 'Playback paused.';
-    });
-  }
-
-  Future<void> _resumePlayback() async {
-    if (!_isReady) {
-      return;
-    }
-
-    final service = _service;
-    final request = _playbackRequest;
-    if (service == null || request == null || !request.hasActivePlayback) {
-      return;
-    }
-    await request.resumePlayback();
-    if (!mounted) {
-      return;
-    }
-    setState(() {
-      _isPaused = false;
-      _status = 'Playback resumed.';
-    });
+    if (!mounted || service != _service) return;
+    setState(() => _status = message);
   }
 
   Future<void> _openTempOutputDir() async {
@@ -484,17 +426,18 @@ class _TtsFlowExamplePageState extends State<_SpeakerPlaybackPage> {
         children: [
           _SourceNotice(source: _source),
           const SizedBox(height: 20),
-          TextField(
-            controller: _textController,
-            minLines: 6,
-            maxLines: 9,
-            style: theme.textTheme.bodyLarge?.copyWith(height: 1.7),
-            decoration: const InputDecoration(
-              labelText: 'Text to synthesize',
-              alignLabelWithHint: true,
-              hintText: 'Write something you would like to hear…',
+          if (_source != ExampleTtsSource.replay)
+            TextField(
+              controller: _textController,
+              minLines: 6,
+              maxLines: 9,
+              style: theme.textTheme.bodyLarge?.copyWith(height: 1.7),
+              decoration: const InputDecoration(
+                labelText: 'Text to synthesize',
+                alignLabelWithHint: true,
+                hintText: 'Write something you would like to hear…',
+              ),
             ),
-          ),
           const SizedBox(height: 20),
           Wrap(
             spacing: 10,
@@ -503,7 +446,11 @@ class _TtsFlowExamplePageState extends State<_SpeakerPlaybackPage> {
               FilledButton.icon(
                 onPressed: (_isReady && !_isBusy) ? _speak : null,
                 icon: const Icon(Icons.volume_up_rounded, size: 20),
-                label: const Text('Speak'),
+                label: Text(
+                  _source == ExampleTtsSource.replay
+                      ? 'Play recording'
+                      : 'Speak',
+                ),
               ),
               OutlinedButton.icon(
                 onPressed: _isReady
@@ -516,9 +463,9 @@ class _TtsFlowExamplePageState extends State<_SpeakerPlaybackPage> {
                 label: Text(_isPaused ? 'Resume' : 'Pause'),
               ),
               OutlinedButton.icon(
-                onPressed: _isReady ? _stopCurrent : null,
+                onPressed: _isReady ? _stopSession : null,
                 icon: const Icon(Icons.stop_rounded, size: 20),
-                label: const Text('Stop Current'),
+                label: const Text('Stop Session'),
               ),
             ],
           ),
@@ -581,15 +528,11 @@ class _TtsFlowExamplePageState extends State<_SpeakerPlaybackPage> {
       child: Column(
         children: [
           _PlaybackTimeline(
-            label: 'PlaybackTimelineReporter',
+            label: 'Played / buffered through',
             position: _backendPos,
-            duration: _playerDuration,
-          ),
-          const SizedBox(height: 24),
-          _PlaybackTimeline(
-            label: 'just_audio player.positionStream',
-            position: _playerPos,
-            duration: _playerDuration,
+            duration:
+                _backendPos +
+                (_backend.currentSnapshot?.buffered ?? Duration.zero),
           ),
         ],
       ),

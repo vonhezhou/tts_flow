@@ -1,6 +1,6 @@
 # Provider playback fixtures
 
-`JustAudioBackend` must be regression-tested with captured provider output as
+`StreamAudioOutput` must be regression-tested with captured provider output as
 well as the deterministic WAV fixture. This document is the contract for
 adding those samples without committing credentials, user text, or user audio.
 
@@ -118,7 +118,7 @@ before playback; it does not exercise native decoder failure.
 
 The asset unit test checks loading, matching audio, the derived timing, and
 invalid metadata rejection. The captured samples are also included in
-`integration_test/just_audio_jitter_test.dart` for explicit native replay.
+`integration_test/stream_audio_jitter_test.dart` for explicit native replay.
 Verified on macOS on 2026-10-20: continuous playback completes without waiting;
 jitter emits waiting, recovers, and completes once; neither emits playback
 failure. Other native platforms have not been verified with these samples.
@@ -127,7 +127,7 @@ failure. Other native platforms have not been verified with these samples.
 
 `tts_flow_gemini` uses `googleai_dart` to decode Gemini 3.1 Flash TTS streams.
 The native regression includes a simulated Gemini SSE response containing the
-existing MiMo PCM fixture, verifying SDK → adapter → TtsFlow → JustAudio
+existing MiMo PCM fixture, verifying SDK → adapter → TtsFlow → StreamAudioOutput
 playback offline. This mock transport case remains distinct from the real
 Gemini provider capture described below.
 The SDK mock transport playback was verified on macOS on 2026-10-21:
@@ -243,10 +243,18 @@ playback failure and no completion. Other platforms remain unverified.
 `narrative` capture documented in the [MiMo MP3 recheck](mimo_mp3_probe_2026-10-22.md).
 Its bytes are unchanged and its original offsets span 8883 ms. The separate
 [native control and latency regression](playback_regression.md) uses those
-same fragments with an explicitly Source-gated stress schedule and three
-supply pauses. This is a playback stress case, not measured provider latency.
+same fragments with three supply pauses gated by native buffering events. This is a playback stress case, not measured provider latency.
 The long case passed macOS native replay; its completion and duration events
 do not certify acoustic continuity or identical trimming across decoders.
+
+Run the offline comparison in the example directory with
+`flutter test --no-pub -d macos integration_test/mimo_mp3_replay_test.dart -r expanded`.
+Both cases use the recorded arrival offsets as the earliest delivery times.
+One case feeds a single MP3 decoder. The other treats each captured event
+as a separate request with its own decoder. Playback backpressure can delay
+delivery. See the [capture report](mimo_mp3_probe_2026-10-22.md) for results.
+Only use per-event replay for independently decodable files. Arbitrary
+network fragments may split a frame or require earlier decoder state.
 
 The committed fixtures now cover PCM, MP3, AAC (ADTS), and Opus (Ogg).
 AAC/Opus are explicitly **locally transcoded derivatives**, not native provider
@@ -306,6 +314,12 @@ encoded and self-contained (including OpusHead/Tags for each Ogg file). This
 covers delayed playlist supply, **not arbitrary network fragmentation of one
 Ogg bitstream**. Provider-native AAC/Opus streaming acceptance remains untested.
 
+The stream_audio replay issues one request per file in these two playlists.
+Both requests use the manifest's original arrival clock. The Ogg segments
+must play for 1000 ms and 1720 ms respectively. The ADTS checks allow for
+AAC encoder padding. The single-file fragmentation tests below separately
+check underflow attribution and recovery during a 2500 ms supply gap.
+
 All nine compressed cases passed native macOS replay on 2026-10-22: valid
 samples complete once with no playback failure; deliberate supply gaps emit
 attributed waiting and recover; corrupt samples emit one failure and no
@@ -324,7 +338,7 @@ where provider audio fragments were aligned to complete MP3 frames. That
 experience motivated the default finite-source playback design. It is not a
 universal provider guarantee: the Edge sample above now has a repository fixture
 and native playback regression, while native AAC/Opus provider chunk boundaries
-remain unverified. See the [backend boundary and mode-selection guide](just_audio_backend.md)
+remain unverified. See the [backend boundary and mode-selection guide](stream_audio_migration.md)
 for the distinction between transport reads, provider audio fragments, and
 finite playback sources. Frame alignment still requires platform validation;
 it alone does not prove that every fragment is independently decodable.
@@ -337,6 +351,8 @@ header/lacing/packet data; chunks are not independent audio files. A second
 schedule adds 2500 ms to chunks starting in the latter half of the same file.
 The asset regression checks byte-for-byte reconstruction and timing. No new
 binary fixtures or speech sources are added for these cases.
+
+### Historical results for the retired player
 
 The native regression revealed that the default finite-segment playback path
 cannot accept these arbitrary boundaries: freezing an incomplete segment can

@@ -3,6 +3,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 enum ExampleTtsSource {
   sample('Bundled WAV'),
+  replay('Edge MP3 (offline)'),
   mimo('MiMo'),
   gemini('Gemini'),
   edge('Edge (experimental)');
@@ -10,6 +11,7 @@ enum ExampleTtsSource {
   const ExampleTtsSource(this.label);
   final String label;
 
+  bool get usesMp3 => this == edge || this == replay;
   bool get needsApiKey => this == mimo || this == gemini;
   String get preferenceKey => 'tts_flow_example.${name}_api_key';
 }
@@ -223,9 +225,9 @@ class _ExampleSourceSelectorState extends State<ExampleSourceSelector> {
                                   _environmentKey(source).isNotEmpty
                                       ? 'Key from environment'
                                       : 'API Key',
-                                  style: Theme.of(
-                                    context,
-                                  ).textTheme.labelMedium,
+                                  style: Theme.of(context)
+                                      .textTheme
+                                      .labelMedium,
                                 ),
                               ),
                           ],

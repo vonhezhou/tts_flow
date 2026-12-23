@@ -7,15 +7,207 @@ import 'package:integration_test/integration_test.dart';
 import 'package:tts_flow_dart/tts_flow_dart.dart';
 import 'package:tts_flow_flutter/tts_flow_flutter.dart';
 
-import 'support/native_test_audio.dart';
-import 'support/provider_playback_fixture.dart';
+import 'support/playback_test_host.dart';
+import 'package:tts_flow_flutter_example/provider_playback_fixture.dart';
 
 void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
-  configureNativeTestAudio();
+
+  playbackTest(
+    'prefetched PCM requests finish in order with independent clocks',
+    () async {
+      final fixture = await _load('mimo');
+      final probe = _PlaybackProbe(ProviderPlaybackFixtureEngine(fixture));
+      addTearDown(probe.dispose);
+      await probe.flow.init();
+      final first = probe.speak();
+      final next = probe.speak();
+      await probe.waitForCompletion(next);
+      final completions = probe.events.where(
+        (event) => event.type == TtsRequestEventType.requestPlaybackCompleted,
+      );
+      expect(completions.map((event) => event.requestKey), [
+        first.requestKey,
+        next.requestKey,
+      ]);
+      final byteCount = fixture.chunks.fold<int>(
+        0,
+        (sum, chunk) => sum + chunk.bytes.length,
+      );
+      for (final event in completions) {
+        expect(
+          event.playedDuration?.inMilliseconds,
+          closeTo(byteCount / 48, 2),
+        );
+      }
+    },
+  );
+
+  playbackTest(
+    'session pause, resume and stop cover prefetch and allow restart',
+    () async {
+      final fixture = await _load('mimo_mp3');
+      final probe = _PlaybackProbe(ProviderPlaybackFixtureEngine(fixture));
+      addTearDown(probe.dispose);
+      await probe.flow.init();
+      final first = probe.speak();
+      final next = probe.speak();
+      final queued = probe.speak();
+      await next.synthesisResult;
+      await probe.waitForProgress();
+      expect(first.hasActivePlayback && next.hasActivePlayback, isTrue);
+      await probe.flow.pauseSession();
+      final pausedAt = await probe.waitForPausedPosition();
+      await Future<void>.delayed(const Duration(milliseconds: 250));
+      expect(
+        (probe.position - pausedAt).abs().inMilliseconds,
+        lessThanOrEqualTo(80),
+      );
+      await probe.flow.resumeSession();
+      await _until(
+        () => probe.position > pausedAt + const Duration(milliseconds: 100),
+        'session resumes the current request',
+      );
+      await probe.flow.stopSession();
+      expect(first.hasActivePlayback || next.hasActivePlayback, isFalse);
+      expect(await queued.synthesisResult, isA<TtsSynthesisStoppedResult>());
+      await probe.waitForCompletion(probe.speak());
+      for (final request in [first, next]) {
+        expect(
+          probe.eventsOf(request, TtsRequestEventType.requestPlaybackStopped),
+          hasLength(1),
+        );
+        expect(
+          probe.eventsOf(request, TtsRequestEventType.requestPlaybackCompleted),
+          isEmpty,
+        );
+      }
+      expect(probe.failures, isEmpty);
+    },
+  );
+
+  playbackTest(
+    'nested session stop preserves MP3 copies and restarts',
+    () async {
+      final fixture = await _load('mimo_mp3');
+      final probe = _PlaybackProbe(
+        ProviderPlaybackFixtureEngine(fixture),
+        wrap: _withCopy,
+      );
+      addTearDown(probe.dispose);
+      await probe.flow.init();
+      final first = probe.speak();
+      final next = probe.speak();
+      await next.synthesisResult;
+      await probe.waitForProgress();
+      expect(first.hasActivePlayback && next.hasActivePlayback, isTrue);
+      await probe.flow.pauseSession();
+      final pausedAt = await probe.waitForPausedPosition();
+      await probe.flow.resumeSession();
+      await _until(
+        () => probe.position > pausedAt + const Duration(milliseconds: 100),
+        'nested speaker resumes before session stop',
+      );
+      await probe.flow.stopSession();
+      final restarted = probe.speak();
+      await probe.waitForCompletion(restarted);
+      for (final request in [first, next, restarted]) {
+        final result =
+            await request.synthesisResult as TtsSynthesisCompletedResult;
+        final artifact = result.artifact as MulticastAudioArtifact;
+        final copy = artifact.artifacts['copy'] as InMemoryAudioArtifact;
+        expect(
+          copy.audioBytes,
+          orderedEquals(fixture.chunks.expand((chunk) => chunk.bytes)),
+        );
+        expect(artifact.outputErrors, isEmpty);
+        if (request != restarted) {
+          expect(
+            probe.eventsOf(request, TtsRequestEventType.requestPlaybackStopped),
+            hasLength(1),
+          );
+        }
+      }
+      expect(probe.failures, isEmpty);
+    },
+  );
+
+  for (final skipCurrent in [true, false]) {
+    playbackTest(
+      'nested skip ${skipCurrent ? 'current' : 'prefetched'} MP3 preserves neighbor',
+      () async {
+        final fixture = await _load('mimo_mp3');
+        final probe = _PlaybackProbe(
+          ProviderPlaybackFixtureEngine(fixture),
+          wrap: _withCopy,
+        );
+        addTearDown(probe.dispose);
+        await probe.flow.init();
+        final first = probe.speak();
+        final next = probe.speak();
+        await next.synthesisResult;
+        await probe.waitForProgress();
+        final skipped = skipCurrent ? first : next;
+        final kept = skipCurrent ? next : first;
+        expect(skipped.hasActivePlayback && kept.hasActivePlayback, isTrue);
+        await skipped.stopPlayback();
+        expect(skipped.hasActivePlayback, isFalse);
+        expect(kept.hasActivePlayback, isTrue);
+        final following = probe.speak();
+        await probe.waitForCompletion(following);
+        final completed = probe.events.where(
+          (e) => e.type == TtsRequestEventType.requestPlaybackCompleted,
+        );
+        expect(completed.map((e) => e.requestKey), [
+          kept.requestKey,
+          following.requestKey,
+        ]);
+        expect(
+          completed.first.playedDuration?.inMilliseconds,
+          inInclusiveRange(2600, 3000),
+        );
+        expect(completed.first.playedDuration, completed.last.playedDuration);
+        expect(
+          probe.events
+              .where(
+                (e) => e.type == TtsRequestEventType.requestPlaybackStopped,
+              )
+              .map((e) => e.requestKey),
+          [skipped.requestKey],
+        );
+      },
+    );
+  }
+
+  for (final provider in ['mimo_mp3', 'derived_aac', 'derived_opus']) {
+    playbackTest(
+      'prefetched $provider keeps a clock per encoded request',
+      () async {
+        final fixture = await _load(provider);
+        final probe = _PlaybackProbe(ProviderPlaybackFixtureEngine(fixture));
+        addTearDown(probe.dispose);
+        await probe.flow.init();
+        final first = probe.speak();
+        final next = probe.speak();
+        await probe.waitForCompletion(next);
+        final completed = probe.events.where(
+          (event) => event.type == TtsRequestEventType.requestPlaybackCompleted,
+        );
+        expect(completed.map((event) => event.requestKey), [
+          first.requestKey,
+          next.requestKey,
+        ]);
+        expect(
+          completed.first.playedDuration?.inMilliseconds,
+          inInclusiveRange(2600, 3000),
+        );
+        expect(completed.last.playedDuration, completed.first.playedDuration);
+      },
+    );
+  }
 
   for (final provider in ['mimo', 'mimo_mp3']) {
-    test('$provider native pause resumes finalized audio', () async {
+    playbackTest('$provider native pause resumes finalized audio', () async {
       final fixture = await _load(provider);
       final probe = _PlaybackProbe(ProviderPlaybackFixtureEngine(fixture));
       addTearDown(probe.dispose);
@@ -25,13 +217,13 @@ void main() {
       await probe.waitForProgress();
 
       await request.pausePlayback();
-      expect(probe.backend.player.playing, isFalse);
+      expect(probe.playing, isFalse);
       // pause 返回前只保证本地 playing 更新；原生位置校正可能稍后送达。
       // 有界等待位置稳定后，再独立观察暂停保持，不放宽漂移阈值。
       final pausedAt = await probe.waitForPausedPosition();
       await Future<void>.delayed(const Duration(milliseconds: 250));
       expect(
-        (probe.backend.player.position - pausedAt).abs().inMilliseconds,
+        (probe.position - pausedAt).abs().inMilliseconds,
         lessThanOrEqualTo(80),
       );
       expect(
@@ -42,9 +234,7 @@ void main() {
 
       await request.resumePlayback();
       await _until(
-        () =>
-            probe.backend.player.position >
-            pausedAt + const Duration(milliseconds: 100),
+        () => probe.position > pausedAt + const Duration(milliseconds: 100),
         'playback advances after resume',
       );
       await probe.waitForCompletion(request);
@@ -60,7 +250,7 @@ void main() {
       probe.report(request, '$provider-pause-resume');
     }, timeout: const Timeout(Duration(seconds: 30)));
 
-    test(
+    playbackTest(
       '$provider native stop followed immediately by next request',
       () async {
         final fixture = await _load(provider);
@@ -77,7 +267,7 @@ void main() {
         await next.chunks.drain<void>();
         await probe.waitForCompletion(next);
         await _until(
-          () => probe.backend.player.audioSources.isEmpty,
+          () => probe.backend.currentSnapshot == null,
           'completed sources are removed',
         );
         expect(first.requestKey, isNot(next.requestKey));
@@ -96,17 +286,15 @@ void main() {
     );
   }
 
-  test('long MiMo MP3 many sources recover from three supply gaps', () async {
+  playbackTest('long MiMo MP3 stream recover from three supply gaps', () async {
     final fixture = await _load('mimo_mp3', kind: 'long_continuous');
     late _PlaybackProbe probe;
-    final engine = _SourceGatedEngine(
+    final engine = _GapGatedEngine(
       fixture,
       beforeChunk: (index) async {
-        if (index == 0) return;
-        // 下一块必须等上一 Source 冻结后才交付，确保测试真正切换多项 Source。
-        await probe.waitForRead(index - 1);
-        if ([35, 70, 105].contains(index)) {
-          await probe.waitForUnderflow(index - 1);
+        final gap = [35, 70, 105].indexOf(index);
+        if (gap >= 0) {
+          await probe.waitForUnderflow(gap);
           await Future<void>.delayed(const Duration(milliseconds: 700));
         }
       },
@@ -125,22 +313,16 @@ void main() {
         'readCount=${probe.reads.length}, '
         'lastReads=${probe.reads.reversed.take(5).map((e) => e.index).toList()}, '
         'waiting=${probe.waits.map((e) => e.index).toList()}, '
-        'state=${probe.backend.player.processingState}, '
-        'playing=${probe.backend.player.playing}, '
-        'position=${probe.backend.player.position}, '
-        'sourceCount=${probe.backend.player.audioSources.length}',
+        'position=${probe.position}',
       );
     }
     await probe.waitForCompletion(request);
     expect(probe.failures, isEmpty);
-    expect(probe.reads, hasLength(fixture.chunks.length));
-    expect(probe.waits.length, greaterThanOrEqualTo(3));
-    for (final index in [34, 69, 104]) {
-      expect(probe.waits.any((e) => e.index == index), isTrue);
-      expect(
-        probe.recoveries.any((e) => e['exhaustedSource'] == index),
-        isTrue,
-      );
+    expect(probe.reads.length, greaterThanOrEqualTo(4));
+    expect(probe.waits, hasLength(3));
+    for (final index in [0, 1, 2]) {
+      final recovery = probe.recoveries.singleWhere((e) => e['gap'] == index);
+      expect(recovery['recoveryMs'], greaterThanOrEqualTo(700));
     }
     final completion = probe
         .eventsOf(request, TtsRequestEventType.requestPlaybackCompleted)
@@ -150,7 +332,7 @@ void main() {
       completion.playedDuration?.inMilliseconds,
       inInclusiveRange(30000, 60000),
     );
-    probe.report(request, 'mimo-mp3-long-source-gated');
+    probe.report(request, 'mimo-mp3-long-gap-gated');
   }, timeout: const Timeout(Duration(seconds: 100)));
 }
 
@@ -174,62 +356,71 @@ Future<void> _until(bool Function() condition, String description) async {
 typedef _SourceMoment = ({String requestKey, int index, Duration at});
 
 /// 只观测测试调用和平台事件；平台读取、位置回调都不等同于实际出声。
+TtsOutput _withCopy(StreamAudioOutput speaker) => PrioritizedOutput(
+  primary: MulticastOutput(
+    outputs: [
+      speaker,
+      PrioritizedOutput(primary: MemoryOutput(), outputId: 'copy'),
+    ],
+  ),
+);
+
 final class _PlaybackProbe {
-  _PlaybackProbe(TtsEngine engine) {
+  _PlaybackProbe(
+    TtsEngine engine, {
+    TtsOutput Function(StreamAudioOutput)? wrap,
+  }) {
     flow = TtsFlow(
       engine: engine,
-      defaultOutput: SpeakerOutput(backend: backend),
+      defaultOutput: wrap?.call(backend) ?? backend,
     );
     _subscriptions.add(
       flow.requestEvents.listen((event) {
         events.add(event);
-        if (event.chunk is TtsAudioChunk) {
+        if (event.audioByteCount != null) {
           firstChunk.putIfAbsent(event.requestKey, () => clock.elapsed);
           latestChunk[event.requestKey] = clock.elapsed;
         }
       }),
     );
+    var playing = false;
     _subscriptions.add(
-      backend.playbackSourceStartedStream.listen((event) {
-        final now = clock.elapsed;
-        reads.add((
-          requestKey: event.requestKey,
-          index: event.sourceIndex,
-          at: now,
-        ));
-        for (final waiting in waits.where(
-          (w) =>
-              w.requestKey == event.requestKey && w.index < event.sourceIndex,
-        )) {
-          if (recoveries.any(
-            (r) =>
-                r['requestKey'] == waiting.requestKey &&
-                r['exhaustedSource'] == waiting.index,
-          )) {
-            continue;
+      backend.playbackStates.listen((event) {
+        final state = event.snapshot.state.name;
+        final key = event.requestKey;
+        if (state == 'playing' || state == 'draining') {
+          if (!playing) {
+            reads.add((
+              requestKey: key,
+              index: reads.length,
+              at: clock.elapsed,
+            ));
+            if (waits.isNotEmpty && waits.last.requestKey == key) {
+              recoveries.add({
+                'requestKey': key,
+                'gap': waits.last.index,
+                'recoveryMs': (clock.elapsed - waits.last.at).inMilliseconds,
+              });
+            }
           }
-          recoveries.add({
-            'requestKey': event.requestKey,
-            'exhaustedSource': waiting.index,
-            'waitingToSourceReadMs': (now - waiting.at).inMicroseconds / 1000,
-            'newAudioToSourceReadMs':
-                (now - latestChunk[event.requestKey]!).inMicroseconds / 1000,
-          });
+          playing = true;
+        } else {
+          if (state == 'buffering' && playing) {
+            waits.add((
+              requestKey: key,
+              index: waits.length,
+              at: clock.elapsed,
+            ));
+          }
+          playing = false;
         }
       }),
     );
-    _subscriptions.add(
-      backend.playbackWaitingStream.listen((event) {
-        waits.add((
-          requestKey: event.requestKey,
-          index: event.sourceIndex,
-          at: clock.elapsed,
-        ));
-      }),
-    );
   }
-
-  final backend = JustAudioBackend();
+  Duration get position => backend.currentSnapshot?.position ?? Duration.zero;
+  bool get playing =>
+      ['playing', 'draining'].contains(backend.currentSnapshot?.state.name);
+  final backend = StreamAudioOutput();
   late final TtsFlow flow;
   final clock = Stopwatch()..start();
   final events = <TtsRequestEvent>[];
@@ -264,18 +455,16 @@ final class _PlaybackProbe {
   }
 
   Future<void> waitForProgress() => _until(
-    () =>
-        backend.player.playing &&
-        backend.player.position > const Duration(milliseconds: 150),
+    () => playing && position > const Duration(milliseconds: 150),
     'native position advances',
   );
 
   Future<Duration> waitForPausedPosition() async {
-    var position = backend.player.position;
+    var position = this.position;
     final stable = Stopwatch()..start();
     await _until(() {
-      expect(backend.player.playing, isFalse);
-      final current = backend.player.position;
+      expect(playing, isFalse);
+      final current = this.position;
       if (current != position) {
         position = current;
         stable.reset();
@@ -285,26 +474,32 @@ final class _PlaybackProbe {
     return position;
   }
 
-  Future<void> waitForRead(int index) =>
-      _until(
-        () => reads.any((e) => e.index == index),
-        'source $index is requested',
-      ).onError<TimeoutException>((error, stackTrace) {
-        // 合成失败会触发清理，必须在等待超时的边界保存播放器状态。
-        final player = backend.player;
+  Future<void> waitForUnderflow(int index) async {
+    // 先前的意外欠载不能抵作本次停供。两段各有 14.28 秒音频，
+    // 在慢速模拟器上按位置停滞检测，整次交付仍受 75 秒期限约束。
+    expect(waits, hasLength(index));
+    final started = clock.elapsed;
+    var advanced = started;
+    var last = position;
+    while (waits.length == index) {
+      final snapshot = backend.currentSnapshot;
+      final current = snapshot?.position ?? Duration.zero;
+      if (current > last) {
+        last = current;
+        advanced = clock.elapsed;
+      }
+      if (clock.elapsed - advanced > const Duration(seconds: 5)) {
         throw TimeoutException(
-          '${error.message}; '
-          'index=${player.currentIndex}, sources=${player.audioSources.length}, '
-          'position=${player.position}, duration=${player.duration}, '
-          'playing=${player.playing}, state=${player.processingState.name}',
-          error.duration,
+          'underflow $index, state=${snapshot?.state}, '
+          'position=$current, buffered=${snapshot?.buffered}',
         );
-      });
-
-  Future<void> waitForUnderflow(int index) => _until(
-    () => waits.any((e) => e.index == index),
-    'source $index exhausts the playlist',
-  );
+      }
+      await Future<void>.delayed(const Duration(milliseconds: 20));
+    }
+    debugPrint(
+      'MP3 gap=$index drain=${waits[index].at - started} position=$position',
+    );
+  }
 
   Future<void> waitForCompletion(TtsRequestHandle request) async {
     await _until(
@@ -338,12 +533,12 @@ final class _PlaybackProbe {
           : (kProfileMode ? 'profile' : 'release'),
       'requestToFirstAudioMs':
           (audio - requested[request.requestKey]!).inMicroseconds / 1000,
-      'firstAudioToSourceReadMs': (firstRead - audio).inMicroseconds / 1000,
+      'firstAudioToPlayingMs': (firstRead - audio).inMicroseconds / 1000,
       'playedDurationMs': eventsOf(
         request,
         TtsRequestEventType.requestPlaybackCompleted,
       ).single.playedDuration?.inMilliseconds,
-      'sourceReadCount': reads
+      'playingTransitions': reads
           .where((e) => e.requestKey == request.requestKey)
           .length,
       'recoveries': recoveries
@@ -361,17 +556,15 @@ final class _PlaybackProbe {
   }
 }
 
-/// 保留服务音频字节，交付时序改由 Source 请求及欠载事件门控。
-final class _SourceGatedEngine with TtsEngineDefaults implements TtsEngine {
-  _SourceGatedEngine(
-    ProviderPlaybackFixture fixture, {
-    required this.beforeChunk,
-  }) : source = ProviderPlaybackFixtureEngine(fixture);
+/// 保留服务音频字节，交付时序改由 原生欠载事件门控。
+final class _GapGatedEngine with TtsEngineDefaults implements TtsEngine {
+  _GapGatedEngine(ProviderPlaybackFixture fixture, {required this.beforeChunk})
+    : source = ProviderPlaybackFixtureEngine(fixture);
   final ProviderPlaybackFixtureEngine source;
   final Future<void> Function(int index) beforeChunk;
 
   @override
-  String get engineId => 'source-gated-${source.engineId}';
+  String get engineId => 'gap-gated-${source.engineId}';
   @override
   int get maxInputCharacterCount => source.maxInputCharacterCount;
   @override

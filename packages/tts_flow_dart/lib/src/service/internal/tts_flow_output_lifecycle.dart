@@ -8,6 +8,7 @@ part of '../tts_flow.dart';
 mixin TtsFlowOutputLifecycle on TtsUtteranceQueueMixin {
   final _managedOutputs = HashSet<TtsOutput>.identity();
   final _outputInitializations = HashMap<TtsOutput, Future<void>>.identity();
+  final _controlWaits = PlaybackControlWaits();
   final _playbackOutputs = <String, TtsOutput>{};
   final _utteranceIdsByRequestKey = <String, String>{};
   final _requestEventControllers =
@@ -63,7 +64,7 @@ mixin TtsFlowOutputLifecycle on TtsUtteranceQueueMixin {
   @override
   @protected
   void registerPlaybackControl(String requestKey, TtsOutput output) {
-    if (output is PlaybackControllableOutput) {
+    if (supportsPlayback<PlaybackControllableOutput>(output)) {
       _playbackOutputs[requestKey] = output;
     }
   }
@@ -72,6 +73,7 @@ mixin TtsFlowOutputLifecycle on TtsUtteranceQueueMixin {
   @protected
   void unregisterPlaybackControl(String requestKey) {
     _playbackOutputs.remove(requestKey);
+    _controlWaits.finish(requestKey);
   }
 
   @override

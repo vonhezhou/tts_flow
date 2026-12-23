@@ -55,10 +55,17 @@ PcmCapability? _intersectPcmCapabilities(
   PcmCapability left,
   PcmCapability right,
 ) {
+  final minimum = left.minSampleRateHz > right.minSampleRateHz
+      ? left.minSampleRateHz
+      : right.minSampleRateHz;
+  final maximum = left.maxSampleRateHz < right.maxSampleRateHz
+      ? left.maxSampleRateHz
+      : right.maxSampleRateHz;
+  if (minimum > maximum) return null;
   final sampleRate = _intersectIntConstraint(
     leftValues: left.sampleRatesHz,
     rightValues: right.sampleRatesHz,
-  );
+  )?.where((rate) => rate >= minimum && rate <= maximum).toSet();
   if (sampleRate != null && sampleRate.isEmpty) {
     return null;
   }
@@ -88,6 +95,8 @@ PcmCapability? _intersectPcmCapabilities(
   }
 
   return PcmCapability(
+    minSampleRateHz: minimum,
+    maxSampleRateHz: maximum,
     sampleRatesHz: sampleRate,
     bitsPerSample: bitDepth,
     channels: channels,

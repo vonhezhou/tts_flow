@@ -116,6 +116,7 @@ final class FileTtsEngine with TtsEngineDefaults implements TtsEngine {
       );
     }
 
+    if (control.isCanceled) return;
     final stopwatch = Stopwatch()..start();
     var sequence = 0;
     var sentBytes = 0;
@@ -123,39 +124,58 @@ final class FileTtsEngine with TtsEngineDefaults implements TtsEngine {
 
     final realAudioSpec = provider.audioSpec;
 
-    await for (final chunkBytes in provider.readChunks(chunkSizeBytes)) {
-      if (control.isCanceled) {
-        break;
-      }
+    final source = StreamIterator(provider.readChunks(chunkSizeBytes));
+    Completer<void>? pacing;
+    // 只注册一次，避免每次限速都向同一个取消信号追加回调。
+    control.whenCanceled.then((_) {
+      final wait = pacing;
+      if (wait != null && !wait.isCompleted) wait.complete();
+      return source.cancel();
+    }).ignore();
+    try {
+      while (!control.isCanceled && await source.moveNext()) {
+        if (control.isCanceled) return;
+        final chunkBytes = source.current;
 
-      final bytesPerSecond = maxBytesPerSecond;
-      if (bytesPerSecond != null) {
-        final afterChunkBytes = sentBytes + chunkBytes.length;
-        final expectedElapsedMicros =
-            ((afterChunkBytes * Duration.microsecondsPerSecond) /
-                    bytesPerSecond)
-                .ceil();
-        final waitMicros =
-            expectedElapsedMicros - stopwatch.elapsedMicroseconds;
-        if (waitMicros > 0) {
-          await Future<void>.delayed(Duration(microseconds: waitMicros));
+        final bytesPerSecond = maxBytesPerSecond;
+        if (bytesPerSecond != null) {
+          final afterChunkBytes = sentBytes + chunkBytes.length;
+          final expectedElapsedMicros =
+              ((afterChunkBytes * Duration.microsecondsPerSecond) /
+                      bytesPerSecond)
+                  .ceil();
+          final waitMicros =
+              expectedElapsedMicros - stopwatch.elapsedMicroseconds;
+          if (waitMicros > 0) {
+            final wait = pacing = Completer<void>();
+            final timer = Timer(
+              Duration(microseconds: waitMicros),
+              wait.complete,
+            );
+            await wait.future;
+            timer.cancel();
+            pacing = null;
+            if (control.isCanceled) return;
+          }
         }
-      }
 
-      if (pendingChunk != null) {
-        yield TtsAudioChunk(
-          requestKey: request.requestKey,
-          sequenceNumber: sequence,
-          bytes: pendingChunk,
-          audioSpec: realAudioSpec,
-          isLastChunk: false,
-          timestamp: DateTime.now().toUtc(),
-        );
-        sequence += 1;
-      }
+        if (pendingChunk != null) {
+          yield TtsAudioChunk(
+            requestKey: request.requestKey,
+            sequenceNumber: sequence,
+            bytes: pendingChunk,
+            audioSpec: realAudioSpec,
+            isLastChunk: false,
+            timestamp: DateTime.now().toUtc(),
+          );
+          sequence += 1;
+        }
 
-      pendingChunk = chunkBytes;
-      sentBytes += chunkBytes.length;
+        pendingChunk = chunkBytes;
+        sentBytes += chunkBytes.length;
+      }
+    } finally {
+      await source.cancel();
     }
 
     if (pendingChunk != null && !control.isCanceled) {

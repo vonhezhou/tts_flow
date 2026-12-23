@@ -27,7 +27,7 @@ final class TtsSynthesisAdmissionSnapshot {
   final int outstandingPlaybackRequestCount;
 }
 
-/// Default policy: start every queued request as soon as the preceding output
+/// Eager policy: start every queued request as soon as the preceding output
 /// write has ended.
 final class TtsEagerSynthesisAdmissionPolicy
     implements TtsSynthesisAdmissionPolicy {
@@ -48,7 +48,7 @@ final class TtsEagerSynthesisAdmissionPolicy
 ///
 /// The policy only observes the flow's playback associations. It does not make
 /// a non-queueing player serial, so use it with an output/backend that can
-/// accept ordered playback sessions such as the bundled JustAudio backend.
+/// accept ordered playback sessions such as StreamAudioOutput.
 final class TtsBoundedPlaybackBacklogPolicy
     implements TtsSynthesisAdmissionPolicy {
   const TtsBoundedPlaybackBacklogPolicy({

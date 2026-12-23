@@ -14,6 +14,7 @@ import 'package:tts_flow_dart/src/core/tts_request.dart';
 import 'package:tts_flow_dart/src/core/tts_request_handle.dart';
 import 'package:tts_flow_dart/src/core/tts_synthesis_result.dart';
 import 'package:tts_flow_dart/src/core/tts_voice.dart';
+import 'package:tts_flow_dart/src/output/session_playback.dart';
 import 'package:tts_flow_dart/src/service/internal/tts_utterance_queue_mixin.dart';
 import 'package:tts_flow_dart/src/service/tts_events.dart';
 
@@ -21,13 +22,15 @@ import 'internal/tts_flow_event_mixin.dart';
 import 'internal/tts_options_mixin.dart';
 
 part 'internal/tts_flow_output_lifecycle.dart';
+part 'internal/tts_flow_session.dart';
 
 final class TtsFlow
     with
         TtsOptionsMixin,
         TtsFlowEventBus,
         TtsUtteranceQueueMixin,
-        TtsFlowOutputLifecycle {
+        TtsFlowOutputLifecycle,
+        _TtsFlowSession {
   TtsFlow({
     required TtsEngine engine,
     TtsOutput? defaultOutput,
@@ -41,6 +44,8 @@ final class TtsFlow
   final TtsEngine _engine;
   final TtsOutput? _defaultOutput;
   final TtsFlowConfig _config;
+  Future<void>? _initializing;
+  Future<void>? _disposing;
   var _nextRequestKey = 0;
 
   @override
@@ -78,17 +83,20 @@ final class TtsFlow
 
   Future<void> init() async {
     _ensureNotDisposed();
-    if (state.isInitialized) {
-      return;
-    }
+    if (state.isInitialized) return;
+    await (_initializing ??= _init().whenComplete(() => _initializing = null));
+  }
 
+  Future<void> _init() async {
     await _engine.init();
+    _ensureNotDisposed();
     final defaultOutput = _defaultOutput;
     if (defaultOutput != null) {
       await ensureOutputInitialized(defaultOutput);
+      _ensureNotDisposed();
     }
     voice = await _engine.getDefaultVoice();
-
+    _ensureNotDisposed();
     state.markInitialized();
   }
 
@@ -182,8 +190,11 @@ final class TtsFlow
       events: requestEvents.stream,
       synthesisResult: synthesisResultCompleter.future,
       stopSynthesis: () => _stopSynthesis(requestKey),
-      pausePlayback: () => _pausePlayback(requestKey),
-      resumePlayback: () => _resumePlayback(requestKey),
+      pausePlayback: () => _setPlaybackPaused(requestKey, true),
+      resumePlayback: () async {
+        if (isSessionPaused) throw StateError('Call resumeSession() first.');
+        await _setPlaybackPaused(requestKey, false);
+      },
       stopPlayback: () => _stopPlayback(requestKey),
       hasActivePlayback: () => _hasActivePlayback(requestKey),
     );
@@ -252,78 +263,39 @@ final class TtsFlow
     releaseRequestIdentity(requestKey);
   }
 
-  Future<void> _pausePlayback(String requestKey) async {
-    final output = _requirePlaybackOutput(requestKey);
-    await (output as PlaybackControllableOutput).pausePlayback(requestKey);
-    emitRequestEvent(
-      TtsRequestEventType.requestPlaybackPaused,
-      requestKey: requestKey,
-      outputId: output.outputId,
-    );
-  }
-
-  Future<void> _resumePlayback(String requestKey) async {
-    final output = _requirePlaybackOutput(requestKey);
-    await (output as PlaybackControllableOutput).resumePlayback(requestKey);
-    emitRequestEvent(
-      TtsRequestEventType.requestPlaybackResumed,
-      requestKey: requestKey,
-      outputId: output.outputId,
-    );
-  }
-
-  Future<void> _stopPlayback(String requestKey) async {
-    final output = _requirePlaybackOutput(requestKey);
-    await (output as PlaybackControllableOutput).stopPlayback(requestKey);
-    await cancelPlaybackEventListenersForRequest(requestKey);
-    unregisterPlaybackControl(requestKey);
-    emitRequestEvent(
-      TtsRequestEventType.requestPlaybackStopped,
-      requestKey: requestKey,
-      outputId: output.outputId,
-    );
-    releaseRequestIdentity(requestKey);
-    unawaited(processQueue());
-  }
-
-  Future<int> clearQueue() => _clearQueue(TtsSynthesisStopReason.queueCleared);
-
-  Future<int> _clearQueue(TtsSynthesisStopReason reason) async {
-    _ensureNotDisposed();
-    final pending = scheduler.drain();
-    for (final item in pending) {
-      emitRequestEvent(
-        TtsRequestEventType.requestCanceled,
-        requestKey: item.request.requestKey,
-        state: TtsRequestState.canceled,
-      );
-      item.completeSynthesisResult(
-        TtsSynthesisStoppedResult(
-          requestKey: item.request.requestKey,
-          utteranceId: item.request.utteranceId,
-          reason: reason,
-        ),
-      );
-      unawaited(item.controller.close());
-      releaseRequestIdentity(item.request.requestKey);
-    }
-
-    if (pending.isNotEmpty) {
-      emitQueueEvent(
-        TtsQueueEventType.queueCleared,
-        queueLength: scheduler.length,
-      );
-    }
-    return pending.length;
-  }
-
   Future<void> dispose() async {
-    if (state.isDisposed) {
-      return;
+    if (_disposing != null) return _disposing!;
+    if (state.isDisposed) return;
+    state.beginDispose();
+    try {
+      await (_disposing = _dispose());
+    } finally {
+      _disposing = null;
     }
+  }
 
+  Future<void> _dispose() async {
+    _interruptSessionControls();
     state.activeControl?.cancel(CancelReason.serviceDispose);
     await _clearQueue(TtsSynthesisStopReason.serviceDisposed);
+    // 先等迟到的设备归属明确，再释放它。
+    try {
+      await _initializing;
+    } on Object {
+      // 初始化错误由 init 调用方接收。
+    }
+
+    Object? firstError;
+    StackTrace? firstStack;
+    Future<void> release(Future<void> Function() operation) async {
+      try {
+        await operation();
+      } catch (error, stack) {
+        firstError ??= error;
+        firstStack ??= stack;
+      }
+    }
+
     // Give a cooperative engine a bounded opportunity to observe cancellation
     // before asking it to release its transport. Output disposal deliberately
     // happens only after the active stream has actually exited: Dart cannot
@@ -332,11 +304,13 @@ final class TtsFlow
     await _awaitActiveRequestShutdown(
       timeout: config.activeSynthesisShutdownTimeout,
     );
-    await disposePlaybackCompletionListeners();
-    await _engine.dispose();
+    await release(_engine.dispose);
     await _awaitActiveRequestShutdown();
-    await _disposeManagedOutputs();
+    await release(disposePlaybackCompletionListeners);
+    await _sessionCommands;
+    await release(_disposeManagedOutputs);
     _playbackOutputs.clear();
+    _controlWaits.finish();
     _utteranceIdsByRequestKey.clear();
     for (final controller in _requestEventControllers.values) {
       // A request event stream is single-subscription. Its close future waits
@@ -345,25 +319,9 @@ final class TtsFlow
       unawaited(controller.close());
     }
     _requestEventControllers.clear();
-    state.markDisposed();
-    await eventBus.close();
-  }
-
-  TtsOutput _requirePlaybackOutput(String requestKey) {
-    _ensureReady();
-    final output = _playbackOutputs[requestKey];
-    final PlaybackControllableOutput? controllableOutput =
-        output is PlaybackControllableOutput
-        ? output as PlaybackControllableOutput
-        : null;
-    if (output == null || controllableOutput == null) {
-      throw StateError('No active controllable playback for "$requestKey".');
-    }
-    if (!controllableOutput.hasActivePlayback(requestKey)) {
-      _playbackOutputs.remove(requestKey);
-      throw StateError('Playback is no longer active for "$requestKey".');
-    }
-    return output;
+    state.finishDispose();
+    unawaited(eventBus.close());
+    if (firstError != null) Error.throwWithStackTrace(firstError!, firstStack!);
   }
 
   void _ensureNotDisposed() {

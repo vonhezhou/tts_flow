@@ -17,7 +17,7 @@ final class TtsPlaybackPositionEvent {
 /// Optional capability implemented by playback backends that can report a
 /// continuous, request-scoped physical playback timeline.
 ///
-/// This is intentionally separate from [SpeakerBackend]'s base contract:
+/// This is intentionally separate from a playback output's base contract:
 /// basic speaker implementations do not need position reporting to play
 /// audio correctly.
 abstract interface class PlaybackTimelineReporter {

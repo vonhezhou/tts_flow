@@ -28,6 +28,8 @@ void main() {
         (await engine.getAvailableVoices(locale: 'en_US')).single.voiceId,
         'en-US-AriaNeural',
       );
+      final arrivals = <String>[];
+      engine.onFirstAudio = arrivals.add;
       final chunks = await engine
           .synthesize(
             const TtsRequest(
@@ -40,6 +42,7 @@ void main() {
           )
           .cast<TtsAudioChunk>()
           .toList();
+      expect(arrivals, ['request-1']);
       expect(chunks.map((c) => c.bytes.toList()), [
         [1, 2],
         [3, 4],
@@ -105,6 +108,37 @@ void main() {
       },
     );
   }
+
+  test('streams the first packet without waiting for EOF', () async {
+    final source = StreamController<edge.TtsEvent>();
+    final opened = Completer<void>();
+    final client = _FakeEdgeClient(() {
+      opened.complete();
+      return source.stream;
+    });
+    final engine = EdgeExampleTtsEngine(client: client);
+    await engine.init();
+    addTearDown(engine.dispose);
+    final frame = Uint8List(144)..setAll(0, [0xff, 0xf3, 0x64, 0xc0]);
+    final packet = Uint8List.fromList([for (var i = 0; i < 5; i++) ...frame]);
+    final first = Completer<void>();
+    final chunks = engine
+        .synthesize(request, SynthesisControl(), spec)
+        .cast<TtsAudioChunk>()
+        .map((c) {
+          if (!first.isCompleted) first.complete();
+          return c;
+        })
+        .toList();
+    await opened.future;
+    source.add(edge.TtsAudioChunk('request-1', packet));
+    await first.future.timeout(const Duration(seconds: 1));
+    source.add(const edge.TtsUtteranceCompleted('request-1'));
+    await source.close();
+    final result = await chunks;
+    expect(result.expand((e) => e.bytes), orderedEquals(packet));
+    expect(result.map((e) => e.isLastChunk), [false, true]);
+  });
 
   for (final (mode, code, reason) in [
     ('before audio', 1002, null),

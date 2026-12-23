@@ -1,5 +1,7 @@
 # tts_flow
 
+[Default playback acceptance results](docs/default_playback_acceptance.md)
+
 `tts_flow` is an extensible online-TTS streaming framework for Dart and
 Flutter. It keeps provider audio encoded on the low-latency playback path
 whenever the target player supports that format.
@@ -15,8 +17,7 @@ Provider stream-fixture policy: [provider playback fixtures](./docs/provider_pla
 Google Gemini streaming TTS setup and offline validation:
 [tts_flow_gemini](./packages/tts_flow_gemini/README.md).
 
-For the Flutter `just_audio` playback adapter's stream segmentation, lifecycle,
-and platform requirements, see the [JustAudioBackend guide](./docs/just_audio_backend.md).
+Check out the matching stream_audio repository beside tts_flow before running workspace commands. See the [playback migration plan](./docs/stream_audio_migration.md).
 
 The maintained online adapters are MiMo and Gemini. Azure and OpenAI adapters
 are no longer included; third-party providers can implement `TtsEngine`.
@@ -31,8 +32,7 @@ an experimental Edge source, restricted to the demonstration app.
 Workspace development requires Dart 3.13 / Flutter 3.47 or newer because
 `very_good_analysis 11` requires Dart 3.13. Local development and CI share the
 Flutter 3.47.8 pin in [`.fvmrc`](./.fvmrc) (Dart 3.13.7).
-This tooling requirement does not raise the published core/Flutter libraries'
-runtime SDK minimum. The Gemini adapter separately requires Dart 3.12 for
+The Flutter adapter now requires Flutter 3.47 and Dart 3.13. The Gemini adapter separately requires Dart 3.12 for
 `googleai_dart 13`.
 
 Use `fvm flutter pub get` and `fvm dart run melos run check` in this workspace.
@@ -47,17 +47,20 @@ with `FLUTTER_STORAGE_BASE_URL=https://storage.flutter-io.cn fvm install`.
   plus Python fixture-tool tests on pull requests and pushes to `main`.
   It uploads Dart-core and Flutter-adapter LCOV reports as a workflow artifact
   and rejects either report below the current 76% line-coverage baseline.
-- `macOS playback regression` provides manually triggered native JustAudio
+- `macOS playback regression` provides manually triggered native stream_audio
   jitter and playback-control diagnostics.
 - `Windows playback regression` provides the same manually triggered native
   diagnostics. These suites exercise system decoders and playback clocks.
-  Deterministic playback regressions run with a mock `AudioPlayer` in `CI`.
+  Deterministic playback regressions run with a controlled `AudioConnection` in `CI`.
   Test boundaries, target coverage and the remaining device evidence are
   recorded in [platform verification](./docs/platform_verification.md).
 - `Provider live contracts` runs weekly only when the MiMo GitHub Actions
   secret is configured. It sends a short fixed text and checks that the audio
   stream is non-empty, complete, and in the expected format. Configure
   `MIMO_API_KEY` only when you intend to run the MiMo live check.
+- The Flutter adapter uses a local plugin during integration. CI checks its
+  standalone dependency graph with `python3 -B tool/check_playback_consumers.py`.
+  Release validation rejects adapter tags until a distributable dependency is ready.
 - `Release validation` is available manually for every publishable package. A
   release tag must identify exactly one package — for example
   `tts_flow_dart-v0.2.1` — and must match that package's `pubspec.yaml` version

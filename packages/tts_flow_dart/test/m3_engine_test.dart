@@ -15,6 +15,21 @@ const _pcmDescriptor = PcmDescriptor(
 const _pcmSpec = TtsAudioSpec.pcm(_pcmDescriptor);
 const _mp3Spec = TtsAudioSpec.mp3();
 
+final class _PausedSource implements FileContentProvider {
+  final listening = Completer<void>();
+  final released = Completer<void>();
+  late final body = StreamController<Uint8List>(
+    onListen: listening.complete,
+    onCancel: released.complete,
+  );
+  @override
+  TtsAudioSpec get audioSpec => _mp3Spec;
+  @override
+  Set<AudioCapability> get supportedCapabilities => {const Mp3Capability()};
+  @override
+  Stream<Uint8List> readChunks(int chunkSizeBytes) => body.stream;
+}
+
 void main() {
   group('M3 format negotiator', () {
     const negotiator = TtsFormatNegotiator();
@@ -269,6 +284,38 @@ void main() {
   });
 
   group('M3 file engine adapter', () {
+    for (final paced in [false, true]) {
+      test(
+        'cancel interrupts ${paced ? "pacing" : "idle file reads"}',
+        () async {
+          final source = _PausedSource();
+          final control = SynthesisControl();
+          final engine = FileTtsEngine(
+            engineId: 'interruptible',
+            provider: source,
+            maxBytesPerSecond: paced ? 1 : null,
+          );
+          final result = engine
+              .synthesize(
+                const TtsRequest(requestKey: 'cancel', text: 'file'),
+                control,
+                _mp3Spec,
+              )
+              .toList();
+          await source.listening.future;
+          if (paced) {
+            source.body.add(Uint8List(60));
+            await Future<void>.delayed(Duration.zero);
+            expect(source.body.isPaused, isTrue);
+          }
+          control.cancel(CancelReason.stopCurrent);
+          expect(await result.timeout(const Duration(seconds: 1)), isEmpty);
+          expect(source.released.isCompleted, isTrue);
+          await source.body.close();
+        },
+      );
+    }
+
     test('always returns provided content for any request text', () async {
       final payload = Uint8List.fromList(utf8.encode('fixed-audio-content'));
       final engine = FileTtsEngine(

@@ -16,9 +16,13 @@ class GeminiTtsEngine with TtsEngineDefaults implements TtsEngine {
     this.model = 'gemini-3.1-flash-tts-preview',
     this.defaultVoiceId = 'Kore',
     this.requestTimeout = const Duration(seconds: 45),
+    int maxSseEventBytes = 1024 * 1024,
     http.Client? httpClient,
   }) : _httpClient = httpClient ?? http.Client(),
        _ownsHttpClient = httpClient == null {
+    if (maxSseEventBytes <= 0) {
+      throw ArgumentError.value(maxSseEventBytes, 'maxSseEventBytes');
+    }
     _client = google.GoogleAIClient(
       config: google.GoogleAIConfig.googleAI(
         authProvider: google.ApiKeyProvider(
@@ -28,7 +32,11 @@ class GeminiTtsEngine with TtsEngineDefaults implements TtsEngine {
         timeout: requestTimeout,
         retryPolicy: const google.RetryPolicy(maxRetries: 0),
       ),
-      httpClient: _DeadlineClient(_httpClient, requestTimeout),
+      httpClient: _DeadlineClient(
+        _httpClient,
+        requestTimeout,
+        maxSseEventBytes,
+      ),
     );
   }
 
@@ -100,6 +108,7 @@ class GeminiTtsEngine with TtsEngineDefaults implements TtsEngine {
     try {
       final responses = _client.models.streamGenerateContent(
         model: model,
+        abortTrigger: control.whenCanceled,
         request: google.GenerateContentRequest(
           contents: [google.Content.text(request.text)],
           generationConfig: google.GenerationConfig(
@@ -123,13 +132,10 @@ class GeminiTtsEngine with TtsEngineDefaults implements TtsEngine {
           stopped = true;
         }
         for (final part in candidate.content?.parts ?? <google.Part>[]) {
+          if (control.isCanceled) return;
           if (part is! google.InlineDataPart) continue;
           final blob = part.inlineData;
-          final mime = blob.mimeType.toLowerCase().replaceAll(' ', '');
-          final pieces = mime.split(';');
-          if (pieces.first != 'audio/l16' ||
-              !pieces.contains('rate=24000') ||
-              pieces.any((p) => p.startsWith('codec=') && p != 'codec=pcm')) {
+          if (!_matchesPcm(blob.mimeType)) {
             throw const FormatException('Unexpected Gemini audio encoding.');
           }
           final bytes = Uint8List.fromList(blob.toBytes());
@@ -150,23 +156,23 @@ class GeminiTtsEngine with TtsEngineDefaults implements TtsEngine {
         );
       }
       yield _chunk(request, sequence, pending, true);
+    } on google.AbortedException {
+      if (control.isCanceled) return;
+      throw TtsError(
+        code: TtsErrorCode.networkError,
+        message: 'Gemini TTS request aborted.',
+        requestKey: request.requestKey,
+      );
     } on TimeoutException {
       throw TtsError(
         code: TtsErrorCode.timeout,
         message: 'Gemini TTS request timed out.',
         requestKey: request.requestKey,
       );
+    } on _OversizedHttpError catch (error) {
+      throw _httpError(error.status, request.requestKey);
     } on google.ApiException catch (error) {
-      throw TtsError(
-        code: switch (error.statusCode) {
-          401 || 403 => TtsErrorCode.authFailed,
-          408 || 504 => TtsErrorCode.timeout,
-          429 || >= 500 => TtsErrorCode.networkError,
-          _ => TtsErrorCode.invalidRequest,
-        },
-        message: 'Gemini TTS returned HTTP ${error.statusCode}.',
-        requestKey: request.requestKey,
-      );
+      throw _httpError(error.statusCode, request.requestKey);
     } on FormatException {
       throw TtsError(
         code: TtsErrorCode.unsupportedFormat,
@@ -181,6 +187,36 @@ class GeminiTtsEngine with TtsEngineDefaults implements TtsEngine {
       );
     }
   }
+
+  static bool _matchesPcm(String mime) {
+    final parts = mime.toLowerCase().split(';');
+    if (parts.first.trim() != 'audio/l16') return false;
+    // 每个音频块都按固定单声道格式交付，重复参数不能覆盖先前的冲突声明。
+    const expected = {'rate': '24000', 'codec': 'pcm', 'channels': '1'};
+    var hasRate = false;
+    for (final part in parts.skip(1)) {
+      final separator = part.indexOf('=');
+      final key = (separator < 0 ? part : part.substring(0, separator)).trim();
+      final value = expected[key];
+      if (value == null) continue;
+      if (separator < 0 || part.substring(separator + 1).trim() != value) {
+        return false;
+      }
+      if (key == 'rate') hasRate = true;
+    }
+    return hasRate;
+  }
+
+  TtsError _httpError(int status, String key) => TtsError(
+    code: switch (status) {
+      401 || 403 => TtsErrorCode.authFailed,
+      408 || 504 => TtsErrorCode.timeout,
+      429 || >= 500 => TtsErrorCode.networkError,
+      _ => TtsErrorCode.invalidRequest,
+    },
+    message: 'Gemini TTS returned HTTP $status.',
+    requestKey: key,
+  );
 
   TtsAudioChunk _chunk(
     TtsRequest request,
@@ -203,15 +239,49 @@ class GeminiTtsEngine with TtsEngineDefaults implements TtsEngine {
   }
 }
 
+final class _OversizedHttpError implements Exception {
+  _OversizedHttpError(this.status);
+  final int status;
+}
+
 final class _DeadlineClient extends http.BaseClient {
-  _DeadlineClient(this.delegate, this.deadline);
+  _DeadlineClient(this.delegate, this.deadline, this.maxSseEventBytes);
+  final int maxSseEventBytes;
   final http.Client delegate;
   final Duration deadline;
   @override
   Future<http.StreamedResponse> send(http.BaseRequest request) async {
     final response = await delegate.send(request).timeout(deadline);
+    // SDK 会先累积未终止的行和错误正文。同步检查，保留暂停与取消传播。
+    var size = 0;
+    var afterCr = false;
+    var hasText = false;
+    final body = response.stream.timeout(deadline).map((bytes) {
+      if (response.statusCode >= 400) {
+        size += bytes.length;
+        if (size >= 16 * 1024) throw _OversizedHttpError(response.statusCode);
+        return bytes;
+      }
+      for (final byte in bytes) {
+        if (afterCr && byte == 10) {
+          afterCr = false;
+          continue;
+        }
+        afterCr = byte == 13;
+        final newline = afterCr || byte == 10;
+        if (newline && !hasText) {
+          size = 0;
+        } else if (++size > maxSseEventBytes) {
+          throw FormatException(
+            'Gemini SSE event exceeds $maxSseEventBytes bytes.',
+          );
+        }
+        hasText = !newline;
+      }
+      return bytes;
+    });
     return http.StreamedResponse(
-      response.stream.timeout(deadline),
+      body,
       response.statusCode,
       headers: response.headers,
       contentLength: response.contentLength,

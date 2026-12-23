@@ -6,7 +6,7 @@ import 'package:integration_test/integration_test.dart';
 import 'package:tts_flow_dart/tts_flow_dart.dart';
 import 'package:tts_flow_flutter/tts_flow_flutter.dart';
 
-import 'support/provider_playback_fixture.dart';
+import 'package:tts_flow_flutter_example/provider_playback_fixture.dart';
 
 void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();

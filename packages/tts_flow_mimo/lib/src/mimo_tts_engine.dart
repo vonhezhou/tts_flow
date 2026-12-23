@@ -7,6 +7,9 @@ import 'package:tts_flow_dart/tts_flow_dart.dart';
 
 import 'mimo_sse_audio_decoder.dart';
 
+/// Milestones observed by the client, not server-side processing times.
+enum MimoStage { send, headers, serverTimingPresent, firstBody, firstPcm }
+
 /// A MiMo V2.5 TTS adapter using the OpenAI-compatible Chat Completions API.
 ///
 /// MiMo streams Base64 encoded PCM16LE audio. This adapter exposes it as 24 kHz,
@@ -18,10 +21,29 @@ class MimoTtsEngine with TtsEngineDefaults implements TtsEngine {
     this.engineId = 'mimo',
     this.defaultVoiceId = 'mimo_default',
     this.endpoint = 'https://api.xiaomimimo.com/v1/chat/completions',
+    this.requireDone = false,
+    this.bodyIdleTimeout,
     this.requestTimeout = const Duration(seconds: 30),
+    int maxSseEventBytes = 1024 * 1024,
     http.Client? httpClient,
-  }) : _httpClient = httpClient ?? http.Client(),
-       _ownsHttpClient = httpClient == null;
+  }) : _audioDecoder = MimoSseAudioDecoder(maxEventBytes: maxSseEventBytes),
+       _httpClient = httpClient ?? http.Client(),
+       _ownsHttpClient = httpClient == null {
+    if (maxSseEventBytes <= 0) {
+      throw ArgumentError.value(maxSseEventBytes, 'maxSseEventBytes');
+    }
+  }
+
+  /// Optional diagnostics. Only the request key and stage leave the adapter.
+  void Function(String requestKey, MimoStage stage)? onStage;
+
+  void _mark(String key, MimoStage stage) {
+    try {
+      onStage?.call(key, stage);
+    } catch (_) {
+      // Diagnostic callbacks must not interrupt synthesis.
+    }
+  }
 
   final String apiKey;
   final String model;
@@ -30,9 +52,11 @@ class MimoTtsEngine with TtsEngineDefaults implements TtsEngine {
   final String defaultVoiceId;
   final String endpoint;
   final Duration requestTimeout;
+  final bool requireDone;
+  final Duration? bodyIdleTimeout;
   final http.Client _httpClient;
   final bool _ownsHttpClient;
-  static const _audioDecoder = MimoSseAudioDecoder();
+  final MimoSseAudioDecoder _audioDecoder;
 
   static const _pcmDescriptor = PcmDescriptor(
     sampleRateHz: 24000,
@@ -118,23 +142,52 @@ class MimoTtsEngine with TtsEngineDefaults implements TtsEngine {
       );
     }
 
+    if (control.isCanceled) return;
     try {
-      final response = await _send(request);
+      final response = await _send(request, control);
+      if (response == null) return;
+      _mark(request.requestKey, MimoStage.headers);
+      if (response.headers.containsKey('server-timing')) {
+        _mark(request.requestKey, MimoStage.serverTimingPresent);
+      }
+      final body = _readBody(response.stream, control, request.requestKey);
       if (response.statusCode != 200) {
-        final bytes = await _collect(response.stream);
+        final bytes = await _collectError(body);
+        if (control.isCanceled) return;
         throw _MimoHttpException(response.statusCode, _errorMessage(bytes));
       }
 
       var sequence = 0;
       Uint8List? pending;
-      await for (final audio in _audioDecoder.decode(response.stream)) {
+      final decoded = _audioDecoder.decode(body, requireDone: requireDone);
+      await for (final audio in decoded) {
         if (control.isCanceled) return;
+        if (pending == null) _mark(request.requestKey, MimoStage.firstPcm);
+        // 首个完整的多采样 PCM16 包立即起播，保留最后一个采样标记单包结束。
+        // 后续沿用整包前瞻，避免每包都拆分或复制音频。
+        if (pending == null && audio.length >= 4 && audio.length.isEven) {
+          final split = audio.length - 2;
+          pending = Uint8List.sublistView(audio, split);
+          yield _chunk(
+            request,
+            resolvedFormat,
+            sequence++,
+            Uint8List.sublistView(audio, 0, split),
+            false,
+          );
+          if (control.isCanceled) return;
+          continue;
+        }
         if (pending != null) {
           yield _chunk(request, resolvedFormat, sequence++, pending, false);
+          if (control.isCanceled) return;
         }
         pending = audio;
       }
       if (control.isCanceled) return;
+      if (requireDone && pending == null) {
+        throw StateError('MiMo returned no audio.');
+      }
       yield _chunk(
         request,
         resolvedFormat,
@@ -142,7 +195,24 @@ class MimoTtsEngine with TtsEngineDefaults implements TtsEngine {
         pending ?? Uint8List(0),
         true,
       );
+    } on TimeoutException catch (error) {
+      if (control.isCanceled) return;
+      throw TtsError(
+        code: TtsErrorCode.timeout,
+        message: 'MiMo audio timed out.',
+        requestKey: request.requestKey,
+        cause: error,
+      );
+    } on FormatException catch (error) {
+      if (control.isCanceled) return;
+      throw TtsError(
+        code: TtsErrorCode.unsupportedFormat,
+        message: 'Invalid or oversized MiMo SSE event.',
+        requestKey: request.requestKey,
+        cause: error,
+      );
     } on _MimoHttpException catch (error) {
+      if (control.isCanceled) return;
       throw TtsError(
         code: _mapStatus(error.statusCode),
         message: error.message,
@@ -150,6 +220,7 @@ class MimoTtsEngine with TtsEngineDefaults implements TtsEngine {
         cause: error,
       );
     } catch (error) {
+      if (control.isCanceled) return;
       throw TtsError(
         code: TtsErrorCode.networkError,
         message: 'MiMo TTS request failed.',
@@ -159,15 +230,68 @@ class MimoTtsEngine with TtsEngineDefaults implements TtsEngine {
     }
   }
 
-  Future<http.StreamedResponse> _send(TtsRequest request) async {
-    final httpRequest = http.Request('POST', Uri.parse(endpoint))
-      ..headers.addAll({
-        'Content-Type': 'application/json',
-        if (apiKey.isNotEmpty) 'Authorization': 'Bearer $apiKey',
-      })
-      ..body = jsonEncode(_payload(request));
+  // 即使注入的客户端忽略 abortTrigger，也要唤醒正在等待数据的 SSE 解析器。
+  Stream<List<int>> _readBody(
+    Stream<List<int>> body,
+    SynthesisControl control,
+    String key,
+  ) async* {
+    var first = true;
+    final idle = bodyIdleTimeout;
+    final iterator = StreamIterator(idle == null ? body : body.timeout(idle));
+    control.whenCanceled.then((_) => iterator.cancel()).ignore();
     try {
-      return await _httpClient.send(httpRequest).timeout(requestTimeout);
+      while (await iterator.moveNext()) {
+        if (control.isCanceled) return;
+        if (first && iterator.current.isNotEmpty) {
+          first = false;
+          _mark(key, MimoStage.firstBody);
+        }
+        yield iterator.current;
+      }
+    } finally {
+      await iterator.cancel();
+    }
+  }
+
+  Future<http.StreamedResponse?> _send(
+    TtsRequest request,
+    SynthesisControl control,
+  ) async {
+    final abort = Completer<void>();
+    control.whenCanceled.then((_) {
+      if (!abort.isCompleted) abort.complete();
+    });
+    final httpRequest =
+        http.AbortableRequest(
+            'POST',
+            Uri.parse(endpoint),
+            abortTrigger: abort.future,
+          )
+          ..headers.addAll({
+            'Content-Type': 'application/json',
+            if (apiKey.isNotEmpty) 'Authorization': 'Bearer $apiKey',
+          })
+          ..body = jsonEncode(_payload(request));
+    try {
+      _mark(request.requestKey, MimoStage.send);
+      final pending = _httpClient.send(httpRequest);
+      final response =
+          await Future.any<http.StreamedResponse?>([
+            pending,
+            abort.future.then((_) => null),
+          ]).timeout(
+            requestTimeout,
+            onTimeout: () {
+              if (!abort.isCompleted) abort.complete();
+              return null;
+            },
+          );
+      if (response != null) return response;
+      // 忽略中止信号的客户端可能稍后才返回响应，仍需释放响应体。
+      pending.then((late) => late.stream.listen(null).cancel()).ignore();
+      if (control.isCanceled) return null;
+      throw TimeoutException('MiMo response headers timed out.');
     } on TimeoutException {
       throw const _MimoHttpException(408, 'MiMo request timed out.');
     } catch (error) {
@@ -215,9 +339,16 @@ class MimoTtsEngine with TtsEngineDefaults implements TtsEngine {
     timestamp: DateTime.now().toUtc(),
   );
 
-  Future<Uint8List> _collect(Stream<List<int>> stream) async {
-    final builder = BytesBuilder(copy: false);
+  Future<Uint8List> _collectError(Stream<List<int>> stream) async {
+    // 错误正文只用于诊断。达到上限就取消响应体，仍按 HTTP 状态码分类。
+    const limit = 16 * 1024;
+    final builder = BytesBuilder();
     await for (final bytes in stream) {
+      final remaining = limit - builder.length;
+      if (bytes.length >= remaining) {
+        builder.add(bytes.sublist(0, remaining));
+        break;
+      }
       builder.add(bytes);
     }
     return builder.takeBytes();

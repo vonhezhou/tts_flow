@@ -8,16 +8,16 @@ class _SourceNotice extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final live = source != ExampleTtsSource.sample;
+    final live =
+        source != ExampleTtsSource.sample && source != ExampleTtsSource.replay;
     final message = switch (source) {
       ExampleTtsSource.gemini =>
         'Live source: Google Gemini Flash TTS. Audio streams to the speaker.',
       ExampleTtsSource.mimo =>
         'Live source: Xiaomi MiMo V2.5 TTS. Audio streams to the speaker.',
-      ExampleTtsSource.edge =>
-        'Experimental Edge source: unofficial service, availability may change. No API Key required.',
-      ExampleTtsSource.sample =>
-        'Demo source: bundled WAV sample. Select an online source above to synthesize your text.',
+      ExampleTtsSource.edge => 'Experimental Edge source: unofficial service, availability may change. No API Key required. Submit adjacent sentences together to reduce pauses.',
+      ExampleTtsSource.replay => 'Offline replay of a recorded Edge MP3 stream. Text and voice settings are ignored.',
+      ExampleTtsSource.sample => 'Demo source: bundled WAV sample. Select an online source above to synthesize your text.',
     };
     return Container(
       padding: const EdgeInsets.all(12),

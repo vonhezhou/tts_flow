@@ -12,7 +12,7 @@ import 'package:tts_flow_flutter/tts_flow_flutter.dart';
 /// can never add file-I/O backpressure to playback.
 PrioritizedOutput createPlaybackWithAsyncFileAuxiliary(File target) {
   return PrioritizedOutput(
-    primary: SpeakerOutput(backend: JustAudioBackend()),
+    primary: StreamAudioOutput(),
     auxiliaries: [AsyncFileAuxiliary(target)],
   );
 }
@@ -37,7 +37,7 @@ Future<TtsSynthesisResult> speakWithAsyncFileAuxiliary({
   final flow = TtsFlow(
     engine: engine,
     defaultOutput: PrioritizedOutput(
-      primary: SpeakerOutput(backend: JustAudioBackend()),
+      primary: StreamAudioOutput(),
       auxiliaries: [auxiliary],
     ),
   );

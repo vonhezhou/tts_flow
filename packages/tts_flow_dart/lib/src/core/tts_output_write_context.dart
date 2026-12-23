@@ -1,4 +1,5 @@
 import 'package:tts_flow_dart/src/core/audio_spec.dart';
+import 'package:tts_flow_dart/src/core/synthesis_control.dart';
 import 'package:tts_flow_dart/src/core/tts_request.dart';
 import 'package:tts_flow_dart/src/core/tts_voice.dart';
 
@@ -10,6 +11,7 @@ final class TtsOutputWriteContext {
     required this.voice,
     required this.options,
     this.params = const {},
+    this.control,
   });
 
   TtsOutputWriteContext copyWith({
@@ -19,6 +21,7 @@ final class TtsOutputWriteContext {
     TtsOptions? options,
     Map<String, Object>? params,
   }) => TtsOutputWriteContext(
+    control: control,
     requestKey: requestKey ?? this.requestKey,
     audioSpec: audioSpec ?? this.audioSpec,
     voice: voice ?? this.voice,
@@ -26,6 +29,7 @@ final class TtsOutputWriteContext {
     params: params ?? this.params,
   );
 
+  final SynthesisControl? control;
   final String requestKey;
   final TtsAudioSpec audioSpec;
   final TtsVoice? voice;

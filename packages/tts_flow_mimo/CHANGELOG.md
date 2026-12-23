@@ -2,6 +2,22 @@
 
 ## Unreleased
 
+- Add opt-in `requireDone` and `bodyIdleTimeout` for detecting interrupted
+  or stalled synthesis streams.
+
+- Add optional `onStage` diagnostics for HTTP submission, response headers,
+  initial body data and the first decoded PCM event.
+
+- Start streaming aligned multi-sample PCM from the first audio event without
+  waiting for another event. Preserve sample order and the final chunk marker.
+
+- Limit SSE events to 1 MiB by default with `maxSseEventBytes` and bound HTTP
+  error body processing to 16 KiB. Preserve status-based errors.
+- Release the response on `[DONE]` and report malformed SSE payloads as
+  `unsupportedFormat`.
+
+- Cancel in-flight synthesis while waiting for headers or SSE data. Keep the shared HTTP client available for subsequent requests.
+
 - Update `http` to 1.6 and refresh test/lint constraints without changing the
   transport or synthesis API.
 

@@ -7,6 +7,7 @@ import 'package:tts_flow_dart/src/core/tts_auxiliary_output.dart';
 import 'package:tts_flow_dart/src/core/tts_chunk.dart';
 import 'package:tts_flow_dart/src/core/tts_output.dart';
 import 'package:tts_flow_dart/src/core/tts_output_write_context.dart';
+import 'package:tts_flow_dart/src/output/session_playback.dart';
 
 /// A [TtsOutput] with one backpressure-participating primary output and
 /// optional non-blocking auxiliary observers.
@@ -21,7 +22,8 @@ import 'package:tts_flow_dart/src/core/tts_output_write_context.dart';
 /// completion policy for an auxiliary output. An auxiliary that performs
 /// asynchronous work owns those concerns itself. Use [MulticastOutput] when
 /// every child output must receive a complete, backpressure-coupled stream.
-final class PrioritizedOutput implements TtsOutput, PlaybackControllableOutput {
+final class PrioritizedOutput
+    implements TtsOutput, SessionPlaybackGroup, PendingPlaybackResume {
   PrioritizedOutput({
     required this.primary,
     List<TtsAuxiliaryOutput> auxiliaries = const [],
@@ -171,6 +173,28 @@ final class PrioritizedOutput implements TtsOutput, PlaybackControllableOutput {
   }
 
   @override
+  Future<void> resumePendingPlayback(String key) async {
+    if (primary case final PendingPlaybackResume pending) {
+      await pending.resumePendingPlayback(key);
+    }
+  }
+
+  @override
+  Future<void> stopForSession(String key, PlaybackStopBatch stop) =>
+      stop(_requirePlaybackOutput(), key);
+
+  @override
+  bool forwardsPlayback<T>(AudioArtifact? artifact) =>
+      supportsPlayback<T>(primary, artifact);
+
+  @override
+  bool retainsPlayback(String key) {
+    final output = primary;
+    return output is SessionPlaybackGroup &&
+        (output as SessionPlaybackGroup).retainsPlayback(key);
+  }
+
+  @override
   Future<void> stopPlayback(String requestKey) {
     return _requirePlaybackOutput().stopPlayback(requestKey);
   }
@@ -187,9 +211,9 @@ final class PrioritizedOutput implements TtsOutput, PlaybackControllableOutput {
       _writeContext = null;
       await _playbackCompletedSubscription?.cancel();
       await _playbackFailedSubscription?.cancel();
-      await _playbackCompletedController.close();
-      await _playbackFailedController.close();
-      await _auxiliaryErrorController.close();
+      unawaited(_playbackCompletedController.close());
+      unawaited(_playbackFailedController.close());
+      unawaited(_auxiliaryErrorController.close());
     }
   }
 

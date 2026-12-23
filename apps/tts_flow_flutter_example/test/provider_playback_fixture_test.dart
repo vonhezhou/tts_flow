@@ -4,7 +4,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:tts_flow_dart/tts_flow_dart.dart';
 
-import '../integration_test/support/provider_playback_fixture.dart';
+import 'package:tts_flow_flutter_example/provider_playback_fixture.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();

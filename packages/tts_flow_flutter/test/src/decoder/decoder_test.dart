@@ -6,9 +6,9 @@ import 'package:mocktail/mocktail.dart';
 import 'package:tts_flow_dart/tts_flow_dart.dart';
 import 'package:tts_flow_flutter/src/decoder/decoder_output.dart';
 
-class _MockTtsOutput extends Mock implements TtsOutput {}
+class _MockTtsOutput extends Mock implements TtsOutput;
 
-class _FakeTtsChunk extends Fake implements TtsChunk {}
+class _FakeTtsChunk extends Fake implements TtsChunk;
 
 final class _RecordingConverter {
   Uint8List? receivedInput;

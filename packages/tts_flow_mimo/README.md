@@ -19,6 +19,38 @@ Future<void> main() async {
 
 The adapter uses `https://api.xiaomimimo.com/v1/chat/completions` with
 `stream: true` and `audio.format: pcm16`. It exposes 24 kHz, 16-bit, mono PCM.
+
+When the first SSE audio event contains at least two complete PCM16 samples
+and no partial sample, the adapter immediately emits all but its last sample.
+The retained sample can carry the final marker for a one-event response.
+Subsequent events keep one-event lookahead. Concatenate chunks in order and
+use `isLastChunk` for completion. Chunk boundaries can differ from SSE events.
+
+For client-side measurements, set `engine.onStage` before starting synthesis.
+The synchronous observer receives the request key and a `MimoStage` enum.
+It reports submission to the HTTP client, response headers, the presence of
+a Server-Timing header if supplied, the first nonempty body block (possibly
+SSE metadata), and the first decoded PCM event. It exposes no header values,
+credentials, text or audio. Keep the observer fast. Its exceptions are ignored.
+The send-to-headers interval includes transport and service work.
+
+Cancellation stops waiting for response headers or SSE data and signals the
+individual HTTP request. Shared clients remain open. An injected HTTP client
+must support `http.Abortable` to interrupt the underlying network operation.
+
+Set `requireDone: true` when a consumer needs to distinguish a complete
+stream from a clean EOF after partial audio. Missing `[DONE]` or a completed
+stream without audio yields a network error. Set `bodyIdleTimeout` to bound
+the wait between response body events, including the wait for the first one.
+An idle timeout yields `TtsErrorCode.timeout`. Both checks are opt-in.
+
+The constructor option `maxSseEventBytes` defaults to 1 MiB per SSE event.
+It counts UTF-8 bytes including field names and normalized line endings,
+excluding the terminating blank line. A larger event fails the request with
+`TtsErrorCode.unsupportedFormat`. Error response processing stops at 16 KiB
+and preserves HTTP status classification. These limits do not bound transport
+buffers or total process memory.
+
 Use `TtsRequest.params` for MiMo-specific controls:
 
 - `mimoInstruction` (`String`): natural-language style control.
@@ -29,5 +61,5 @@ Use `TtsRequest.params` for MiMo-specific controls:
 For voice cloning, use a `TtsVoice` whose `voiceId` is the documented
 `data:audio/...;base64,...` value.
 
-`MimoTtsEngine.requestTimeout` controls the HTTP request deadline (30 seconds
+`MimoTtsEngine.requestTimeout` controls the response header deadline (30 seconds
 by default). Cancel an active request through its `TtsRequestHandle`.

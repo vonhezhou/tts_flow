@@ -19,7 +19,7 @@ request starts writing only after the previous write finishes or is canceled.
 Physical speaker playback may still be observable after a write finishes, but
 this does not imply concurrent mixing or concurrent output writes.
 
-By default, synthesis is eager: after A's output write finishes, B can begin
+By default, two playback requests may be outstanding: after A's output write finishes, B can begin
 synthesis while A is still physically playing. For a queued playback backend,
 limit the amount of synthesized-but-not-yet-terminal audio with:
 
@@ -37,6 +37,12 @@ only to outputs that retain controllable playback associations; unsynthesized
 text remains in the normal FIFO queue. Custom policies receive a snapshot and
 can call `flow.refreshSynthesisAdmission()` after their own state changes.
 
+Calling `dispose()` immediately rejects new work. Concurrent callers share the
+same cleanup. If initialization is still pending, shutdown waits for it to
+settle so a late output can be released. The original caller receives any
+initialization error. A paused event subscription receives its remaining events
+and completion when resumed and does not delay shutdown.
+
 When disposing a flow, active synthesis is first cancelled. The flow waits up
 to five seconds for the engine stream to end, then invokes `engine.dispose()`
 as the escalation step. It never releases an Output until the active stream has
@@ -49,7 +55,8 @@ grace period, dispose the engine, confirm that the active stream has exited,
 then dispose managed outputs. An engine must make `SynthesisControl`
 cancellation observable promptly and must not complete `dispose()` while its
 stream can still write. The timeout is a pre-escalation grace period, not a
-request-level network timeout.
+request-level network timeout. If cleanup fails, the flow attempts the remaining
+cleanup steps after the stream exits, then reports the first cleanup error.
 
 ## Input limits and request deadlines
 
@@ -84,6 +91,20 @@ When negotiation fails, `TtsErrorCode.formatNegotiationFailed` now includes
 diagnostic context in the message (shared formats/capabilities and preference
 inputs) to speed up integration debugging.
 
+### Opening idle PCM playback early
+
+With `TtsFlowConfig(openPcmPlaybackEarly: true)`, Flow calls `startWrite` before
+synthesis when the negotiated format is PCM, the output supports playback
+control and this Flow has no outstanding playback. Use this only for engines
+that honor the negotiated PCM descriptor. A different first audio format
+fails the request and cancels the open write.
+
+This can overlap device setup with network synthesis if the output starts
+the device asynchronously. Flow still awaits `startWrite` before synthesis,
+so a blocking output will delay the request. The device may stay open while
+waiting for the first audio event. The default is false. Other formats and
+requests queued behind active playback keep their first-chunk behavior.
+
 ## Current Feature Set
 
 - Pluggable engine contract via TtsEngine.
@@ -94,13 +115,14 @@ inputs) to speed up integration debugging.
   - Mp3/Wav/AacFileOutput
   - MulticastOutput (fanout to multiple outputs)
   - PrioritizedOutput (low-latency primary output with non-blocking observers)
-  - SpeakerOutput (backend abstraction baseline)
+  - PlaybackControllableOutput (optional playback contract)
 - Built-in utilities:
   - TtsFormatNegotiator
   - NonStreamingBridge
 - Queue orchestration and controls:
   - init
   - speak
+  - pauseSession / resumeSession / stopSession / isSessionPaused
   - pauseQueue / resumeQueue
   - stopActiveSynthesis
   - request-handle playback controls
@@ -109,6 +131,52 @@ inputs) to speed up integration debugging.
   - getAvailableVoices
   - getDefaultVoice
   - getDefaultVoiceForLocale
+
+Use `pauseSession()` to pause active playback and hold new requests and
+chunk delivery across all outputs on this flow. In-flight operations can
+still finish. Use `resumeSession()` to continue or `stopSession()` to clear
+pending requests, cancel synthesis and stop playback, including prefetched
+audio. Both preserve a separate `pauseQueue()`. Custom engines and outputs
+must honor cancellation so that stop can finish.
+
+If a device rejects a pause, the session keeps holding new requests and
+chunk delivery. `isSessionPaused` reports this hold. Retry `pauseSession()`
+to send the command to active players again, or call `resumeSession()` to
+release the hold. Once all active players acknowledge a pause, repeated
+pause calls are idempotent. Multicast players receive pause and resume
+commands independently. When playback completes or fails, the flow stops
+waiting for that player's pending pause or resume reply. It still waits for
+active siblings. Errors received after a terminal event are ignored. If a
+resume fails before the terminal event, the session stays on hold until
+you retry the resume or stop the session.
+
+An output whose queue stays paused during `startWrite` can implement
+`PendingPlaybackResume`. When a session resumes while a request is still
+opening, release that request's hold without waiting for admission. This
+keeps a queued request playable after the previous device fails. The
+request only gains playback controls once playback is associated with it.
+During multicast startup, a session resume reaches the opening branch and
+active branches independently. A failed resume keeps the session on hold.
+A branch that finishes during startup releases its control wait immediately,
+even if another branch is still opening.
+
+Session stop supersedes pending session pause and resume commands. An
+interrupted command can return before its device reply. Await `stopSession()`
+for shutdown and cleanup errors. Outputs may implement `PlaybackSessionStop`
+to discard all their requests together, including a pending write. Other
+outputs receive per-request stops after the writer has exited. A request
+handle always stops just its own playback.
+
+`PrioritizedOutput` forwards the primary's playback capabilities.
+`MulticastOutput` tracks each controllable child until it finishes. A session
+stop reaches each shared player once, even through nested wrappers. Retrying
+a failed stop targets the remaining players. Storage-only wrappers preserve
+chunks for late listeners and consume no playback slots. If only storage
+succeeds under `bestEffort`, the request releases its slot on finalization.
+A `failFast` rollback also stops already finalized playback for that request.
+Cancellation visits every active writer before reporting the first cleanup
+error under `failFast`. A single-request stop attempts every player for that
+request. A retry only targets players that have yet to stop.
 
 ## Voice Discovery
 
@@ -342,7 +410,7 @@ must not wait for recording, analytics, or application-owned processing:
 
 ```dart
 final output = PrioritizedOutput(
-  primary: SpeakerOutput(backend: backend),
+  primary: StreamAudioOutput(),
   auxiliaries: [
     appRecorder,
     playbackMetrics,
@@ -362,7 +430,7 @@ backpressure-coupled stream. For a full external processing pipeline, consume
 `TtsRequestHandle.chunks` in the application rather than expanding this
 package into a media graph.
 
-For a complete Flutter example with `JustAudioBackend` as the primary and a
+For a complete Flutter example with `StreamAudioOutput` as the primary and a
 bounded, asynchronous file auxiliary that drops remaining work after its first
 failure, see
 [`auxiliary_output_example.dart`](../../apps/tts_flow_flutter_example/lib/auxiliary_output_example.dart).
@@ -393,121 +461,23 @@ lifecycle reach a terminal state. It always resolves to one of:
   artifact;
 - `TtsSynthesisFailedResult`, containing the request error.
 
+If cancellation interrupts `finishWrite()` before it returns an artifact,
+the request stops and the queue can continue after cleanup. A successfully
+returned artifact still counts as completed when a stop races finalization.
+An output error without cancellation follows the configured failure policy.
+
 It does not wait for physical speaker playback. A `PlaybackAudioArtifact`
 therefore means that audio was handed to the playback backend, not that the
 device has finished playing it. Use request playback events for device-level
 completion or failure.
 
-## SpeakerBackend Implementation Checklist
+## Playback outputs
 
-Use this when implementing a custom backend for `SpeakerOutput`.
-
-Lifecycle per request:
-
-1. `init()` prepares backend resources before any playback begins.
-2. `startPlayback(requestKey, audioSpec)` creates session state and returns a
-   stable `playbackId`.
-3. `appendChunk(playbackId, chunks)` appends ordered bytes for that session.
-4. End with either:
-   - `finalizePlayback(playbackId)` when all synthesized bytes have been
-     handed to the backend.
-   - `stopPlayback(playbackId, reason)` for cancellation/interruption.
-5. If the backend can distinguish real device playback completion, emit
-   `playbackCompletedEvents` after the speaker actually finishes.
-6. `dispose()` must release resources even if a session is still active.
-
-Semantics:
-
-- `requestSynthesisCompleted` means synthesis/output writing is finished.
-- `requestPlaybackCompleted` means the speaker backend reported physical
-  playback completion.
-- `requestPlaybackFailed` means the physical player failed. It is independent
-  from synthesis completion, so it does not turn an already completed
-  `speak()` stream into an error or halt the synthesis queue.
-
-Implementation checklist:
-
-- Store per-session state by `playbackId`.
-- Preserve write order in `appendChunk`.
-- Reject unknown `playbackId` and writes after completion/stop.
-- Make `finalizePlayback` idempotent or clearly fail on second call.
-- Ensure `stopPlayback` is safe to call after partial writes.
-- Return capabilities from `supportedCapabilities` that match the real device.
-- Emit `playbackCompletedEvents` only for true physical completion.
-- If platform playback can fail asynchronously, implement
-  `SpeakerPlaybackFailureAwareBackend` and emit `SpeakerPlaybackFailedEvent`
-  with `TtsErrorCode.outputPlaybackFailed`.
-
-Reference skeleton:
-
-```dart
-final class MySpeakerBackend implements SpeakerBackend {
-  final _sessions = <String, List<int>>{};
-
-  @override
-  Stream<SpeakerPlaybackCompletedEvent> get playbackCompletedEvents =>
-      const Stream<SpeakerPlaybackCompletedEvent>.empty();
-
-  @override
-  Set<AudioCapability> get supportedCapabilities => {const Mp3Capability()};
-
-  @override
-  Future<void> init() async {}
-
-  @override
-  Future<String> startPlayback({
-    required String requestKey,
-    required TtsAudioSpec audioSpec,
-  }) async {
-    final playbackId = 'pb-$requestKey';
-    _sessions[playbackId] = <int>[];
-    return playbackId;
-  }
-
-  @override
-  Future<void> appendChunk({
-    required String playbackId,
-    required TtsChunk chunks,
-  }) async {
-    if (chunks is! TtsAudioChunk) {
-      return;
-    }
-
-    final buffer = _sessions[playbackId];
-    if (buffer == null) {
-      throw StateError('Unknown playbackId: $playbackId');
-    }
-    buffer.addAll(chunks.bytes);
-  }
-
-  @override
-  Future<void> finalizePlayback({required String playbackId}) async {
-    final buffer = _sessions.remove(playbackId);
-    if (buffer == null) {
-      throw StateError('Unknown playbackId: $playbackId');
-    }
-    // Replace with the backend's input-close behavior.
-  }
-
-  @override
-  Future<void> stopPlayback({required String playbackId, String? reason}) async {
-    _sessions.remove(playbackId);
-  }
-
-  @override
-  Future<void> pausePlayback({required String playbackId}) async {}
-
-  @override
-  Future<void> resumePlayback({required String playbackId}) async {}
-
-  @override
-  Future<void> dispose() async {
-    _sessions.clear();
-  }
-}
-```
-
-For a runnable reference, see `test/speaker_backend_reference_test.dart`.
+Implement TtsOutput and PlaybackControllableOutput for independent playback.
+Expose PlaybackTimelineReporter for request-scoped progress. Observe writeContext.control?.whenCanceled
+to unblock pending writes. For controllable outputs, audio produced before subscription
+or while the listener is paused is discarded from the observation stream. Request
+events report audioByteCount and audioSequenceNumber without retaining audio bytes.
 
 ## Development Commands
 

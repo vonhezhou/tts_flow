@@ -31,7 +31,6 @@ export 'src/output/mp3_file_output.dart';
 export 'src/output/multicast_output.dart';
 export 'src/output/null_output.dart';
 export 'src/output/prioritized_output.dart';
-export 'src/output/speaker_output.dart';
 export 'src/output/wav_file_output.dart';
 export 'src/service/format_negotiator.dart';
 export 'src/service/queue_scheduler.dart';

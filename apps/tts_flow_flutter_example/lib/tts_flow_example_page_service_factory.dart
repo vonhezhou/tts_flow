@@ -7,31 +7,32 @@ final class _ExampleServiceFactory {
   final ExampleSourceConfiguration configuration;
 
   Future<_ExampleServiceResources> create({
-    required JustAudioBackend backend,
+    required StreamAudioOutput backend,
     required Logger log,
   }) async {
     final temporaryDirectory = await getTemporaryDirectory();
+    await temporaryDirectory.create(recursive: true);
     // 每次切换来源独立存放，避免旧服务的异步收尾覆盖新服务的录音文件。
     final outputDirectory = await temporaryDirectory.createTemp(
       'tts_flow_example_',
     );
     final outputAudioPath = p.join(
       outputDirectory.path,
-      configuration.source == ExampleTtsSource.edge
+      configuration.source.usesMp3
           ? 'tts_flow_example.mp3'
           : 'tts_flow_example.wav',
     );
     final sampleAudioPath = configuration.source == ExampleTtsSource.sample
         ? await _copySampleAudioToTemp(outputDirectory)
         : null;
-    final engine = _createEngine(sampleAudioPath);
+    final engine = await _createEngine(sampleAudioPath);
     final service = TtsFlow(
       engine: engine,
       defaultOutput: PrioritizedOutput(
-        primary: SpeakerOutput(backend: backend),
+        primary: backend,
         auxiliaries: [
           _RecordingAuxiliaryOutput(
-            output: configuration.source == ExampleTtsSource.edge
+            output: configuration.source.usesMp3
                 ? Mp3FileOutput(outputAudioPath)
                 : WavFileOutput(outputAudioPath),
             log: log,
@@ -62,7 +63,14 @@ final class _ExampleServiceFactory {
     return sampleFile.path;
   }
 
-  TtsEngine _createEngine(String? sampleAudioPath) {
+  Future<TtsEngine> _createEngine(String? sampleAudioPath) async {
+    if (configuration.source == ExampleTtsSource.replay) {
+      return ProviderPlaybackFixtureEngine(
+        await ProviderPlaybackFixture.load(
+          manifestAsset: 'assets/fixtures/edge_mp3/continuous/manifest.json',
+        ),
+      );
+    }
     if (configuration.source == ExampleTtsSource.edge) {
       return EdgeExampleTtsEngine();
     }

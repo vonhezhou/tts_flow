@@ -1,4 +1,18 @@
-# Playback platform verification
+# 播放平台验证
+
+见[当前播放回归](playback_regression.md)。本轮 macOS 本地样本覆盖 Edge MP3 连续、抖动和无效输入，MiMo PCM 暂停恢复、停止换段，以及任意切块的 AAC-LC 和 Ogg Opus 正常、延迟与损坏数据。其他平台旧记录不代表新适配层通过。
+
+## 移动端会话与路由
+
+2026-12-21，iPhone 17（iOS 27.2 模拟器）与 Android API 37.2（Medium_Phone，只读、禁用宿主音频）各通过 3 项嵌套输出回归。整队停止后重启，三个 MP3 副本与输入一致。分别跳过当前段和预存段，均仅被跳过的段产生停止事件，保留段与新段依次完成且时长一致。macOS 27.3 同样通过。检查范围为事件、播放器时钟和副本字节，未测物理输出或波形。
+
+Android 首次因 Flutter 全局关闭 Android 支持而未发现设备，使用临时 XDG_CONFIG_HOME 后恢复识别。随后配置的镜像缺少 arm64_v8a_debug 与 flutter_embedding_debug，Gradle 在 checkDebugAarMetadata 退出。仅在测试进程取消 FLUTTER_STORAGE_BASE_URL 覆盖，使用默认源及 JDK 17 构建通过。两次环境失败均未进入播放，未修改全局配置。
+
+2026-12-20，iPhone 17（iOS 27.2 模拟器）和 Android API 37 模拟器均通过本地 MP3 会话集成用例。每端覆盖两条已交付请求和一条排队文本，验证暂停位置、恢复进度、停止事件、排队取消和重启。Android 示例通过 JDK 17 构建。
+
+同一批模拟器上，stream_audio 每端通过 5 项 PCM 序列、4 项原生路由通知和 9 项独立解码测试。TtsFlow 的暂停队列与迟到事件隔离由 Flutter 连接桩单测覆盖。分层验证范围和命令见[播放回归](playback_regression.md)。尚未验证移动端实物输出设备切换。
+
+## 旧播放器历史记录
 
 `JustAudioBackend` is exercised in ordinary unit tests on Linux and in native
 integration jobs where an audio-player implementation is available. The table

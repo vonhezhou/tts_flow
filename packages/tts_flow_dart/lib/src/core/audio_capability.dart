@@ -36,6 +36,8 @@ final class AacCapability extends AudioCapability {
 /// Capability for PCM format that constrains descriptor fields.
 final class PcmCapability extends AudioCapability {
   PcmCapability({
+    this.minSampleRateHz = wavMinSampleRateHz,
+    this.maxSampleRateHz = wavMaxSampleRateHz,
     Set<int>? sampleRatesHz,
     Set<int>? bitsPerSample,
     Set<int>? channels,
@@ -49,13 +51,18 @@ final class PcmCapability extends AudioCapability {
        channels = channels == null ? null : Set.unmodifiable(channels),
        encodings = encodings == null ? null : Set.unmodifiable(encodings),
        super(format: TtsAudioFormat.pcm) {
+    if (minSampleRateHz < wavMinSampleRateHz ||
+        maxSampleRateHz > wavMaxSampleRateHz ||
+        minSampleRateHz > maxSampleRateHz) {
+      throw ArgumentError('Invalid PCM sample rate range');
+    }
     for (final sampleRate in this.sampleRatesHz ?? const <int>{}) {
-      if (sampleRate < wavMinSampleRateHz || sampleRate > wavMaxSampleRateHz) {
+      if (sampleRate < minSampleRateHz || sampleRate > maxSampleRateHz) {
         throw ArgumentError.value(
           sampleRate,
           'sampleRatesHz',
-          'Each value must be within WAV range '
-              '[$wavMinSampleRateHz, $wavMaxSampleRateHz].',
+          'Each value must be within sample rate range '
+              '[$minSampleRateHz, $maxSampleRateHz].',
         );
       }
     }
@@ -83,14 +90,15 @@ final class PcmCapability extends AudioCapability {
 
   PcmCapability.wav() : this(encodings: Set.from(PcmEncoding.values));
 
+  final int minSampleRateHz;
+  final int maxSampleRateHz;
   final Set<int>? sampleRatesHz;
   final Set<int>? bitsPerSample;
   final Set<int>? channels;
   final Set<PcmEncoding>? encodings;
 
   bool supportsSampleRateHz(int sampleRateHz) {
-    if (sampleRateHz < wavMinSampleRateHz ||
-        sampleRateHz > wavMaxSampleRateHz) {
+    if (sampleRateHz < minSampleRateHz || sampleRateHz > maxSampleRateHz) {
       return false;
     }
     final values = sampleRatesHz;
@@ -161,12 +169,16 @@ final class PcmCapability extends AudioCapability {
   }
 
   bool _isOpenEnded() {
-    return sampleRatesHz == null && bitsPerSample == null && channels == null;
+    return minSampleRateHz == wavMinSampleRateHz &&
+        maxSampleRateHz == wavMaxSampleRateHz &&
+        sampleRatesHz == null &&
+        bitsPerSample == null &&
+        channels == null;
   }
 
   @override
   String toString() {
-    return 'PcmCapability(sampleRatesHz: $sampleRatesHz, '
+    return 'PcmCapability(range: $minSampleRateHz..$maxSampleRateHz, sampleRatesHz: $sampleRatesHz, '
         'bitsPerSample: $bitsPerSample, '
         'channels: $channels, '
         'encodings: $encodings)';
@@ -176,6 +188,8 @@ final class PcmCapability extends AudioCapability {
   bool operator ==(Object other) {
     return identical(this, other) ||
         other is PcmCapability &&
+            minSampleRateHz == other.minSampleRateHz &&
+            maxSampleRateHz == other.maxSampleRateHz &&
             _sameNullableIntSet(sampleRatesHz, other.sampleRatesHz) &&
             _sameNullableIntSet(bitsPerSample, other.bitsPerSample) &&
             _sameNullableIntSet(channels, other.channels) &&
@@ -184,6 +198,8 @@ final class PcmCapability extends AudioCapability {
 
   @override
   int get hashCode => Object.hash(
+    minSampleRateHz,
+    maxSampleRateHz,
     _hashNullableIntSet(sampleRatesHz),
     _hashNullableIntSet(bitsPerSample),
     _hashNullableIntSet(channels),

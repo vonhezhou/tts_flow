@@ -2,8 +2,15 @@
 
 ## Unreleased
 
+- Reject non-mono audio and conflicting sample rates on every SSE audio part.
+
+- Limit SSE events to 1 MiB by default with `maxSseEventBytes` and bound HTTP
+  error body processing to 16 KiB. Preserve status-based errors.
+
+- Cancel in-flight synthesis while waiting for headers or SSE data. Keep the shared HTTP client available for subsequent requests.
+
 - Refresh test and lint dependency constraints for the updated workspace SDK.
-- Upgrade `googleai_dart` to 13.0.0 without changing the synthesis API.
+- Require `googleai_dart` 13.1.0 or newer within 13.x without changing the synthesis API.
 - Raise the minimum Dart version to 3.12 to match the SDK requirement.
 
 ## 0.2.0

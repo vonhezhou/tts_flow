@@ -851,10 +851,14 @@ void main() {
     test(
       'bestEffort finalizes successful outputs and records failures',
       () async {
+        final failing = _FailingTestOutput(
+          outputId: 'failing',
+          failOnConsume: true,
+        );
         final output = MulticastOutput(
           outputs: [
             MemoryOutput(outputId: 'memory'),
-            _FailingTestOutput(outputId: 'failing', failOnConsume: true),
+            failing,
           ],
           errorPolicy: MulticastOutputErrorPolicy.bestEffort,
         );
@@ -877,6 +881,7 @@ void main() {
         expect(multicast.artifacts.keys, contains('memory'));
         expect(multicast.artifacts.keys, isNot(contains('failing')));
         expect(multicast.outputErrors.keys, contains('failing'));
+        expect(failing.cancelCalls, 1);
       },
     );
 
@@ -993,6 +998,7 @@ void main() {
       );
 
       expect(successfulThenRolledBack.cancelCalls, 1);
+      expect(failingFinalize.cancelCalls, 1);
     });
   });
 
