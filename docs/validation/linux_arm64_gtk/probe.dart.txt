@@ -1,0 +1,128 @@
+import 'dart:convert';
+import 'dart:io';
+import 'dart:typed_data';
+import 'package:flutter/widgets.dart';
+import 'package:stream_audio_linux/stream_audio_linux.dart';
+import 'package:stream_audio_platform_interface/stream_audio_platform_interface.dart';
+import 'package:tts_flow_dart/tts_flow_dart.dart';
+import 'package:tts_flow_flutter/tts_flow_flutter.dart';
+
+final class _MixedFiles with TtsEngineDefaults implements TtsEngine {
+  new(Map<String, dynamic> files, {Uint8List? interrupted}) {
+    for (final entry in const {
+      'MP3': TtsAudioSpec.mp3(),
+      'ADTS': TtsAudioSpec.aac(),
+      'OGG': TtsAudioSpec.opus(),
+    }.entries) {
+      _engines[entry.value.format.name] = FileTtsEngine(
+        engineId: entry.key,
+        chunkSizeBytes: 997,
+        provider: RawBytesContentProvider(
+          bytes: base64Decode(files[entry.key] as String),
+          audioSpec: entry.value,
+        ),
+      );
+    }
+    if (interrupted != null) {
+      _engines['interrupted'] = FileTtsEngine(
+        engineId: 'interrupted',
+        chunkSizeBytes: 997,
+        provider: RawBytesContentProvider(
+          bytes: interrupted,
+          audioSpec: const TtsAudioSpec.opus(),
+        ),
+      );
+    }
+  }
+
+  final _engines = <String, FileTtsEngine>{};
+  @override
+  String get engineId => 'mixed-files';
+  @override
+  int get maxInputCharacterCount => 0;
+  @override
+  bool get supportsStreaming => true;
+  @override
+  Set<AudioCapability> get outAudioCapabilities => {
+    for (final engine in _engines.values) ...engine.outAudioCapabilities,
+  };
+  @override
+  Future<List<TtsVoice>> getAvailableVoices({String? locale}) =>
+      _engines.values.first.getAvailableVoices(locale: locale);
+  @override
+  Future<TtsVoice> getDefaultVoice() => _engines.values.first.getDefaultVoice();
+  @override
+  Future<TtsVoice> getDefaultVoiceForLocale(String locale) =>
+      _engines.values.first.getDefaultVoiceForLocale(locale);
+  @override
+  Future<void> init() async {
+    for (final engine in _engines.values) {
+      await engine.init();
+    }
+  }
+
+  @override
+  Future<void> dispose() async {
+    for (final engine in _engines.values) {
+      await engine.dispose();
+    }
+  }
+
+  @override
+  Stream<TtsChunk> synthesize(
+    TtsRequest request,
+    SynthesisControl control,
+    TtsAudioSpec resolvedFormat,
+  ) {
+    final expected = request.text == 'interrupted'
+        ? TtsAudioFormat.opus.name
+        : request.text;
+    if (resolvedFormat.format.name != expected) {
+      throw StateError('Unexpected negotiated format: $resolvedFormat');
+    }
+    return _engines[request.text]!.synthesize(request, control, resolvedFormat);
+  }
+}
+
+
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  runApp(const SizedBox.shrink());
+  await WidgetsBinding.instance.endOfFrame;
+  final backend = StreamAudioPlatform.instance;
+  stdout.writeln('GTK first frame, backend=${backend.runtimeType}');
+  if (backend is! StreamAudioLinux) exit(42);
+  if (Platform.environment['PULSE_SINK'] != 'sequence') exit(43);
+  final files = jsonDecode(await File('sequence-fixtures.json').readAsString()) as Map<String,dynamic>;
+  final flow = TtsFlow(engine: _MixedFiles({
+    for (final key in ['MP3','ADTS','OGG']) key: files['SILENT_$key'],
+  }), defaultOutput: StreamAudioOutput());
+  await flow.init();
+  flow.sampleRateHz=48000;
+  try {
+    final pending = <TtsRequestHandle>[];
+    Future<void> collect() async {
+      final request = pending.removeAt(0);
+      final end = await request.events.last.timeout(const Duration(seconds:5));
+      if (end.type != TtsRequestEventType.requestPlaybackCompleted ||
+          end.requestKey != request.requestKey ||
+          end.playedDuration != const Duration(milliseconds:384) ||
+          request.hasActivePlayback ||
+          await request.synthesisResult is! TtsSynthesisCompletedResult) {
+        throw StateError('Unexpected request completion ${end.type} ${end.playedDuration}');
+      }
+      stdout.writeln('PASS ${end.type.name} ${end.playedDuration}');
+    }
+    for (final format in [TtsAudioFormat.mp3,TtsAudioFormat.aac,TtsAudioFormat.opus]) {
+      if (pending.length==2) await collect();
+      flow.preferredFormat=format;
+      pending.add(flow.speak(format.name));
+    }
+    while (pending.isNotEmpty) {
+      await collect();
+    }
+  } finally {
+    await flow.dispose();
+  }
+  exit(0);
+}

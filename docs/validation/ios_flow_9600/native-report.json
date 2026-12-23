@@ -1,0 +1,171 @@
+{
+  "activeSamples": 13,
+  "activeCounts": {
+    "AVAudioConverter": [
+      0,
+      1
+    ],
+    "AVAudioEngine": [
+      1
+    ],
+    "AVAudioPCMBuffer": [
+      16,
+      17,
+      18,
+      20
+    ],
+    "AVAudioPlayerNode": [
+      1
+    ],
+    "AVAudioSession": [
+      1
+    ],
+    "CompressedOutput": [
+      2
+    ],
+    "PcmOutput": [
+      1
+    ],
+    "PlayerEvents": [
+      3
+    ]
+  },
+  "disposedCounts": {
+    "AVAudioConverter": 0,
+    "AVAudioEngine": 0,
+    "AVAudioPCMBuffer": 0,
+    "AVAudioPlayerNode": 0,
+    "AVAudioSession": 1,
+    "CompressedOutput": 0,
+    "PcmOutput": 0,
+    "PlayerEvents": 0
+  },
+  "samples": [
+    {
+      "completed": 20,
+      "footprintBytes": 115690016,
+      "untaggedBytes": 95633408,
+      "mallocBytes": 12812288,
+      "mallocObjects": 55324,
+      "audioAllocated": "405K",
+      "audioObjects": 86
+    },
+    {
+      "completed": 800,
+      "footprintBytes": 128846368,
+      "untaggedBytes": 108265472,
+      "mallocBytes": 14909440,
+      "mallocObjects": 96058,
+      "audioAllocated": "404K",
+      "audioObjects": 76
+    },
+    {
+      "completed": 1600,
+      "footprintBytes": 137726496,
+      "untaggedBytes": 115965952,
+      "mallocBytes": 15630336,
+      "mallocObjects": 112564,
+      "audioAllocated": "371K",
+      "audioObjects": 73
+    },
+    {
+      "completed": 2400,
+      "footprintBytes": 143706656,
+      "untaggedBytes": 121733120,
+      "mallocBytes": 16203776,
+      "mallocObjects": 129411,
+      "audioAllocated": "404K",
+      "audioObjects": 80
+    },
+    {
+      "completed": 3200,
+      "footprintBytes": 149162528,
+      "untaggedBytes": 125108224,
+      "mallocBytes": 17465344,
+      "mallocObjects": 145955,
+      "audioAllocated": "405K",
+      "audioObjects": 86
+    },
+    {
+      "completed": 4000,
+      "footprintBytes": 149473824,
+      "untaggedBytes": 125108224,
+      "mallocBytes": 17612800,
+      "mallocObjects": 162646,
+      "audioAllocated": "385K",
+      "audioObjects": 71
+    },
+    {
+      "completed": 4800,
+      "footprintBytes": 149670432,
+      "untaggedBytes": 125124608,
+      "mallocBytes": 18038784,
+      "mallocObjects": 179396,
+      "audioAllocated": "404K",
+      "audioObjects": 80
+    },
+    {
+      "completed": 5600,
+      "footprintBytes": 153094688,
+      "untaggedBytes": 125157376,
+      "mallocBytes": 21413888,
+      "mallocObjects": 195957,
+      "audioAllocated": "404K",
+      "audioObjects": 84
+    },
+    {
+      "completed": 6400,
+      "footprintBytes": 153471520,
+      "untaggedBytes": 125206528,
+      "mallocBytes": 21594112,
+      "mallocObjects": 212550,
+      "audioAllocated": "385K",
+      "audioObjects": 71
+    },
+    {
+      "completed": 7200,
+      "footprintBytes": 154208800,
+      "untaggedBytes": 125730816,
+      "mallocBytes": 21954560,
+      "mallocObjects": 229181,
+      "audioAllocated": "404K",
+      "audioObjects": 76
+    },
+    {
+      "completed": 8000,
+      "footprintBytes": 154978848,
+      "untaggedBytes": 126238720,
+      "mallocBytes": 22216704,
+      "mallocObjects": 245911,
+      "audioAllocated": "404K",
+      "audioObjects": 80
+    },
+    {
+      "completed": 8800,
+      "footprintBytes": 155830816,
+      "untaggedBytes": 126795776,
+      "mallocBytes": 22331392,
+      "mallocObjects": 262516,
+      "audioAllocated": "386K",
+      "audioObjects": 75
+    },
+    {
+      "completed": 9580,
+      "footprintBytes": 156092960,
+      "untaggedBytes": 126812160,
+      "mallocBytes": 22609920,
+      "mallocObjects": 278825,
+      "audioAllocated": "385K",
+      "audioObjects": 71
+    },
+    {
+      "completed": "disposed",
+      "footprintBytes": 155912736,
+      "untaggedBytes": 126828544,
+      "mallocBytes": 21561344,
+      "mallocObjects": 278152,
+      "audioAllocated": "65K",
+      "audioObjects": 12
+    }
+  ]
+}

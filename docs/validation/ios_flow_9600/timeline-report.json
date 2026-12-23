@@ -1,0 +1,225 @@
+{
+  "activeSamples": 13,
+  "activeCounts": {
+    "AVAudioConverter": [
+      0,
+      1
+    ],
+    "AVAudioEngine": [
+      1
+    ],
+    "AVAudioPCMBuffer": [
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22
+    ],
+    "AVAudioPlayerNode": [
+      1
+    ],
+    "AVAudioSession": [
+      1
+    ],
+    "CompressedOutput": [
+      2
+    ],
+    "PcmOutput": [
+      1
+    ],
+    "PlayerEvents": [
+      3
+    ]
+  },
+  "disposedCounts": {
+    "AVAudioConverter": 0,
+    "AVAudioEngine": 0,
+    "AVAudioPCMBuffer": 0,
+    "AVAudioPlayerNode": 0,
+    "AVAudioSession": 1,
+    "CompressedOutput": 0,
+    "PcmOutput": 0,
+    "PlayerEvents": 0
+  },
+  "samples": [
+    {
+      "completed": 20,
+      "footprintBytes": 114641440,
+      "untaggedBytes": 94912512,
+      "mallocBytes": 12566528,
+      "mallocObjects": 55019,
+      "audioAllocated": "405K",
+      "audioObjects": 86
+    },
+    {
+      "completed": 800,
+      "footprintBytes": 129796640,
+      "untaggedBytes": 108937216,
+      "mallocBytes": 14663680,
+      "mallocObjects": 96050,
+      "audioAllocated": "405K",
+      "audioObjects": 86
+    },
+    {
+      "completed": 1600,
+      "footprintBytes": 138824224,
+      "untaggedBytes": 116637696,
+      "mallocBytes": 15630336,
+      "mallocObjects": 112777,
+      "audioAllocated": "385K",
+      "audioObjects": 69
+    },
+    {
+      "completed": 2400,
+      "footprintBytes": 144132640,
+      "untaggedBytes": 122552320,
+      "mallocBytes": 15384576,
+      "mallocObjects": 112909,
+      "audioAllocated": "404K",
+      "audioObjects": 76
+    },
+    {
+      "completed": 3200,
+      "footprintBytes": 146737696,
+      "untaggedBytes": 125157376,
+      "mallocBytes": 15368192,
+      "mallocObjects": 112914,
+      "audioAllocated": "404K",
+      "audioObjects": 82
+    },
+    {
+      "completed": 4000,
+      "footprintBytes": 148113952,
+      "untaggedBytes": 126205952,
+      "mallocBytes": 15532032,
+      "mallocObjects": 129445,
+      "audioAllocated": "385K",
+      "audioObjects": 73
+    },
+    {
+      "completed": 4800,
+      "footprintBytes": 150997536,
+      "untaggedBytes": 127221760,
+      "mallocBytes": 17563648,
+      "mallocObjects": 146119,
+      "audioAllocated": "404K",
+      "audioObjects": 80
+    },
+    {
+      "completed": 5600,
+      "footprintBytes": 151030304,
+      "untaggedBytes": 127254528,
+      "mallocBytes": 17580032,
+      "mallocObjects": 146201,
+      "audioAllocated": "404K",
+      "audioObjects": 84
+    },
+    {
+      "completed": 6400,
+      "footprintBytes": 151095840,
+      "untaggedBytes": 127336448,
+      "mallocBytes": 17367040,
+      "mallocObjects": 146198,
+      "audioAllocated": "385K",
+      "audioObjects": 73
+    },
+    {
+      "completed": 7200,
+      "footprintBytes": 151833120,
+      "untaggedBytes": 127860736,
+      "mallocBytes": 17612800,
+      "mallocObjects": 162771,
+      "audioAllocated": "404K",
+      "audioObjects": 76
+    },
+    {
+      "completed": 8000,
+      "footprintBytes": 152062496,
+      "untaggedBytes": 127778816,
+      "mallocBytes": 17940480,
+      "mallocObjects": 179537,
+      "audioAllocated": "395K",
+      "audioObjects": 84
+    },
+    {
+      "completed": 8800,
+      "footprintBytes": 152685088,
+      "untaggedBytes": 128335872,
+      "mallocBytes": 17809408,
+      "mallocObjects": 179556,
+      "audioAllocated": "385K",
+      "audioObjects": 73
+    },
+    {
+      "completed": 9580,
+      "footprintBytes": 152701472,
+      "untaggedBytes": 128417792,
+      "mallocBytes": 17760256,
+      "mallocObjects": 179574,
+      "audioAllocated": "385K",
+      "audioObjects": 73
+    },
+    {
+      "completed": "disposed",
+      "footprintBytes": 152586784,
+      "untaggedBytes": 128434176,
+      "mallocBytes": 16695296,
+      "mallocObjects": 178879,
+      "audioAllocated": "65K",
+      "audioObjects": 12
+    }
+  ],
+  "timelineIntervals": [
+    {
+      "start": 20,
+      "end": 1600,
+      "enabled": true,
+      "mallocObjectDelta": 57758,
+      "perRequest": 36.556,
+      "footprintDeltaBytes": 24182784
+    },
+    {
+      "start": 1600,
+      "end": 3200,
+      "enabled": false,
+      "mallocObjectDelta": 137,
+      "perRequest": 0.086,
+      "footprintDeltaBytes": 7913472
+    },
+    {
+      "start": 3200,
+      "end": 4800,
+      "enabled": true,
+      "mallocObjectDelta": 33205,
+      "perRequest": 20.753,
+      "footprintDeltaBytes": 4259840
+    },
+    {
+      "start": 4800,
+      "end": 6400,
+      "enabled": false,
+      "mallocObjectDelta": 79,
+      "perRequest": 0.049,
+      "footprintDeltaBytes": 98304
+    },
+    {
+      "start": 6400,
+      "end": 8000,
+      "enabled": true,
+      "mallocObjectDelta": 33339,
+      "perRequest": 20.837,
+      "footprintDeltaBytes": 966656
+    },
+    {
+      "start": 8000,
+      "end": 9580,
+      "enabled": false,
+      "mallocObjectDelta": 37,
+      "perRequest": 0.023,
+      "footprintDeltaBytes": 638976
+    }
+  ]
+}

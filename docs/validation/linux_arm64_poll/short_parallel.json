@@ -1,0 +1,148 @@
+{
+  "ORIGINAL": [
+    {
+      "minOverlapMs": 57474,
+      "clients": [
+        {
+          "exitCode": 1,
+          "startNs": 3646409126,
+          "stopNs": 61524942112,
+          "userUs": 6686767,
+          "systemUs": 1882713,
+          "seams": 2399,
+          "gapsAfter": {
+            "48": 56,
+            "80": 105,
+            "112": 22,
+            "118": 73,
+            "143": 91,
+            "161": 454,
+            "195": 18,
+            "231": 292,
+            "277": 50,
+            "280": 38,
+            "811": 122
+          },
+          "elapsedMs": 57670,
+          "maxRssBytes": 197369856
+        },
+        {
+          "exitCode": 1,
+          "startNs": 3646463168,
+          "stopNs": 61529640737,
+          "userUs": 6715717,
+          "systemUs": 1957552,
+          "seams": 2399,
+          "gapsAfter": {
+            "53": 94,
+            "88": 62,
+            "126": 109,
+            "195": 191,
+            "441": 155,
+            "1593": 105,
+            "1656": 130,
+            "1698": 202,
+            "1714": 104,
+            "1760": 283,
+            "1798": 86,
+            "1837": 400,
+            "1870": 255,
+            "1903": 454,
+            "1938": 70
+          },
+          "elapsedMs": 57688,
+          "maxRssBytes": 195178496
+        }
+      ]
+    },
+    {
+      "minOverlapMs": 57462,
+      "clients": [
+        {
+          "exitCode": 1,
+          "startNs": 62373574029,
+          "stopNs": 120219606682,
+          "userUs": 5545771,
+          "systemUs": 1568603,
+          "seams": 2399,
+          "gapsAfter": {
+            "61": 258,
+            "97": 128,
+            "127": 81,
+            "182": 138,
+            "249": 107
+          },
+          "elapsedMs": 57658,
+          "maxRssBytes": 195063808
+        },
+        {
+          "exitCode": 0,
+          "startNs": 62374237363,
+          "stopNs": 120212550973,
+          "userUs": 5513669,
+          "systemUs": 1593307,
+          "seams": 2399,
+          "gapsAfter": {},
+          "elapsedMs": 57651,
+          "maxRssBytes": 195854336
+        }
+      ]
+    }
+  ],
+  "SOAK3": [
+    {
+      "minOverlapMs": 57456,
+      "clients": [
+        {
+          "exitCode": 0,
+          "startNs": 62205688654,
+          "stopNs": 120019830806,
+          "userUs": 7519865,
+          "systemUs": 2303945,
+          "seams": 2399,
+          "gapsAfter": {},
+          "elapsedMs": 57636,
+          "maxRssBytes": 194867200
+        },
+        {
+          "exitCode": 0,
+          "startNs": 62205688737,
+          "stopNs": 120028419306,
+          "userUs": 7037086,
+          "systemUs": 2382384,
+          "seams": 2399,
+          "gapsAfter": {},
+          "elapsedMs": 57643,
+          "maxRssBytes": 193454080
+        }
+      ]
+    },
+    {
+      "minOverlapMs": 57469,
+      "clients": [
+        {
+          "exitCode": 0,
+          "startNs": 3883212626,
+          "stopNs": 61682986862,
+          "userUs": 7106561,
+          "systemUs": 2244729,
+          "seams": 2399,
+          "gapsAfter": {},
+          "elapsedMs": 57635,
+          "maxRssBytes": 194215936
+        },
+        {
+          "exitCode": 0,
+          "startNs": 3883243376,
+          "stopNs": 61692200362,
+          "userUs": 6733470,
+          "systemUs": 2118300,
+          "seams": 2399,
+          "gapsAfter": {},
+          "elapsedMs": 57643,
+          "maxRssBytes": 196018176
+        }
+      ]
+    }
+  ]
+}

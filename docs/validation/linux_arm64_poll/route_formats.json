@@ -1,0 +1,106 @@
+[
+  {
+    "switchDefault": false,
+    "cancelWaiter": false,
+    "rate": 48000,
+    "channels": 2,
+    "originalFrames": 4800,
+    "inputFrames": 3456,
+    "recoveredFrames": 3456
+  },
+  {
+    "switchDefault": false,
+    "cancelWaiter": true,
+    "rate": 48000,
+    "channels": 2,
+    "originalFrames": 5280,
+    "inputFrames": 2304,
+    "recoveredFrames": 2304
+  },
+  {
+    "switchDefault": true,
+    "cancelWaiter": false,
+    "rate": 48000,
+    "channels": 2,
+    "originalFrames": 4800,
+    "inputFrames": 3456,
+    "recoveredFrames": 3456
+  },
+  {
+    "switchDefault": true,
+    "cancelWaiter": true,
+    "rate": 48000,
+    "channels": 2,
+    "originalFrames": 5760,
+    "inputFrames": 2304,
+    "recoveredFrames": 2304
+  },
+  {
+    "switchDefault": true,
+    "cancelWaiter": false,
+    "rate": 48000,
+    "channels": 1,
+    "originalFrames": 5280,
+    "inputFrames": 3456,
+    "directFrames": 3456,
+    "recoveredFrames": 3456
+  },
+  {
+    "switchDefault": true,
+    "cancelWaiter": true,
+    "rate": 48000,
+    "channels": 1,
+    "originalFrames": 4800,
+    "inputFrames": 2304,
+    "directFrames": 2304,
+    "recoveredFrames": 2304
+  },
+  {
+    "switchDefault": true,
+    "cancelWaiter": false,
+    "rate": 44100,
+    "channels": 2,
+    "originalFrames": 5760,
+    "inputFrames": 3456,
+    "directFrames": 3165,
+    "recoveredFrames": 3165,
+    "extraActiveFrames": 20,
+    "extraPeak": 1203
+  },
+  {
+    "switchDefault": true,
+    "cancelWaiter": true,
+    "rate": 44100,
+    "channels": 2,
+    "originalFrames": 5760,
+    "inputFrames": 2304,
+    "directFrames": 2106,
+    "recoveredFrames": 2106,
+    "extraActiveFrames": 21,
+    "extraPeak": 1261
+  },
+  {
+    "switchDefault": true,
+    "cancelWaiter": false,
+    "rate": 44100,
+    "channels": 1,
+    "originalFrames": 5280,
+    "inputFrames": 3456,
+    "directFrames": 3165,
+    "recoveredFrames": 3165,
+    "extraActiveFrames": 20,
+    "extraPeak": 605
+  },
+  {
+    "switchDefault": true,
+    "cancelWaiter": true,
+    "rate": 44100,
+    "channels": 1,
+    "originalFrames": 5760,
+    "inputFrames": 2304,
+    "directFrames": 2106,
+    "recoveredFrames": 2106,
+    "extraActiveFrames": 21,
+    "extraPeak": 634
+  }
+]

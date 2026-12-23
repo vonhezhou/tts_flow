@@ -1,0 +1,188 @@
+{
+  "platform": "iOS 27.2 simulator",
+  "buildMode": "debug",
+  "initialJitter": {
+    "passed": 32,
+    "failed": "Encoded speech fixtures edge_mp3 jitter native playback",
+    "expected": "non-empty waitingEvents",
+    "actual": []
+  },
+  "suites": {
+    "playback_regression": {
+      "passed": 13,
+      "tests": [
+        "prefetched PCM requests finish in order with independent clocks",
+        "session pause, resume and stop cover prefetch and allow restart",
+        "nested session stop preserves MP3 copies and restarts",
+        "nested skip current MP3 preserves neighbor",
+        "nested skip prefetched MP3 preserves neighbor",
+        "prefetched mimo_mp3 keeps a clock per encoded request",
+        "prefetched derived_aac keeps a clock per encoded request",
+        "prefetched derived_opus keeps a clock per encoded request",
+        "mimo native pause resumes finalized audio",
+        "mimo native stop followed immediately by next request",
+        "mimo_mp3 native pause resumes finalized audio",
+        "mimo_mp3 native stop followed immediately by next request",
+        "long MiMo MP3 stream recover from three supply gaps"
+      ],
+      "metrics": [
+        {
+          "case": "mimo-pause-resume",
+          "platform": "iOS",
+          "buildMode": "debug",
+          "requestToFirstAudioMs": 7.782,
+          "firstAudioToPlayingMs": 16.602,
+          "playedDurationMs": 2720,
+          "playingTransitions": 2,
+          "recoveries": []
+        },
+        {
+          "case": "mimo-stop-next",
+          "platform": "iOS",
+          "buildMode": "debug",
+          "requestToFirstAudioMs": 11.119,
+          "firstAudioToPlayingMs": 10.889,
+          "playedDurationMs": 2720,
+          "playingTransitions": 1,
+          "recoveries": []
+        },
+        {
+          "case": "mimo_mp3-pause-resume",
+          "platform": "iOS",
+          "buildMode": "debug",
+          "requestToFirstAudioMs": 2.481,
+          "firstAudioToPlayingMs": 28.043,
+          "playedDurationMs": 2976,
+          "playingTransitions": 2,
+          "recoveries": []
+        },
+        {
+          "case": "mimo_mp3-stop-next",
+          "platform": "iOS",
+          "buildMode": "debug",
+          "requestToFirstAudioMs": 2.255,
+          "firstAudioToPlayingMs": 25.909,
+          "playedDurationMs": 2976,
+          "playingTransitions": 1,
+          "recoveries": []
+        },
+        {
+          "case": "mimo-mp3-long-gap-gated",
+          "platform": "iOS",
+          "buildMode": "debug",
+          "requestToFirstAudioMs": 3.368,
+          "firstAudioToPlayingMs": 26.741,
+          "playedDurationMs": 55848,
+          "playingTransitions": 4,
+          "recoveries": [
+            {
+              "requestKey": "request-1",
+              "gap": 0,
+              "recoveryMs": 735
+            },
+            {
+              "requestKey": "request-1",
+              "gap": 1,
+              "recoveryMs": 735
+            },
+            {
+              "requestKey": "request-1",
+              "gap": 2,
+              "recoveryMs": 724
+            }
+          ]
+        }
+      ]
+    },
+    "provider_backpressure": {
+      "passed": 3,
+      "tests": [
+        "captured MP3 backpressure releases the source on session stop",
+        "MiMo native PCM backpressure, cancel and recovery",
+        "Gemini native PCM backpressure, cancel and recovery"
+      ],
+      "observations": [
+        "MP3 reads=84 accepted=82 recovery=0:00:02.976000",
+        "MiMo buffered=0:00:05.961333 pulls=7 recovery=0:00:00.200000",
+        "Gemini buffered=0:00:05.961333 pulls=9 recovery=0:00:00.200000"
+      ]
+    },
+    "stream_audio_jitter": {
+      "passed": 34,
+      "tests": [
+        "Fragmented encoded stream derived_aac gap=0ms completes",
+        "Fragmented encoded stream derived_aac gap=2500ms completes",
+        "Fragmented encoded stream derived_aac corrupt fragmented payload fails once",
+        "Fragmented encoded stream derived_opus gap=0ms completes",
+        "Fragmented encoded stream derived_opus gap=2500ms completes",
+        "Fragmented encoded stream derived_opus corrupt fragmented payload fails once",
+        "Encoded speech fixtures edge_mp3 underflow after confirmed playback",
+        "Encoded speech fixtures edge_mp3 continuous native playback",
+        "Encoded speech fixtures edge_mp3 jitter native playback",
+        "Encoded speech fixtures edge_mp3 invalid native playback",
+        "Encoded speech fixtures mimo_mp3 continuous native playback",
+        "Encoded speech fixtures mimo_mp3 jitter native playback",
+        "Encoded speech fixtures mimo_mp3 invalid native playback",
+        "Encoded speech fixtures derived_aac continuous native playback",
+        "Encoded speech fixtures derived_aac jitter native playback",
+        "Encoded speech fixtures derived_aac invalid native playback",
+        "Encoded speech fixtures derived_opus continuous native playback",
+        "Encoded speech fixtures derived_opus jitter native playback",
+        "Encoded speech fixtures derived_opus invalid native playback",
+        "Captured Gemini PCM long fixture plays to completion",
+        "Captured Gemini PCM continuous replays recorded timing and completes once",
+        "Captured Gemini PCM jitter replays recorded timing and completes once",
+        "Captured Gemini PCM invalid arrival metadata is rejected before playback",
+        "Gemini SDK mock transport plays existing PCM through TtsFlow",
+        "Synthetic MP3 (offline) continuous MP3 replay",
+        "Synthetic MP3 (offline) jitter MP3 replay",
+        "Synthetic MP3 (offline) invalid MP3 replay",
+        "Captured MiMo PCM long fixture plays to completion",
+        "Captured MiMo PCM continuous fixture completes with attributed waiting",
+        "Captured MiMo PCM jitter fixture completes with attributed waiting",
+        "Captured MiMo PCM invalid arrival metadata is rejected before playback",
+        "StreamAudioOutput controlled jitter a complete PCM/WAV source plays to completion",
+        "StreamAudioOutput controlled jitter continuous supply completes without stream underflow",
+        "StreamAudioOutput controlled jitter controlled stream underflow recovers and completes once"
+      ],
+      "observations": [
+        "EDGE_GAP playingBeforeSecond=false waits=0"
+      ]
+    },
+    "mimo_mp3_replay": {
+      "passed": 2,
+      "tests": [
+        "MiMo captured MP3 replay: continuous",
+        "MiMo captured MP3 replay: per-event"
+      ],
+      "metrics": [
+        {
+          "platform": "iOS",
+          "mode": "continuous",
+          "requests": 1,
+          "audioEvents": 137,
+          "bytes": 448032,
+          "playedUs": 55848000,
+          "elapsedMs": 56133,
+          "bufferingTransitions": 0
+        },
+        {
+          "platform": "iOS",
+          "mode": "per-event",
+          "requests": 137,
+          "audioEvents": 137,
+          "bytes": 448032,
+          "playedUs": 55296000,
+          "elapsedMs": 55402,
+          "bufferingTransitions": 0
+        }
+      ]
+    },
+    "example_ui": {
+      "passed": 1,
+      "tests": [
+        "example playback controls and source switching work at compact width"
+      ]
+    }
+  }
+}

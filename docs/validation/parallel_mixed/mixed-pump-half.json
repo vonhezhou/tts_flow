@@ -1,0 +1,411 @@
+{
+  "commonMs": 45889,
+  "clients": [
+    {
+      "startNs": 431245020619083,
+      "stopNs": 431317124989291,
+      "count": 180,
+      "capacityMs": 15,
+      "exitCode": 1,
+      "client": "client-0",
+      "pid": 39096,
+      "elapsedMs": 69186,
+      "cpuPercentOfCore": 16.63,
+      "samples": 7,
+      "peakFootprintBytes": 116868152,
+      "wavePassed": false,
+      "gaps": {
+        "windows": [
+          {
+            "pos": 19333,
+            "submitted": 19333,
+            "silence": 302,
+            "pumps": 6,
+            "maxHeld": 123,
+            "firstPending": true,
+            "lastPending": false,
+            "uncreditedBeforeNext": 227,
+            "nextCredit": 227,
+            "elapsedUs": 17918,
+            "maxBetweenUs": 4913,
+            "maxCollectUs": 86,
+            "maxRefillUs": 76
+          },
+          {
+            "pos": 41876,
+            "submitted": 41876,
+            "silence": 720,
+            "pumps": 1,
+            "maxHeld": 0,
+            "firstPending": true,
+            "lastPending": true,
+            "uncreditedBeforeNext": 720,
+            "nextCredit": 141,
+            "elapsedUs": 2967,
+            "maxBetweenUs": 2666,
+            "maxCollectUs": 225,
+            "maxRefillUs": 76
+          },
+          {
+            "pos": 188474,
+            "submitted": 188474,
+            "silence": 25,
+            "pumps": 1,
+            "maxHeld": 87,
+            "firstPending": true,
+            "lastPending": true,
+            "uncreditedBeforeNext": 633,
+            "nextCredit": 141,
+            "elapsedUs": 2962,
+            "maxBetweenUs": 2650,
+            "maxCollectUs": 235,
+            "maxRefillUs": 77
+          },
+          {
+            "pos": 369268,
+            "submitted": 369268,
+            "silence": 209,
+            "pumps": 7,
+            "maxHeld": 20,
+            "firstPending": true,
+            "lastPending": false,
+            "uncreditedBeforeNext": 251,
+            "nextCredit": 251,
+            "elapsedUs": 14271,
+            "maxBetweenUs": 2831,
+            "maxCollectUs": 266,
+            "maxRefillUs": 88
+          },
+          {
+            "pos": 443232,
+            "submitted": 443232,
+            "silence": 30,
+            "pumps": 2,
+            "maxHeld": 69,
+            "firstPending": true,
+            "lastPending": true,
+            "uncreditedBeforeNext": 651,
+            "nextCredit": 125,
+            "elapsedUs": 4064,
+            "maxBetweenUs": 2525,
+            "maxCollectUs": 117,
+            "maxRefillUs": 33
+          },
+          {
+            "pos": 443412,
+            "submitted": 443412,
+            "silence": 84,
+            "pumps": 2,
+            "maxHeld": 14,
+            "firstPending": true,
+            "lastPending": true,
+            "uncreditedBeforeNext": 706,
+            "nextCredit": 85,
+            "elapsedUs": 5585,
+            "maxBetweenUs": 2525,
+            "maxCollectUs": 221,
+            "maxRefillUs": 135
+          },
+          {
+            "pos": 443511,
+            "submitted": 443511,
+            "silence": 261,
+            "pumps": 3,
+            "maxHeld": 0,
+            "firstPending": true,
+            "lastPending": true,
+            "uncreditedBeforeNext": 720,
+            "nextCredit": 720,
+            "elapsedUs": 7931,
+            "maxBetweenUs": 2526,
+            "maxCollectUs": 158,
+            "maxRefillUs": 13
+          },
+          {
+            "pos": 817109,
+            "submitted": 817109,
+            "silence": 110,
+            "pumps": 1,
+            "maxHeld": 0,
+            "firstPending": true,
+            "lastPending": true,
+            "uncreditedBeforeNext": 720,
+            "nextCredit": 131,
+            "elapsedUs": 2725,
+            "maxBetweenUs": 2366,
+            "maxCollectUs": 268,
+            "maxRefillUs": 91
+          },
+          {
+            "pos": 817240,
+            "submitted": 817240,
+            "silence": 120,
+            "pumps": 6,
+            "maxHeld": 176,
+            "firstPending": true,
+            "lastPending": true,
+            "uncreditedBeforeNext": 210,
+            "nextCredit": 0,
+            "elapsedUs": 15711,
+            "maxBetweenUs": 2561,
+            "maxCollectUs": 816,
+            "maxRefillUs": 850
+          },
+          {
+            "pos": 853644,
+            "submitted": 853644,
+            "silence": 39,
+            "pumps": 1,
+            "maxHeld": 0,
+            "firstPending": true,
+            "lastPending": true,
+            "uncreditedBeforeNext": 720,
+            "nextCredit": 138,
+            "elapsedUs": 2894,
+            "maxBetweenUs": 2527,
+            "maxCollectUs": 299,
+            "maxRefillUs": 68
+          },
+          {
+            "pos": 1021183,
+            "submitted": 1021183,
+            "silence": 116,
+            "pumps": 1,
+            "maxHeld": 0,
+            "firstPending": true,
+            "lastPending": true,
+            "uncreditedBeforeNext": 720,
+            "nextCredit": 135,
+            "elapsedUs": 2811,
+            "maxBetweenUs": 2528,
+            "maxCollectUs": 224,
+            "maxRefillUs": 59
+          }
+        ],
+        "summary": {
+          "positions": 23687,
+          "heldPositions": 4291,
+          "maxBetweenUs": 7362
+        },
+        "count": 11,
+        "frames": 2016,
+        "longest": [
+          41876,
+          720
+        ],
+        "first": [
+          [
+            19333,
+            302
+          ],
+          [
+            41876,
+            720
+          ],
+          [
+            188474,
+            25
+          ],
+          [
+            369268,
+            209
+          ]
+        ],
+        "byCodec": [
+          375,
+          482,
+          1159
+        ],
+        "nearBoundary": 0
+      }
+    },
+    {
+      "startNs": 431255016446041,
+      "stopNs": 431327096216750,
+      "count": 180,
+      "capacityMs": 15,
+      "exitCode": 1,
+      "client": "client-1",
+      "pid": 39130,
+      "elapsedMs": 69154,
+      "cpuPercentOfCore": 16.08,
+      "samples": 7,
+      "peakFootprintBytes": 114885664,
+      "wavePassed": false,
+      "gaps": {
+        "windows": [
+          {
+            "pos": 337313,
+            "submitted": 337313,
+            "silence": 238,
+            "pumps": 1,
+            "maxHeld": 26,
+            "firstPending": true,
+            "lastPending": true,
+            "uncreditedBeforeNext": 694,
+            "nextCredit": 132,
+            "elapsedUs": 2716,
+            "maxBetweenUs": 2479,
+            "maxCollectUs": 186,
+            "maxRefillUs": 51
+          },
+          {
+            "pos": 541469,
+            "submitted": 541469,
+            "silence": 54,
+            "pumps": 1,
+            "maxHeld": 0,
+            "firstPending": true,
+            "lastPending": true,
+            "uncreditedBeforeNext": 720,
+            "nextCredit": 131,
+            "elapsedUs": 2722,
+            "maxBetweenUs": 2572,
+            "maxCollectUs": 117,
+            "maxRefillUs": 33
+          },
+          {
+            "pos": 3016386,
+            "submitted": 3016386,
+            "silence": 119,
+            "pumps": 1,
+            "maxHeld": 0,
+            "firstPending": true,
+            "lastPending": true,
+            "uncreditedBeforeNext": 720,
+            "nextCredit": 143,
+            "elapsedUs": 2985,
+            "maxBetweenUs": 2523,
+            "maxCollectUs": 404,
+            "maxRefillUs": 58
+          }
+        ],
+        "summary": {
+          "positions": 23956,
+          "heldPositions": 4169,
+          "maxBetweenUs": 4579
+        },
+        "count": 3,
+        "frames": 411,
+        "longest": [
+          337313,
+          238
+        ],
+        "first": [
+          [
+            337313,
+            238
+          ],
+          [
+            541469,
+            54
+          ],
+          [
+            3016386,
+            119
+          ]
+        ],
+        "byCodec": [
+          238,
+          119,
+          54
+        ],
+        "nearBoundary": 0
+      }
+    },
+    {
+      "startNs": 431265249546000,
+      "stopNs": 431337477168625,
+      "count": 180,
+      "capacityMs": 15,
+      "exitCode": 1,
+      "client": "client-2",
+      "pid": 39174,
+      "elapsedMs": 69160,
+      "cpuPercentOfCore": 18.17,
+      "samples": 7,
+      "peakFootprintBytes": 114410528,
+      "wavePassed": false,
+      "gaps": {
+        "windows": [
+          {
+            "pos": 44302,
+            "submitted": 44302,
+            "silence": 63,
+            "pumps": 1,
+            "maxHeld": 0,
+            "firstPending": true,
+            "lastPending": true,
+            "uncreditedBeforeNext": 720,
+            "nextCredit": 122,
+            "elapsedUs": 2576,
+            "maxBetweenUs": 2538,
+            "maxCollectUs": 26,
+            "maxRefillUs": 12
+          },
+          {
+            "pos": 50065,
+            "submitted": 50065,
+            "silence": 111,
+            "pumps": 6,
+            "maxHeld": 38,
+            "firstPending": true,
+            "lastPending": true,
+            "uncreditedBeforeNext": 682,
+            "nextCredit": 647,
+            "elapsedUs": 14349,
+            "maxBetweenUs": 2634,
+            "maxCollectUs": 58,
+            "maxRefillUs": 36
+          },
+          {
+            "pos": 2524826,
+            "submitted": 2524826,
+            "silence": 109,
+            "pumps": 1,
+            "maxHeld": 0,
+            "firstPending": true,
+            "lastPending": true,
+            "uncreditedBeforeNext": 720,
+            "nextCredit": 156,
+            "elapsedUs": 3125,
+            "maxBetweenUs": 2556,
+            "maxCollectUs": 510,
+            "maxRefillUs": 59
+          }
+        ],
+        "summary": {
+          "positions": 23656,
+          "heldPositions": 5577,
+          "maxBetweenUs": 4350
+        },
+        "count": 3,
+        "frames": 283,
+        "longest": [
+          50065,
+          111
+        ],
+        "first": [
+          [
+            44302,
+            63
+          ],
+          [
+            50065,
+            111
+          ],
+          [
+            2524826,
+            109
+          ]
+        ],
+        "byCodec": [
+          0,
+          109,
+          174
+        ],
+        "nearBoundary": 1
+      }
+    }
+  ]
+}

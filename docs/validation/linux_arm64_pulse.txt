@@ -1,0 +1,35 @@
+Linux (none) 6.12.115-0-virt #1-Alpine SMP PREEMPT_DYNAMIC 2026-11-01 10:34:06 aarch64 Linux
+3.22.8
+2
+00:00 +0: disposal releases the paused sink before observers resume
+00:01 +1: moving a paused stream releases a backpressured writer
+00:06 +2: moving a paused stream releases blocked Ogg input for the next request
+routeChanged: Ogg input stalled after 13958 of 49127 bytes
+00:18 +3: suspending the sink releases a backpressured writer
+00:32 +4: suspending the sink releases blocked Ogg input for the next request
+outputStalled: Ogg input stalled after 13958 of 49127 bytes
+00:54 +5: moving a stream while its sink is suspended releases a backpressured writer
+00:58 +6: moving a stream while its sink is suspended releases blocked Ogg input for the next request
+routeChanged: Ogg input stalled after 13958 of 49127 bytes
+01:11 +7: TtsFlow isolates two failed requests after PulseAudio moves
+01:15 +8: All tests passed!
+
+00:00 +0: TtsFlow preserves split frames across three requests on stereo
+00:01 +1: All tests passed!
+
+Matched 57600 stereo frames across three requests
+2
+00:00 +0: TtsFlow preserves split frames across three requests after switching to mono
+00:01 +1: All tests passed!
+
+Matched 57600 mono frames across three requests
+00:00 +0: TtsFlow preserves split frames across three requests after private service restart
+00:03 +1: All tests passed!
+
+Matched 57600 stereo frames across three requests
+2
+00:00 +0: TtsFlow preserves split frames across three requests after replacing the only output
+00:03 +1: All tests passed!
+
+Matched 57600 stereo frames across three requests
+EXIT=0

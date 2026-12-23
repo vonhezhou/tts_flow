@@ -1,0 +1,815 @@
+{
+  "commonMs": 44943,
+  "clients": [
+    {
+      "startNs": 431455590933708,
+      "stopNs": 431528724012375,
+      "count": 180,
+      "capacityMs": 15,
+      "exitCode": 1,
+      "client": "client-0",
+      "pid": 39689,
+      "elapsedMs": 69230,
+      "cpuPercentOfCore": 14.37,
+      "samples": 7,
+      "peakFootprintBytes": 124109880,
+      "wavePassed": false,
+      "gaps": {
+        "windows": [
+          {
+            "pos": 4320,
+            "submitted": 4320,
+            "silence": 244,
+            "pumps": 5,
+            "maxHeld": 120,
+            "firstPending": true,
+            "lastPending": true,
+            "uncreditedBeforeNext": 600,
+            "nextCredit": 600,
+            "elapsedUs": 13141,
+            "maxBetweenUs": 2611,
+            "maxCollectUs": 76,
+            "maxRefillUs": 12,
+            "native": {
+              "uncredited": 0,
+              "unreadAtSample": 0,
+              "sampleAgeUs": 2543,
+              "notificationRelativeUs": null
+            }
+          },
+          {
+            "pos": 18360,
+            "submitted": 18360,
+            "silence": 141,
+            "pumps": 4,
+            "maxHeld": 72,
+            "firstPending": true,
+            "lastPending": false,
+            "uncreditedBeforeNext": 459,
+            "nextCredit": 0,
+            "elapsedUs": 12254,
+            "maxBetweenUs": 4555,
+            "maxCollectUs": 263,
+            "maxRefillUs": 670,
+            "native": {
+              "uncredited": 459,
+              "unreadAtSample": 99,
+              "sampleAgeUs": 4321,
+              "notificationRelativeUs": null
+            }
+          },
+          {
+            "pos": 18434,
+            "submitted": 18432,
+            "silence": 48,
+            "pumps": 1,
+            "maxHeld": 0,
+            "firstPending": false,
+            "lastPending": false,
+            "uncreditedBeforeNext": 531,
+            "nextCredit": 459,
+            "elapsedUs": 1034,
+            "maxBetweenUs": 690,
+            "maxCollectUs": 225,
+            "maxRefillUs": 119,
+            "native": {
+              "uncredited": 72,
+              "unreadAtSample": 72,
+              "sampleAgeUs": 1532,
+              "notificationRelativeUs": 68
+            }
+          },
+          {
+            "pos": 19332,
+            "submitted": 19332,
+            "silence": 93,
+            "pumps": 5,
+            "maxHeld": 124,
+            "firstPending": true,
+            "lastPending": false,
+            "uncreditedBeforeNext": 296,
+            "nextCredit": 0,
+            "elapsedUs": 12398,
+            "maxBetweenUs": 3965,
+            "maxCollectUs": 51,
+            "maxRefillUs": 47,
+            "native": {
+              "uncredited": 296,
+              "unreadAtSample": 172,
+              "sampleAgeUs": 7045,
+              "notificationRelativeUs": null
+            }
+          },
+          {
+            "pos": 1917648,
+            "submitted": 1917648,
+            "silence": 24,
+            "pumps": 3,
+            "maxHeld": 140,
+            "firstPending": true,
+            "lastPending": true,
+            "uncreditedBeforeNext": 580,
+            "nextCredit": 361,
+            "elapsedUs": 8846,
+            "maxBetweenUs": 3015,
+            "maxCollectUs": 368,
+            "maxRefillUs": 79,
+            "native": {
+              "uncredited": 219,
+              "unreadAtSample": 219,
+              "sampleAgeUs": 2695,
+              "notificationRelativeUs": null
+            }
+          },
+          {
+            "pos": 2903184,
+            "submitted": 2903184,
+            "silence": 125,
+            "pumps": 2,
+            "maxHeld": 154,
+            "firstPending": true,
+            "lastPending": true,
+            "uncreditedBeforeNext": 566,
+            "nextCredit": 67,
+            "elapsedUs": 5510,
+            "maxBetweenUs": 2523,
+            "maxCollectUs": 324,
+            "maxRefillUs": 32,
+            "native": {
+              "uncredited": 499,
+              "unreadAtSample": 499,
+              "sampleAgeUs": 4337,
+              "notificationRelativeUs": null
+            }
+          },
+          {
+            "pos": 2904264,
+            "submitted": 2904264,
+            "silence": 538,
+            "pumps": 1,
+            "maxHeld": 131,
+            "firstPending": true,
+            "lastPending": true,
+            "uncreditedBeforeNext": 589,
+            "nextCredit": 129,
+            "elapsedUs": 2692,
+            "maxBetweenUs": 2520,
+            "maxCollectUs": 138,
+            "maxRefillUs": 34,
+            "native": {
+              "uncredited": 460,
+              "unreadAtSample": 446,
+              "sampleAgeUs": 2814,
+              "notificationRelativeUs": null
+            }
+          },
+          {
+            "pos": 2904444,
+            "submitted": 2904444,
+            "silence": 72,
+            "pumps": 8,
+            "maxHeld": 94,
+            "firstPending": true,
+            "lastPending": true,
+            "uncreditedBeforeNext": 626,
+            "nextCredit": 446,
+            "elapsedUs": 21596,
+            "maxBetweenUs": 2525,
+            "maxCollectUs": 658,
+            "maxRefillUs": 550,
+            "native": {
+              "uncredited": 180,
+              "unreadAtSample": 180,
+              "sampleAgeUs": 2913,
+              "notificationRelativeUs": null
+            }
+          },
+          {
+            "pos": 2937348,
+            "submitted": 2937348,
+            "silence": 150,
+            "pumps": 5,
+            "maxHeld": 126,
+            "firstPending": true,
+            "lastPending": true,
+            "uncreditedBeforeNext": 594,
+            "nextCredit": 594,
+            "elapsedUs": 13780,
+            "maxBetweenUs": 2521,
+            "maxCollectUs": 534,
+            "maxRefillUs": 32,
+            "native": {
+              "uncredited": 0,
+              "unreadAtSample": 0,
+              "sampleAgeUs": 1212,
+              "notificationRelativeUs": null
+            }
+          },
+          {
+            "pos": 2942208,
+            "submitted": 2942208,
+            "silence": 314,
+            "pumps": 5,
+            "maxHeld": 170,
+            "firstPending": true,
+            "lastPending": true,
+            "uncreditedBeforeNext": 550,
+            "nextCredit": 264,
+            "elapsedUs": 10782,
+            "maxBetweenUs": 2559,
+            "maxCollectUs": 237,
+            "maxRefillUs": 60,
+            "native": {
+              "uncredited": 286,
+              "unreadAtSample": 286,
+              "sampleAgeUs": 2673,
+              "notificationRelativeUs": null
+            }
+          },
+          {
+            "pos": 3107196,
+            "submitted": 3107196,
+            "silence": 236,
+            "pumps": 1,
+            "maxHeld": 110,
+            "firstPending": true,
+            "lastPending": true,
+            "uncreditedBeforeNext": 610,
+            "nextCredit": 126,
+            "elapsedUs": 2663,
+            "maxBetweenUs": 2561,
+            "maxCollectUs": 30,
+            "maxRefillUs": 72,
+            "native": {
+              "uncredited": 484,
+              "unreadAtSample": 364,
+              "sampleAgeUs": 2748,
+              "notificationRelativeUs": null
+            }
+          },
+          {
+            "pos": 3126528,
+            "submitted": 3126528,
+            "silence": 174,
+            "pumps": 6,
+            "maxHeld": 130,
+            "firstPending": true,
+            "lastPending": true,
+            "uncreditedBeforeNext": 590,
+            "nextCredit": 590,
+            "elapsedUs": 17168,
+            "maxBetweenUs": 2522,
+            "maxCollectUs": 581,
+            "maxRefillUs": 627,
+            "native": {
+              "uncredited": 0,
+              "unreadAtSample": 0,
+              "sampleAgeUs": 166,
+              "notificationRelativeUs": null
+            }
+          }
+        ],
+        "summary": {
+          "positions": 16839,
+          "heldPositions": 16620,
+          "maxBetweenUs": 4982
+        },
+        "count": 12,
+        "frames": 2159,
+        "longest": [
+          2904264,
+          538
+        ],
+        "first": [
+          [
+            4320,
+            244
+          ],
+          [
+            18360,
+            141
+          ],
+          [
+            18434,
+            48
+          ],
+          [
+            19332,
+            93
+          ]
+        ],
+        "byCodec": [
+          1085,
+          1050,
+          24
+        ],
+        "nearBoundary": 2
+      }
+    },
+    {
+      "startNs": 431466652558416,
+      "stopNs": 431538852492333,
+      "count": 180,
+      "capacityMs": 15,
+      "exitCode": 1,
+      "client": "client-1",
+      "pid": 39724,
+      "elapsedMs": 69212,
+      "cpuPercentOfCore": 16.9,
+      "samples": 7,
+      "peakFootprintBytes": 122864672,
+      "wavePassed": false,
+      "gaps": {
+        "windows": [
+          {
+            "pos": 7740,
+            "submitted": 7740,
+            "silence": 31,
+            "pumps": 3,
+            "maxHeld": 151,
+            "firstPending": true,
+            "lastPending": true,
+            "uncreditedBeforeNext": 569,
+            "nextCredit": 361,
+            "elapsedUs": 7729,
+            "maxBetweenUs": 2551,
+            "maxCollectUs": 29,
+            "maxRefillUs": 16,
+            "native": {
+              "uncredited": 208,
+              "unreadAtSample": 89,
+              "sampleAgeUs": 2283,
+              "notificationRelativeUs": null
+            }
+          },
+          {
+            "pos": 19332,
+            "submitted": 19332,
+            "silence": 28,
+            "pumps": 3,
+            "maxHeld": 124,
+            "firstPending": true,
+            "lastPending": false,
+            "uncreditedBeforeNext": 361,
+            "nextCredit": 0,
+            "elapsedUs": 5586,
+            "maxBetweenUs": 3516,
+            "maxCollectUs": 24,
+            "maxRefillUs": 18,
+            "native": {
+              "uncredited": 361,
+              "unreadAtSample": 361,
+              "sampleAgeUs": 7704,
+              "notificationRelativeUs": null
+            }
+          },
+          {
+            "pos": 2417292,
+            "submitted": 2417292,
+            "silence": 59,
+            "pumps": 4,
+            "maxHeld": 154,
+            "firstPending": true,
+            "lastPending": true,
+            "uncreditedBeforeNext": 566,
+            "nextCredit": 428,
+            "elapsedUs": 12061,
+            "maxBetweenUs": 2575,
+            "maxCollectUs": 584,
+            "maxRefillUs": 888,
+            "native": {
+              "uncredited": 138,
+              "unreadAtSample": 62,
+              "sampleAgeUs": 998,
+              "notificationRelativeUs": null
+            }
+          },
+          {
+            "pos": 2418372,
+            "submitted": 2418372,
+            "silence": 660,
+            "pumps": 9,
+            "maxHeld": 142,
+            "firstPending": true,
+            "lastPending": true,
+            "uncreditedBeforeNext": 578,
+            "nextCredit": 578,
+            "elapsedUs": 24710,
+            "maxBetweenUs": 3217,
+            "maxCollectUs": 440,
+            "maxRefillUs": 127,
+            "native": {
+              "uncredited": 0,
+              "unreadAtSample": 0,
+              "sampleAgeUs": 1708,
+              "notificationRelativeUs": null
+            }
+          },
+          {
+            "pos": 2456676,
+            "submitted": 2456676,
+            "silence": 91,
+            "pumps": 5,
+            "maxHeld": 172,
+            "firstPending": true,
+            "lastPending": true,
+            "uncreditedBeforeNext": 548,
+            "nextCredit": 548,
+            "elapsedUs": 14441,
+            "maxBetweenUs": 3100,
+            "maxCollectUs": 272,
+            "maxRefillUs": 693,
+            "native": {
+              "uncredited": 0,
+              "unreadAtSample": 0,
+              "sampleAgeUs": 705,
+              "notificationRelativeUs": null
+            }
+          },
+          {
+            "pos": 2621664,
+            "submitted": 2621664,
+            "silence": 225,
+            "pumps": 2,
+            "maxHeld": 143,
+            "firstPending": true,
+            "lastPending": true,
+            "uncreditedBeforeNext": 577,
+            "nextCredit": 43,
+            "elapsedUs": 5463,
+            "maxBetweenUs": 2535,
+            "maxCollectUs": 388,
+            "maxRefillUs": 36,
+            "native": {
+              "uncredited": 534,
+              "unreadAtSample": 534,
+              "sampleAgeUs": 5400,
+              "notificationRelativeUs": null
+            }
+          },
+          {
+            "pos": 2640816,
+            "submitted": 2640816,
+            "silence": 108,
+            "pumps": 1,
+            "maxHeld": 65,
+            "firstPending": true,
+            "lastPending": true,
+            "uncreditedBeforeNext": 655,
+            "nextCredit": 120,
+            "elapsedUs": 3099,
+            "maxBetweenUs": 2521,
+            "maxCollectUs": 529,
+            "maxRefillUs": 49,
+            "native": {
+              "uncredited": 535,
+              "unreadAtSample": 535,
+              "sampleAgeUs": 2798,
+              "notificationRelativeUs": null
+            }
+          }
+        ],
+        "summary": {
+          "positions": 17028,
+          "heldPositions": 16817,
+          "maxBetweenUs": 4365
+        },
+        "count": 7,
+        "frames": 1202,
+        "longest": [
+          2418372,
+          660
+        ],
+        "first": [
+          [
+            7740,
+            31
+          ],
+          [
+            19332,
+            28
+          ],
+          [
+            2417292,
+            59
+          ],
+          [
+            2418372,
+            660
+          ]
+        ],
+        "byCodec": [
+          31,
+          344,
+          827
+        ],
+        "nearBoundary": 0
+      }
+    },
+    {
+      "startNs": 431476842736625,
+      "stopNs": 431549118125125,
+      "count": 180,
+      "capacityMs": 15,
+      "exitCode": 1,
+      "client": "client-2",
+      "pid": 39764,
+      "elapsedMs": 69241,
+      "cpuPercentOfCore": 14.83,
+      "samples": 7,
+      "peakFootprintBytes": 117736504,
+      "wavePassed": false,
+      "gaps": {
+        "windows": [
+          {
+            "pos": 1927908,
+            "submitted": 1927908,
+            "silence": 180,
+            "pumps": 3,
+            "maxHeld": 163,
+            "firstPending": true,
+            "lastPending": true,
+            "uncreditedBeforeNext": 557,
+            "nextCredit": 317,
+            "elapsedUs": 7627,
+            "maxBetweenUs": 2521,
+            "maxCollectUs": 220,
+            "maxRefillUs": 25,
+            "native": {
+              "uncredited": 240,
+              "unreadAtSample": 197,
+              "sampleAgeUs": 2360,
+              "notificationRelativeUs": null
+            }
+          },
+          {
+            "pos": 1929168,
+            "submitted": 1929168,
+            "silence": 469,
+            "pumps": 1,
+            "maxHeld": 60,
+            "firstPending": true,
+            "lastPending": true,
+            "uncreditedBeforeNext": 660,
+            "nextCredit": 120,
+            "elapsedUs": 2627,
+            "maxBetweenUs": 2520,
+            "maxCollectUs": 82,
+            "maxRefillUs": 25,
+            "native": {
+              "uncredited": 540,
+              "unreadAtSample": 540,
+              "sampleAgeUs": 2554,
+              "notificationRelativeUs": null
+            }
+          },
+          {
+            "pos": 1962252,
+            "submitted": 1962252,
+            "silence": 43,
+            "pumps": 2,
+            "maxHeld": 147,
+            "firstPending": true,
+            "lastPending": true,
+            "uncreditedBeforeNext": 573,
+            "nextCredit": 62,
+            "elapsedUs": 5261,
+            "maxBetweenUs": 2517,
+            "maxCollectUs": 248,
+            "maxRefillUs": 20,
+            "native": {
+              "uncredited": 511,
+              "unreadAtSample": 511,
+              "sampleAgeUs": 5018,
+              "notificationRelativeUs": null
+            }
+          },
+          {
+            "pos": 1967472,
+            "submitted": 1967472,
+            "silence": 109,
+            "pumps": 1,
+            "maxHeld": 48,
+            "firstPending": true,
+            "lastPending": true,
+            "uncreditedBeforeNext": 672,
+            "nextCredit": 134,
+            "elapsedUs": 2713,
+            "maxBetweenUs": 2611,
+            "maxCollectUs": 78,
+            "maxRefillUs": 24,
+            "native": {
+              "uncredited": 538,
+              "unreadAtSample": 420,
+              "sampleAgeUs": 2576,
+              "notificationRelativeUs": null
+            }
+          },
+          {
+            "pos": 2126520,
+            "submitted": 2126520,
+            "silence": 161,
+            "pumps": 2,
+            "maxHeld": 170,
+            "firstPending": true,
+            "lastPending": true,
+            "uncreditedBeforeNext": 550,
+            "nextCredit": 47,
+            "elapsedUs": 5902,
+            "maxBetweenUs": 2865,
+            "maxCollectUs": 307,
+            "maxRefillUs": 26,
+            "native": {
+              "uncredited": 503,
+              "unreadAtSample": 503,
+              "sampleAgeUs": 5415,
+              "notificationRelativeUs": null
+            }
+          },
+          {
+            "pos": 2126880,
+            "submitted": 2126880,
+            "silence": 19,
+            "pumps": 3,
+            "maxHeld": 108,
+            "firstPending": true,
+            "lastPending": true,
+            "uncreditedBeforeNext": 612,
+            "nextCredit": 489,
+            "elapsedUs": 7791,
+            "maxBetweenUs": 2539,
+            "maxCollectUs": 416,
+            "maxRefillUs": 68,
+            "native": {
+              "uncredited": 123,
+              "unreadAtSample": 113,
+              "sampleAgeUs": 2361,
+              "notificationRelativeUs": null
+            }
+          },
+          {
+            "pos": 2132280,
+            "submitted": 2132280,
+            "silence": 163,
+            "pumps": 1,
+            "maxHeld": 171,
+            "firstPending": true,
+            "lastPending": true,
+            "uncreditedBeforeNext": 549,
+            "nextCredit": 91,
+            "elapsedUs": 2678,
+            "maxBetweenUs": 2570,
+            "maxCollectUs": 85,
+            "maxRefillUs": 23,
+            "native": {
+              "uncredited": 458,
+              "unreadAtSample": 458,
+              "sampleAgeUs": 2842,
+              "notificationRelativeUs": null
+            }
+          },
+          {
+            "pos": 2151432,
+            "submitted": 2151432,
+            "silence": 204,
+            "pumps": 3,
+            "maxHeld": 53,
+            "firstPending": true,
+            "lastPending": true,
+            "uncreditedBeforeNext": 667,
+            "nextCredit": 247,
+            "elapsedUs": 8230,
+            "maxBetweenUs": 2561,
+            "maxCollectUs": 257,
+            "maxRefillUs": 27,
+            "native": {
+              "uncredited": 420,
+              "unreadAtSample": 420,
+              "sampleAgeUs": 2589,
+              "notificationRelativeUs": null
+            }
+          },
+          {
+            "pos": 2172024,
+            "submitted": 2172024,
+            "silence": 51,
+            "pumps": 2,
+            "maxHeld": 179,
+            "firstPending": true,
+            "lastPending": true,
+            "uncreditedBeforeNext": 541,
+            "nextCredit": 121,
+            "elapsedUs": 5496,
+            "maxBetweenUs": 2575,
+            "maxCollectUs": 317,
+            "maxRefillUs": 29,
+            "native": {
+              "uncredited": 420,
+              "unreadAtSample": 221,
+              "sampleAgeUs": 5231,
+              "notificationRelativeUs": null
+            }
+          },
+          {
+            "pos": 2193588,
+            "submitted": 2193588,
+            "silence": 53,
+            "pumps": 2,
+            "maxHeld": 173,
+            "firstPending": true,
+            "lastPending": true,
+            "uncreditedBeforeNext": 547,
+            "nextCredit": 124,
+            "elapsedUs": 5012,
+            "maxBetweenUs": 2524,
+            "maxCollectUs": 115,
+            "maxRefillUs": 27,
+            "native": {
+              "uncredited": 423,
+              "unreadAtSample": 209,
+              "sampleAgeUs": 5160,
+              "notificationRelativeUs": null
+            }
+          },
+          {
+            "pos": 2229300,
+            "submitted": 2229300,
+            "silence": 24,
+            "pumps": 2,
+            "maxHeld": 178,
+            "firstPending": true,
+            "lastPending": true,
+            "uncreditedBeforeNext": 542,
+            "nextCredit": 123,
+            "elapsedUs": 5263,
+            "maxBetweenUs": 2526,
+            "maxCollectUs": 134,
+            "maxRefillUs": 29,
+            "native": {
+              "uncredited": 419,
+              "unreadAtSample": 248,
+              "sampleAgeUs": 5330,
+              "notificationRelativeUs": null
+            }
+          },
+          {
+            "pos": 3104856,
+            "submitted": 3104856,
+            "silence": 180,
+            "pumps": 1,
+            "maxHeld": 73,
+            "firstPending": true,
+            "lastPending": true,
+            "uncreditedBeforeNext": 647,
+            "nextCredit": 172,
+            "elapsedUs": 3568,
+            "maxBetweenUs": 2658,
+            "maxCollectUs": 664,
+            "maxRefillUs": 246,
+            "native": {
+              "uncredited": 475,
+              "unreadAtSample": 382,
+              "sampleAgeUs": 2040,
+              "notificationRelativeUs": null
+            }
+          }
+        ],
+        "summary": {
+          "positions": 16432,
+          "heldPositions": 16223,
+          "maxBetweenUs": 6639
+        },
+        "count": 12,
+        "frames": 1656,
+        "longest": [
+          1929168,
+          469
+        ],
+        "first": [
+          [
+            1927908,
+            180
+          ],
+          [
+            1929168,
+            469
+          ],
+          [
+            1962252,
+            43
+          ],
+          [
+            1967472,
+            109
+          ]
+        ],
+        "byCodec": [
+          255,
+          495,
+          906
+        ],
+        "nearBoundary": 1
+      }
+    }
+  ]
+}

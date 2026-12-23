@@ -1,0 +1,6 @@
+00:00 +0: Ogg recovery target=replacement switch=true
+Shell: Ogg paused active=(request-1, request-2) next=false
+Shell: Ogg route failed=request-1 cause=AudioException(routeChanged): PulseAudio output changed
+00:05 +0 -1: Ogg recovery target=replacement switch=true [E]
+  Bad state: Expected 2 route failures, saw 1
+  tool/pulse_route_test.dart 438:55  _oggRoute.<fn>.<fn>

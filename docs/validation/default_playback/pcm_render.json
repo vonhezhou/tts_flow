@@ -1,0 +1,102 @@
+{
+  "native": [
+    {
+      "durationUs": 480000,
+      "firstNodeFrameUs": 59018,
+      "playingUs": 14427,
+      "positionUs": 50000,
+      "progressUs": 120931,
+      "split": false,
+      "watermarkUs": 0
+    },
+    {
+      "durationUs": 480000,
+      "firstNodeFrameUs": 98841,
+      "playingUs": 54270,
+      "positionUs": 60000,
+      "progressUs": 160719,
+      "split": true,
+      "watermarkUs": 41161
+    }
+  ],
+  "prepareComparison": [
+    {
+      "durationUs": 480000,
+      "firstNodeFrameUs": 58652,
+      "playingUs": 13954,
+      "positionUs": 50000,
+      "prepare": false,
+      "progressUs": 120928,
+      "split": false,
+      "watermarkUs": 0
+    },
+    {
+      "durationUs": 480000,
+      "firstNodeFrameUs": 59904,
+      "playingUs": 15260,
+      "positionUs": 50000,
+      "prepare": true,
+      "progressUs": 118003,
+      "split": false,
+      "watermarkUs": 0
+    },
+    {
+      "durationUs": 480000,
+      "firstNodeFrameUs": 51623,
+      "playingUs": 6887,
+      "positionUs": 50000,
+      "prepare": false,
+      "progressUs": 109807,
+      "split": false,
+      "watermarkUs": 0
+    },
+    {
+      "durationUs": 480000,
+      "firstNodeFrameUs": 53967,
+      "playingUs": 9343,
+      "positionUs": 50000,
+      "prepare": true,
+      "progressUs": 110124,
+      "split": false,
+      "watermarkUs": 0
+    },
+    {
+      "durationUs": 480000,
+      "firstNodeFrameUs": 53841,
+      "playingUs": 9139,
+      "positionUs": 50000,
+      "prepare": false,
+      "progressUs": 110105,
+      "split": false,
+      "watermarkUs": 0
+    },
+    {
+      "durationUs": 480000,
+      "firstNodeFrameUs": 53530,
+      "playingUs": 8859,
+      "positionUs": 50000,
+      "prepare": true,
+      "progressUs": 110984,
+      "split": false,
+      "watermarkUs": 0
+    }
+  ],
+  "app": {
+    "early": true,
+    "us": {
+      "send": 15668,
+      "snapshot": 106103,
+      "headers": 522613,
+      "firstBody": 529786,
+      "firstPcm": 541902,
+      "write": 548948,
+      "playing": 560268,
+      "progress": 666590,
+      "firstPosition": 50000,
+      "writeToProgress": 117642,
+      "playingToProgress": 106322,
+      "pcmToWrite": 7046,
+      "pcmToProgress": 124688
+    }
+  }
+}

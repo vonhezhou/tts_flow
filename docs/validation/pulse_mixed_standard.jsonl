@@ -1,0 +1,2 @@
+{"capacity": 8192, "guard": true, "mixed": {"frames": 3456, "firstDiff": null, "exact": true, "starts": [0, 1152, 2304], "suffix": true}}
+{"capacity": 16384, "guard": true, "mixed": {"frames": 3456, "firstDiff": null, "exact": true, "starts": [0, 1152, 2304], "suffix": true}}

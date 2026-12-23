@@ -1,0 +1,145 @@
+{
+  "onFirstPcm": {
+    "early": false,
+    "us": {
+      "send": 13704,
+      "headers": 515844,
+      "firstBody": 517812,
+      "firstPcm": 523434,
+      "snapshot": 621313,
+      "write": 623381,
+      "progress": 729141,
+      "pcmToWrite": 99947,
+      "pcmToProgress": 205707
+    }
+  },
+  "early": {
+    "early": true,
+    "us": {
+      "send": 16380,
+      "snapshot": 107170,
+      "headers": 521122,
+      "firstBody": 525707,
+      "firstPcm": 540567,
+      "write": 546776,
+      "progress": 657619,
+      "pcmToWrite": 6209,
+      "pcmToProgress": 117052
+    }
+  },
+  "reader": {
+    "unit": "us",
+    "reader": true,
+    "connections": {
+      "connect": [
+        647503
+      ],
+      "connected": [
+        796796
+      ],
+      "take": [
+        1203332
+      ]
+    },
+    "grouped": false,
+    "groupTail": false,
+    "ready": 646638,
+    "voice": "mimo_default",
+    "requests": {
+      "request-1": {
+        "queued": 1184096,
+        "tap": 1151110,
+        "started": 1192524,
+        "send": 1200459,
+        "headers": 1509410,
+        "firstBody": 1512214,
+        "firstPcm": 1640362,
+        "deviceReadyAtPcm": 1,
+        "firstWrite": 1645557,
+        "bytes": 199680,
+        "playing": 1655593,
+        "progress": 1759182,
+        "position": 50000,
+        "sealed": 2203577,
+        "ended": 5842694,
+        "duration": 4160000,
+        "pcmToWrite": 5195,
+        "tapToQueue": 32986,
+        "queueToStart": 8428,
+        "startToWrite": 453033,
+        "writeToProgress": 113625,
+        "tapToFirstWrite": 494447,
+        "tapToProgress": 608072,
+        "startEstimate": 1709182
+      },
+      "request-2": {
+        "queued": 1195604,
+        "tap": 1151110,
+        "started": 2203714,
+        "send": 2204287,
+        "headers": 2627141,
+        "firstBody": 2627391,
+        "firstPcm": 2767612,
+        "firstWrite": 2768443,
+        "bytes": 161280,
+        "sealed": 3398102,
+        "progress": 5945373,
+        "position": 99958,
+        "ended": 9200040,
+        "duration": 3360000,
+        "pcmToWrite": 831,
+        "tapToQueue": 44494,
+        "queueToStart": 1008110,
+        "startToWrite": 564729,
+        "writeToProgress": 3176930,
+        "tapToFirstWrite": 1617333,
+        "tapToProgress": 4794263,
+        "startEstimate": 5845415,
+        "writeLead": 3074251,
+        "joinEstimate": -23767
+      },
+      "request-3": {
+        "queued": 5843325,
+        "tap": 1151110,
+        "send": 5844405,
+        "started": 5844924,
+        "headers": 6355999,
+        "firstBody": 6357152,
+        "firstPcm": 6487844,
+        "firstWrite": 6489693,
+        "bytes": 53760,
+        "sealed": 6695245,
+        "progress": 9309394,
+        "position": 80000,
+        "ended": 10348268,
+        "duration": 1120000,
+        "pcmToWrite": 1849,
+        "tapToQueue": 4692215,
+        "queueToStart": 1599,
+        "startToWrite": 644769,
+        "writeToProgress": 2819701,
+        "tapToFirstWrite": 5338583,
+        "tapToProgress": 8158284,
+        "startEstimate": 9229394,
+        "writeLead": 2710347,
+        "joinEstimate": 23979
+      }
+    },
+    "completed": [
+      "request-1",
+      "request-2",
+      "request-3"
+    ],
+    "native": {
+      "0/1": {
+        "progress": 1758801,
+        "firstPosition": 50000,
+        "position": 8640000,
+        "bufferAt3": 8640000,
+        "ended": 10345070
+      }
+    },
+    "quietMsByDbfs": {},
+    "failures": []
+  }
+}

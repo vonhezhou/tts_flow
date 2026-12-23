@@ -1,0 +1,38 @@
+{
+  "final": {
+    "pid": 42437,
+    "states": {
+      "draining": 3004,
+      "completed": 600
+    },
+    "completed": 600,
+    "elapsedMs": 230595,
+    "rssBytes": 479952896,
+    "bufferingSnapshots": 0,
+    "peakBufferedUs": 384000,
+    "footprint": 125766152
+  },
+  "samples": 30,
+  "windowSeconds": 60,
+  "windows": [
+    {
+      "startSeconds": 0,
+      "samples": 7,
+      "medianFootprintBytes": 115280392,
+      "medianRssBytes": 468647936
+    },
+    {
+      "startSeconds": 60,
+      "samples": 8,
+      "medianFootprintBytes": 119859720.0,
+      "medianRssBytes": 473481216.0
+    },
+    {
+      "startSeconds": 120,
+      "samples": 8,
+      "medianFootprintBytes": 123447816.0,
+      "medianRssBytes": 477528064.0
+    }
+  ],
+  "peakFootprintBytes": 125766152
+}

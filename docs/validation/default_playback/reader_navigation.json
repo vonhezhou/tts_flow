@@ -1,0 +1,68 @@
+{
+  "beforeReuse": {
+    "opened": [
+      0,
+      0,
+      1,
+      1,
+      2,
+      0,
+      1,
+      2,
+      2,
+      3
+    ],
+    "sends": 5,
+    "offset": null
+  },
+  "afterReuse": {
+    "opened": [
+      0,
+      0,
+      1,
+      1,
+      2,
+      0,
+      1,
+      2,
+      3
+    ],
+    "sends": 5,
+    "offset": null
+  },
+  "chapterButtons": {
+    "opened": [
+      0,
+      0,
+      1,
+      1,
+      2,
+      0,
+      1,
+      2,
+      3,
+      2,
+      3
+    ],
+    "sends": 5,
+    "offset": null
+  },
+  "reopenFailedChapter": {
+    "reopen": true,
+    "opened": [
+      0,
+      0,
+      1,
+      1,
+      2,
+      0,
+      1,
+      2,
+      3,
+      2,
+      3
+    ],
+    "sends": 5,
+    "offset": null
+  }
+}

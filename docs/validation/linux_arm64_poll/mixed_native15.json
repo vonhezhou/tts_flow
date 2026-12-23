@@ -1,0 +1,266 @@
+{
+  "commonMs": 68991,
+  "clients": [
+    {
+      "count": 180,
+      "capacityMs": 15,
+      "startNs": 4141231418,
+      "observedUs": 1798000695827958,
+      "stopNs": 73538077826,
+      "cpuUs": 15559931,
+      "pid": 516,
+      "elapsedMs": 69198,
+      "peakProgressRssBytes": 198320128,
+      "watermarkMs": 15,
+      "startedUs": 1798000695774576,
+      "onsetUs": 53382,
+      "wave": {
+        "start": 11040,
+        "frames": 3317760,
+        "covered": 3330834,
+        "different": [
+          3288154,
+          3288154
+        ],
+        "maxError": [
+          9388,
+          9388
+        ],
+        "first": {
+          "frame": 19332,
+          "channel": 0,
+          "expected": 38,
+          "actual": 0
+        },
+        "passed": false
+      },
+      "gapCount": 1,
+      "gapFrames": 65,
+      "nearBoundary": 0,
+      "longest": [
+        19332,
+        65
+      ],
+      "firstGaps": [
+        [
+          19332,
+          65
+        ]
+      ],
+      "pump": {
+        "positions": 16895,
+        "heldPositions": 16787,
+        "maxBetweenUs": 7323,
+        "rounds": 35566,
+        "windows": [
+          {
+            "pos": 19332,
+            "submitted": 19332,
+            "silence": 65,
+            "pumps": 5,
+            "maxHeld": 124,
+            "firstPending": true,
+            "lastPending": false,
+            "uncreditedBeforeNext": 266,
+            "nextCredit": 266,
+            "elapsedUs": 10136,
+            "maxBetweenUs": 3207,
+            "maxCollectUs": 494,
+            "maxRefillUs": 128,
+            "native": {
+              "uncredited": 0,
+              "unreadAtSample": 0,
+              "sampleAgeUs": 30,
+              "notificationRelativeUs": null,
+              "previousWriteEndUs": 1798000696214761,
+              "refillWriteEndUs": 1798000696224831
+            }
+          }
+        ]
+      }
+    },
+    {
+      "count": 180,
+      "capacityMs": 15,
+      "startNs": 4141250751,
+      "observedUs": 1798000695822318,
+      "stopNs": 73536110493,
+      "cpuUs": 15536497,
+      "pid": 515,
+      "elapsedMs": 69193,
+      "peakProgressRssBytes": 200847360,
+      "watermarkMs": 15,
+      "startedUs": 1798000695776077,
+      "onsetUs": 46241,
+      "wave": {
+        "start": 10560,
+        "frames": 3317760,
+        "covered": 3331811,
+        "different": [
+          3290684,
+          3290684
+        ],
+        "maxError": [
+          9426,
+          9426
+        ],
+        "first": {
+          "frame": 19332,
+          "channel": 0,
+          "expected": 38,
+          "actual": 0
+        },
+        "passed": false
+      },
+      "gapCount": 2,
+      "gapFrames": 325,
+      "nearBoundary": 0,
+      "longest": [
+        2968272,
+        238
+      ],
+      "firstGaps": [
+        [
+          19332,
+          87
+        ],
+        [
+          2968272,
+          238
+        ]
+      ],
+      "pump": {
+        "positions": 16812,
+        "heldPositions": 16700,
+        "maxBetweenUs": 7054,
+        "rounds": 35610,
+        "windows": [
+          {
+            "pos": 19332,
+            "submitted": 19332,
+            "silence": 87,
+            "pumps": 7,
+            "maxHeld": 124,
+            "firstPending": true,
+            "lastPending": false,
+            "uncreditedBeforeNext": 165,
+            "nextCredit": 165,
+            "elapsedUs": 15527,
+            "maxBetweenUs": 2955,
+            "maxCollectUs": 53,
+            "maxRefillUs": 54,
+            "native": {
+              "uncredited": 0,
+              "unreadAtSample": 0,
+              "sampleAgeUs": 2202,
+              "notificationRelativeUs": null,
+              "previousWriteEndUs": 1798000696205587,
+              "refillWriteEndUs": 1798000696221114
+            }
+          },
+          {
+            "pos": 2968272,
+            "submitted": 2968272,
+            "silence": 238,
+            "pumps": 4,
+            "maxHeld": 97,
+            "firstPending": true,
+            "lastPending": true,
+            "uncreditedBeforeNext": 623,
+            "nextCredit": 623,
+            "elapsedUs": 17146,
+            "maxBetweenUs": 4117,
+            "maxCollectUs": 570,
+            "maxRefillUs": 777,
+            "native": {
+              "uncredited": 0,
+              "unreadAtSample": 0,
+              "sampleAgeUs": 3506,
+              "notificationRelativeUs": null,
+              "previousWriteEndUs": 1798000757631899,
+              "refillWriteEndUs": 1798000757648575
+            }
+          }
+        ]
+      }
+    },
+    {
+      "count": 180,
+      "capacityMs": 15,
+      "startNs": 4141459001,
+      "observedUs": 1798000695823848,
+      "stopNs": 73536114618,
+      "cpuUs": 15395800,
+      "pid": 517,
+      "elapsedMs": 69194,
+      "peakProgressRssBytes": 199532544,
+      "watermarkMs": 15,
+      "startedUs": 1798000695774444,
+      "onsetUs": 49404,
+      "wave": {
+        "start": 10560,
+        "frames": 3317760,
+        "covered": 3331747,
+        "different": [
+          3079048,
+          3079048
+        ],
+        "maxError": [
+          11261,
+          11261
+        ],
+        "first": {
+          "frame": 232704,
+          "channel": 0,
+          "expected": -882,
+          "actual": 0
+        },
+        "passed": false
+      },
+      "gapCount": 1,
+      "gapFrames": 120,
+      "nearBoundary": 0,
+      "longest": [
+        232704,
+        120
+      ],
+      "firstGaps": [
+        [
+          232704,
+          120
+        ]
+      ],
+      "pump": {
+        "positions": 16816,
+        "heldPositions": 16709,
+        "maxBetweenUs": 6951,
+        "rounds": 35679,
+        "windows": [
+          {
+            "pos": 232704,
+            "submitted": 232704,
+            "silence": 120,
+            "pumps": 5,
+            "maxHeld": 153,
+            "firstPending": true,
+            "lastPending": true,
+            "uncreditedBeforeNext": 567,
+            "nextCredit": 258,
+            "elapsedUs": 13477,
+            "maxBetweenUs": 6951,
+            "maxCollectUs": 707,
+            "maxRefillUs": 61,
+            "native": {
+              "uncredited": 309,
+              "unreadAtSample": 309,
+              "sampleAgeUs": 7662,
+              "notificationRelativeUs": null,
+              "previousWriteEndUs": 1798000700651808,
+              "refillWriteEndUs": 1798000700665265
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

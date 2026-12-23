@@ -1,0 +1,88 @@
+{
+  "unit": "us",
+  "reader": true,
+  "grouped": false,
+  "groupTail": false,
+  "ready": 598625,
+  "voice": "mimo_default",
+  "requests": {
+    "request-1": {
+      "queued": 1171187,
+      "tap": 1140828,
+      "started": 1177802,
+      "firstWrite": 2122021,
+      "bytes": 184320,
+      "playing": 2122783,
+      "progress": 2225831,
+      "position": 50000,
+      "sealed": 2678907,
+      "ended": 5989153,
+      "duration": 3840000,
+      "tapToQueue": 30359,
+      "queueToStart": 6615,
+      "startToWrite": 944219,
+      "writeToProgress": 103810,
+      "tapToFirstWrite": 981193,
+      "tapToProgress": 1085003,
+      "startEstimate": 2175831
+    },
+    "request-2": {
+      "queued": 1188056,
+      "tap": 1140828,
+      "started": 2679092,
+      "firstWrite": 3458746,
+      "bytes": 153600,
+      "sealed": 4205778,
+      "progress": 6086082,
+      "position": 69958,
+      "ended": 9188212,
+      "duration": 3200000,
+      "tapToQueue": 47228,
+      "queueToStart": 1491036,
+      "startToWrite": 779654,
+      "writeToProgress": 2627336,
+      "tapToFirstWrite": 2317918,
+      "tapToProgress": 4945254,
+      "startEstimate": 6016124,
+      "writeLead": 2530407,
+      "joinEstimate": 293
+    },
+    "request-3": {
+      "queued": 5990007,
+      "tap": 1140828,
+      "started": 5992346,
+      "firstWrite": 6913593,
+      "bytes": 61440,
+      "sealed": 7020150,
+      "progress": 9296836,
+      "position": 60000,
+      "ended": 10498461,
+      "duration": 1280000,
+      "tapToQueue": 4849179,
+      "queueToStart": 2339,
+      "startToWrite": 921247,
+      "writeToProgress": 2383243,
+      "tapToFirstWrite": 5772765,
+      "tapToProgress": 8156008,
+      "startEstimate": 9236836,
+      "writeLead": 2274619,
+      "joinEstimate": 20712
+    }
+  },
+  "completed": [
+    "request-1",
+    "request-2",
+    "request-3"
+  ],
+  "native": {
+    "0/1": {
+      "progress": 2225451,
+      "firstPosition": 50000,
+      "position": 8320000,
+      "bufferAt3": 8320000,
+      "ended": 10493755
+    }
+  },
+  "quietMsByDbfs": {},
+  "failures": []
+}

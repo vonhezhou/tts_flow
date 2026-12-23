@@ -1,0 +1,132 @@
+{
+  "unit": "us",
+  "grouped": false,
+  "groupTail": false,
+  "ready": 651594,
+  "voice": "mimo_default",
+  "requests": {
+    "request-1": {
+      "queued": 803163,
+      "tap": 770706,
+      "started": 807285,
+      "firstWrite": 1829146,
+      "bytes": 184320,
+      "playing": 1831350,
+      "progress": 1933561,
+      "position": 50000,
+      "sealed": 2398453,
+      "ended": 5696043,
+      "duration": 3840000,
+      "tapToFirstWrite": 1058440,
+      "tapToProgress": 1162855,
+      "startEstimate": 1883561
+    },
+    "request-2": {
+      "queued": 2463605,
+      "tap": 2459882,
+      "started": 2463865,
+      "firstWrite": 3237683,
+      "bytes": 153600,
+      "sealed": 4188052,
+      "progress": 5803540,
+      "position": 69958,
+      "ended": 8894220,
+      "duration": 3200000,
+      "tapToFirstWrite": 777801,
+      "tapToProgress": 3343658,
+      "startEstimate": 5733582,
+      "writeLead": 2458360,
+      "joinEstimate": 10021
+    },
+    "request-3": {
+      "queued": 4273851,
+      "tap": 4270237,
+      "started": 5696846,
+      "firstWrite": 6284578,
+      "bytes": 69120,
+      "sealed": 6542977,
+      "progress": 9003298,
+      "position": 60000,
+      "ended": 10363350,
+      "duration": 1440000,
+      "tapToFirstWrite": 2014341,
+      "tapToProgress": 4733061,
+      "startEstimate": 8943298,
+      "writeLead": 2609642,
+      "joinEstimate": 9716
+    }
+  },
+  "completed": [
+    "request-1",
+    "request-2",
+    "request-3"
+  ],
+  "native": {
+    "0/1": {
+      "progress": 1933236,
+      "firstPosition": 50000,
+      "position": 8480000,
+      "bufferAt3": 8480000,
+      "ended": 10362257
+    }
+  },
+  "quietMsByDbfs": {
+    "-50": [
+      [
+        670.0,
+        1030.0
+      ],
+      [
+        2250.0,
+        2480.0
+      ],
+      [
+        3380.0,
+        3950.0
+      ],
+      [
+        5420.0,
+        5540.0
+      ],
+      [
+        6510.0,
+        7190.0
+      ],
+      [
+        8260.0,
+        8480.0
+      ]
+    ],
+    "-40": [
+      [
+        0.0,
+        100.0
+      ],
+      [
+        660.0,
+        1050.0
+      ],
+      [
+        2240.0,
+        2480.0
+      ],
+      [
+        3360.0,
+        3960.0
+      ],
+      [
+        5410.0,
+        5540.0
+      ],
+      [
+        6490.0,
+        7360.0
+      ],
+      [
+        8050.0,
+        8480.0
+      ]
+    ]
+  },
+  "failures": []
+}

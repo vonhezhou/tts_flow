@@ -1,0 +1,91 @@
+{
+  "offline": {
+    "live": false,
+    "unit": "us",
+    "actions": {
+      "read": 801536,
+      "pause": 1408949,
+      "pausedPosition": 341333,
+      "pausedNext": 1985108,
+      "pausedPrevious": 2070840,
+      "resume": 2092352,
+      "stop": 2367383
+    },
+    "requests": {
+      "request-1": {
+        "queued": 819938,
+        "write": 1067059,
+        "progress": 1164522,
+        "position": 341333,
+        "paused": 1431719
+      },
+      "request-2": {
+        "queued": 824817
+      },
+      "request-3": {
+        "queued": 2013670
+      },
+      "request-4": {
+        "queued": 2075073,
+        "write": 2250447,
+        "progress": 2353641,
+        "position": 50000
+      },
+      "request-5": {
+        "queued": 2075156
+      }
+    },
+    "failures": []
+  },
+  "mimo": {
+    "live": true,
+    "unit": "us",
+    "actions": {
+      "read": 856973,
+      "pause": 2097616,
+      "pausedPosition": 309958,
+      "resume": 2700013,
+      "resumeProgress": 2773588,
+      "resumedPosition": 352000,
+      "next": 4333318,
+      "nextHighlight": 4519938
+    },
+    "requests": {
+      "request-1": {
+        "queued": 871958,
+        "send": 882321,
+        "sendCount": 1,
+        "write": 1728735,
+        "progress": 1846364,
+        "position": 1952000,
+        "paused": 2123345,
+        "bufferAt": 309958,
+        "sealed": 2753128,
+        "stop": 4377969
+      },
+      "request-2": {
+        "queued": 878734,
+        "send": 2753878,
+        "sendCount": 1,
+        "write": 3462129,
+        "sealed": 4312326,
+        "progress": 4509343,
+        "position": 3360000,
+        "end": 7792083,
+        "duration": 3360000
+      },
+      "request-3": {
+        "queued": 4378019,
+        "send": 4378413,
+        "sendCount": 1,
+        "write": 5023408,
+        "sealed": 5434183,
+        "progress": 7889554,
+        "position": 1440000,
+        "end": 9257760,
+        "duration": 1440000
+      }
+    },
+    "failures": []
+  }
+}

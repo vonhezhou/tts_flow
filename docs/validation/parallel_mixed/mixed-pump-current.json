@@ -1,0 +1,524 @@
+{
+  "commonMs": 45852,
+  "clients": [
+    {
+      "startNs": 431095977843500,
+      "stopNs": 431168104326625,
+      "count": 180,
+      "capacityMs": 15,
+      "exitCode": 1,
+      "client": "client-0",
+      "pid": 38745,
+      "elapsedMs": 69206,
+      "cpuPercentOfCore": 14.57,
+      "samples": 7,
+      "peakFootprintBytes": 117376032,
+      "wavePassed": false,
+      "gaps": {
+        "windows": [
+          {
+            "pos": 5040,
+            "submitted": 5040,
+            "silence": 22,
+            "pumps": 3,
+            "maxHeld": 142,
+            "firstPending": true,
+            "lastPending": true,
+            "uncreditedBeforeNext": 578,
+            "nextCredit": 362,
+            "elapsedUs": 7803,
+            "maxBetweenUs": 2612,
+            "maxCollectUs": 29,
+            "maxRefillUs": 30
+          },
+          {
+            "pos": 18434,
+            "submitted": 18432,
+            "silence": 33,
+            "pumps": 1,
+            "maxHeld": 0,
+            "firstPending": false,
+            "lastPending": false,
+            "uncreditedBeforeNext": 222,
+            "nextCredit": 15,
+            "elapsedUs": 1047,
+            "maxBetweenUs": 909,
+            "maxCollectUs": 63,
+            "maxRefillUs": 75
+          },
+          {
+            "pos": 38304,
+            "submitted": 38304,
+            "silence": 420,
+            "pumps": 5,
+            "maxHeld": 157,
+            "firstPending": true,
+            "lastPending": true,
+            "uncreditedBeforeNext": 563,
+            "nextCredit": 563,
+            "elapsedUs": 20314,
+            "maxBetweenUs": 10408,
+            "maxCollectUs": 87,
+            "maxRefillUs": 96
+          },
+          {
+            "pos": 47472,
+            "submitted": 47472,
+            "silence": 290,
+            "pumps": 5,
+            "maxHeld": 145,
+            "firstPending": true,
+            "lastPending": true,
+            "uncreditedBeforeNext": 575,
+            "nextCredit": 575,
+            "elapsedUs": 14470,
+            "maxBetweenUs": 2770,
+            "maxCollectUs": 193,
+            "maxRefillUs": 157
+          },
+          {
+            "pos": 369180,
+            "submitted": 369180,
+            "silence": 164,
+            "pumps": 6,
+            "maxHeld": 108,
+            "firstPending": true,
+            "lastPending": false,
+            "uncreditedBeforeNext": 118,
+            "nextCredit": 118,
+            "elapsedUs": 13852,
+            "maxBetweenUs": 2887,
+            "maxCollectUs": 263,
+            "maxRefillUs": 91
+          },
+          {
+            "pos": 714996,
+            "submitted": 714996,
+            "silence": 600,
+            "pumps": 1,
+            "maxHeld": 33,
+            "firstPending": true,
+            "lastPending": true,
+            "uncreditedBeforeNext": 687,
+            "nextCredit": 232,
+            "elapsedUs": 2864,
+            "maxBetweenUs": 2613,
+            "maxCollectUs": 200,
+            "maxRefillUs": 51
+          },
+          {
+            "pos": 716796,
+            "submitted": 716796,
+            "silence": 70,
+            "pumps": 6,
+            "maxHeld": 0,
+            "firstPending": true,
+            "lastPending": true,
+            "uncreditedBeforeNext": 720,
+            "nextCredit": 720,
+            "elapsedUs": 16239,
+            "maxBetweenUs": 2656,
+            "maxCollectUs": 422,
+            "maxRefillUs": 84
+          },
+          {
+            "pos": 731628,
+            "submitted": 731628,
+            "silence": 42,
+            "pumps": 3,
+            "maxHeld": 158,
+            "firstPending": true,
+            "lastPending": true,
+            "uncreditedBeforeNext": 562,
+            "nextCredit": 360,
+            "elapsedUs": 8128,
+            "maxBetweenUs": 2539,
+            "maxCollectUs": 294,
+            "maxRefillUs": 54
+          },
+          {
+            "pos": 747720,
+            "submitted": 747720,
+            "silence": 289,
+            "pumps": 3,
+            "maxHeld": 120,
+            "firstPending": true,
+            "lastPending": true,
+            "uncreditedBeforeNext": 600,
+            "nextCredit": 240,
+            "elapsedUs": 8486,
+            "maxBetweenUs": 2596,
+            "maxCollectUs": 297,
+            "maxRefillUs": 53
+          },
+          {
+            "pos": 752580,
+            "submitted": 752580,
+            "silence": 385,
+            "pumps": 9,
+            "maxHeld": 120,
+            "firstPending": true,
+            "lastPending": true,
+            "uncreditedBeforeNext": 600,
+            "nextCredit": 600,
+            "elapsedUs": 21486,
+            "maxBetweenUs": 2669,
+            "maxCollectUs": 299,
+            "maxRefillUs": 99
+          },
+          {
+            "pos": 918648,
+            "submitted": 918648,
+            "silence": 234,
+            "pumps": 5,
+            "maxHeld": 132,
+            "firstPending": true,
+            "lastPending": true,
+            "uncreditedBeforeNext": 588,
+            "nextCredit": 437,
+            "elapsedUs": 13202,
+            "maxBetweenUs": 2570,
+            "maxCollectUs": 168,
+            "maxRefillUs": 33
+          }
+        ],
+        "summary": {
+          "positions": 16758,
+          "heldPositions": 16515,
+          "maxBetweenUs": 16346
+        },
+        "count": 11,
+        "frames": 2549,
+        "longest": [
+          714996,
+          600
+        ],
+        "first": [
+          [
+            5040,
+            22
+          ],
+          [
+            18434,
+            33
+          ],
+          [
+            38304,
+            420
+          ],
+          [
+            47472,
+            290
+          ]
+        ],
+        "byCodec": [
+          64,
+          941,
+          1544
+        ],
+        "nearBoundary": 1
+      }
+    },
+    {
+      "startNs": 431106002948333,
+      "stopNs": 431178197199500,
+      "count": 180,
+      "capacityMs": 15,
+      "exitCode": 1,
+      "client": "client-1",
+      "pid": 38774,
+      "elapsedMs": 69205,
+      "cpuPercentOfCore": 14.83,
+      "samples": 7,
+      "peakFootprintBytes": 117916728,
+      "wavePassed": false,
+      "gaps": {
+        "windows": [
+          {
+            "pos": 11160,
+            "submitted": 11160,
+            "silence": 19,
+            "pumps": 3,
+            "maxHeld": 136,
+            "firstPending": true,
+            "lastPending": true,
+            "uncreditedBeforeNext": 584,
+            "nextCredit": 359,
+            "elapsedUs": 7853,
+            "maxBetweenUs": 2607,
+            "maxCollectUs": 40,
+            "maxRefillUs": 21
+          },
+          {
+            "pos": 230184,
+            "submitted": 230184,
+            "silence": 720,
+            "pumps": 1,
+            "maxHeld": 103,
+            "firstPending": true,
+            "lastPending": true,
+            "uncreditedBeforeNext": 617,
+            "nextCredit": 132,
+            "elapsedUs": 2769,
+            "maxBetweenUs": 2696,
+            "maxCollectUs": 29,
+            "maxRefillUs": 44
+          },
+          {
+            "pos": 231624,
+            "submitted": 231624,
+            "silence": 240,
+            "pumps": 2,
+            "maxHeld": 129,
+            "firstPending": true,
+            "lastPending": true,
+            "uncreditedBeforeNext": 591,
+            "nextCredit": 111,
+            "elapsedUs": 5291,
+            "maxBetweenUs": 2583,
+            "maxCollectUs": 68,
+            "maxRefillUs": 13
+          },
+          {
+            "pos": 243216,
+            "submitted": 243216,
+            "silence": 151,
+            "pumps": 3,
+            "maxHeld": 120,
+            "firstPending": true,
+            "lastPending": true,
+            "uncreditedBeforeNext": 600,
+            "nextCredit": 360,
+            "elapsedUs": 10393,
+            "maxBetweenUs": 2668,
+            "maxCollectUs": 2023,
+            "maxRefillUs": 156
+          },
+          {
+            "pos": 262728,
+            "submitted": 262728,
+            "silence": 202,
+            "pumps": 5,
+            "maxHeld": 103,
+            "firstPending": true,
+            "lastPending": true,
+            "uncreditedBeforeNext": 617,
+            "nextCredit": 617,
+            "elapsedUs": 17216,
+            "maxBetweenUs": 6743,
+            "maxCollectUs": 162,
+            "maxRefillUs": 49
+          },
+          {
+            "pos": 267408,
+            "submitted": 267408,
+            "silence": 384,
+            "pumps": 1,
+            "maxHeld": 120,
+            "firstPending": true,
+            "lastPending": true,
+            "uncreditedBeforeNext": 600,
+            "nextCredit": 120,
+            "elapsedUs": 2674,
+            "maxBetweenUs": 2584,
+            "maxCollectUs": 67,
+            "maxRefillUs": 23
+          },
+          {
+            "pos": 300852,
+            "submitted": 300852,
+            "silence": 76,
+            "pumps": 2,
+            "maxHeld": 164,
+            "firstPending": true,
+            "lastPending": true,
+            "uncreditedBeforeNext": 556,
+            "nextCredit": 136,
+            "elapsedUs": 5409,
+            "maxBetweenUs": 2660,
+            "maxCollectUs": 288,
+            "maxRefillUs": 25
+          },
+          {
+            "pos": 387972,
+            "submitted": 387972,
+            "silence": 278,
+            "pumps": 5,
+            "maxHeld": 148,
+            "firstPending": true,
+            "lastPending": true,
+            "uncreditedBeforeNext": 572,
+            "nextCredit": 572,
+            "elapsedUs": 13212,
+            "maxBetweenUs": 2827,
+            "maxCollectUs": 104,
+            "maxRefillUs": 9
+          },
+          {
+            "pos": 433296,
+            "submitted": 433296,
+            "silence": 120,
+            "pumps": 3,
+            "maxHeld": 104,
+            "firstPending": true,
+            "lastPending": true,
+            "uncreditedBeforeNext": 616,
+            "nextCredit": 376,
+            "elapsedUs": 7846,
+            "maxBetweenUs": 2570,
+            "maxCollectUs": 104,
+            "maxRefillUs": 15
+          }
+        ],
+        "summary": {
+          "positions": 16912,
+          "heldPositions": 16684,
+          "maxBetweenUs": 16569
+        },
+        "count": 9,
+        "frames": 2190,
+        "longest": [
+          230184,
+          720
+        ],
+        "first": [
+          [
+            11160,
+            19
+          ],
+          [
+            230184,
+            720
+          ],
+          [
+            231624,
+            240
+          ],
+          [
+            243216,
+            151
+          ]
+        ],
+        "byCodec": [
+          1257,
+          227,
+          706
+        ],
+        "nearBoundary": 0
+      }
+    },
+    {
+      "startNs": 431116244830291,
+      "stopNs": 431188513590708,
+      "count": 180,
+      "capacityMs": 15,
+      "exitCode": 1,
+      "client": "client-2",
+      "pid": 38802,
+      "elapsedMs": 69182,
+      "cpuPercentOfCore": 16.28,
+      "samples": 7,
+      "peakFootprintBytes": 118309896,
+      "wavePassed": false,
+      "gaps": {
+        "windows": [
+          {
+            "pos": 3305088,
+            "submitted": 3305088,
+            "silence": 188,
+            "pumps": 2,
+            "maxHeld": 143,
+            "firstPending": true,
+            "lastPending": true,
+            "uncreditedBeforeNext": 577,
+            "nextCredit": 114,
+            "elapsedUs": 5313,
+            "maxBetweenUs": 2703,
+            "maxCollectUs": 796,
+            "maxRefillUs": 64
+          },
+          {
+            "pos": 3305268,
+            "submitted": 3305268,
+            "silence": 81,
+            "pumps": 3,
+            "maxHeld": 77,
+            "firstPending": true,
+            "lastPending": true,
+            "uncreditedBeforeNext": 643,
+            "nextCredit": 463,
+            "elapsedUs": 15056,
+            "maxBetweenUs": 5926,
+            "maxCollectUs": 1145,
+            "maxRefillUs": 1400
+          },
+          {
+            "pos": 3311208,
+            "submitted": 3311208,
+            "silence": 720,
+            "pumps": 1,
+            "maxHeld": 108,
+            "firstPending": true,
+            "lastPending": true,
+            "uncreditedBeforeNext": 612,
+            "nextCredit": 150,
+            "elapsedUs": 3096,
+            "maxBetweenUs": 2628,
+            "maxCollectUs": 397,
+            "maxRefillUs": 71
+          },
+          {
+            "pos": 3311388,
+            "submitted": 3311388,
+            "silence": 60,
+            "pumps": 6,
+            "maxHeld": 108,
+            "firstPending": true,
+            "lastPending": true,
+            "uncreditedBeforeNext": 180,
+            "nextCredit": 120,
+            "elapsedUs": 24504,
+            "maxBetweenUs": 9148,
+            "maxCollectUs": 1141,
+            "maxRefillUs": 157
+          }
+        ],
+        "summary": {
+          "positions": 16569,
+          "heldPositions": 16322,
+          "maxBetweenUs": 9148
+        },
+        "count": 4,
+        "frames": 1049,
+        "longest": [
+          3311208,
+          720
+        ],
+        "first": [
+          [
+            3305088,
+            188
+          ],
+          [
+            3305268,
+            81
+          ],
+          [
+            3311208,
+            720
+          ],
+          [
+            3311388,
+            60
+          ]
+        ],
+        "byCodec": [
+          0,
+          0,
+          1049
+        ],
+        "nearBoundary": 0
+      }
+    }
+  ]
+}

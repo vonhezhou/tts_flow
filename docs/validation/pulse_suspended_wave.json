@@ -1,0 +1,110 @@
+{
+  "before": [
+    {
+      "move": false,
+      "start": 269450,
+      "frames": 55296,
+      "covered": 89539,
+      "different": [
+        59227,
+        59227
+      ],
+      "maxError": [
+        9058,
+        9058
+      ],
+      "first": {
+        "frame": 170,
+        "channel": 0,
+        "expected": 2,
+        "actual": 0
+      },
+      "passed": false
+    }
+  ],
+  "after": [
+    {
+      "move": false,
+      "start": 101760,
+      "frames": 55296,
+      "covered": 84384,
+      "different": [
+        0,
+        0
+      ],
+      "maxError": [
+        1,
+        1
+      ],
+      "first": null,
+      "passed": true
+    },
+    {
+      "move": true,
+      "start": 88320,
+      "frames": 55296,
+      "covered": 81505,
+      "different": [
+        0,
+        0
+      ],
+      "maxError": [
+        1,
+        1
+      ],
+      "first": null,
+      "passed": true
+    }
+  ],
+  "mixed60": [
+    {
+      "start": 74400,
+      "frames": 1105920,
+      "covered": 1134048,
+      "different": [
+        0,
+        0
+      ],
+      "maxError": [
+        1,
+        1
+      ],
+      "first": null,
+      "passed": true
+    }
+  ],
+  "resumeRouteCheck": [
+    {
+      "move": false,
+      "start": 116160,
+      "frames": 55296,
+      "covered": 74877,
+      "different": [
+        0,
+        0
+      ],
+      "maxError": [
+        1,
+        1
+      ],
+      "first": null,
+      "passed": true
+    },
+    {
+      "move": true,
+      "start": 93120,
+      "frames": 55296,
+      "covered": 76321,
+      "different": [
+        0,
+        0
+      ],
+      "maxError": [
+        1,
+        1
+      ],
+      "first": null,
+      "passed": true
+    }
+  ]
+}

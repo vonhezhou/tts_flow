@@ -1,0 +1,58 @@
+[
+  {
+    "live": false,
+    "actionsMs": {
+      "read": 479,
+      "retry": 2264,
+      "second": 2463,
+      "complete": 5303,
+      "replay": 5309,
+      "first": 5488,
+      "next": 5494,
+      "nextAgain": 5523,
+      "third": 5810,
+      "prev": 5812,
+      "prevAgain": 5826,
+      "back": 6101
+    },
+    "durationsUs": [
+      1440000,
+      1440000,
+      1440000,
+      1440000,
+      1440000,
+      1440000
+    ],
+    "sends": 4,
+    "queued": 10,
+    "errors": [
+      "networkError"
+    ]
+  },
+  {
+    "live": true,
+    "actionsMs": {
+      "read": 821,
+      "complete": 9422,
+      "replay": 9430,
+      "first": 9601,
+      "next": 9606,
+      "nextAgain": 9622,
+      "third": 9895,
+      "prev": 9897,
+      "prevAgain": 9911,
+      "back": 10186
+    },
+    "durationsUs": [
+      3520000,
+      3040000,
+      1280000,
+      3520000,
+      3040000,
+      1280000
+    ],
+    "sends": 3,
+    "queued": 9,
+    "errors": []
+  }
+]

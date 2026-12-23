@@ -1,0 +1,86 @@
+troute
+Linux (none) 6.12.115-0-virt #1-Alpine SMP PREEMPT_DYNAMIC 2026-11-01 10:34:06 aarch64 Linux
+3.22.8
+2
+00:00 +0: paused three-stream route change (default=false)
+00:00 +1: All tests passed!
+
+{"switchDefault": false, "originalFrames": 4800, "recoveredFrames": 3456}
+2
+00:00 +0: paused three-stream route change (default=true)
+00:00 +1: All tests passed!
+
+Traceback (most recent call last):
+  File "/tts_flow/tool/check_pulse_route.py", line 456, in <module>
+    main()
+  File "/tts_flow/tool/check_pulse_route.py", line 239, in main
+    print(json.dumps(check_three_route((out/'original.s16le').read_bytes(),
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tts_flow/tool/check_pulse_route.py", line 151, in check_three_route
+    raise ValueError('Audio on inactive output')
+ValueError: Audio on inactive output
+EXIT=1
+
+troute-observe
+Linux (none) 6.12.115-0-virt #1-Alpine SMP PREEMPT_DYNAMIC 2026-11-01 10:34:06 aarch64 Linux
+3.22.8
+2
+before 0	0	4	protocol-native.c	s16le 2ch 48000Hz
+1	1	5	protocol-native.c	s16le 2ch 48000Hz
+
+00:00 +0: paused three-stream route change (default=false)
+00:00 +1: All tests passed!
+
+after 0	0	4	protocol-native.c	s16le 2ch 48000Hz
+1	1	5	protocol-native.c	s16le 2ch 48000Hz
+
+original [(0, 15360), (1, 5760), (0, 3840), (4, 1152), (5, 1152), (6, 1152), (0, 21600)]
+new [(0, 36960)]
+{"switchDefault": false, "originalFrames": 5760, "recoveredFrames": 3456}
+2
+before 0	0	4	protocol-native.c	s16le 2ch 48000Hz
+1	1	5	protocol-native.c	s16le 2ch 48000Hz
+
+00:00 +0: paused three-stream route change (default=true)
+00:00 +1: All tests passed!
+
+after 0	1	4	protocol-native.c	s16le 2ch 48000Hz
+1	1	5	protocol-native.c	s16le 2ch 48000Hz
+
+original [(0, 12480), (1, 5760), (0, 2400), (4, 1152), (5, 1152), (6, 1152), (0, 21202)]
+new [(0, 17280), (4, 1152), (5, 1152), (6, 1152), (0, 11602)]
+Traceback (most recent call last):
+  File "/tts_flow/tool/check_pulse_route.py", line 464, in <module>
+    main()
+  File "/tts_flow/tool/check_pulse_route.py", line 247, in main
+    print(json.dumps(check_three_route((out/'original.s16le').read_bytes(),
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tts_flow/tool/check_pulse_route.py", line 151, in check_three_route
+    raise ValueError('Audio on inactive output')
+ValueError: Audio on inactive output
+EXIT=1
+
+troute-cancel
+Linux (none) 6.12.115-0-virt #1-Alpine SMP PREEMPT_DYNAMIC 2026-11-01 10:34:06 aarch64 Linux
+3.22.8
+2
+00:00 +0: paused route (default=false, cancel=false)
+00:00 +1: All tests passed!
+
+{"switchDefault": false, "cancelWaiter": false, "originalFrames": 5280, "recoveredFrames": 3456}
+2
+00:00 +0: paused route (default=false, cancel=true)
+00:00 +1: All tests passed!
+
+{"switchDefault": false, "cancelWaiter": true, "originalFrames": 5760, "recoveredFrames": 2304}
+2
+00:00 +0: paused route (default=true, cancel=false)
+00:00 +1: All tests passed!
+
+{"switchDefault": true, "cancelWaiter": false, "originalFrames": 4800, "recoveredFrames": 3456}
+2
+00:00 +0: paused route (default=true, cancel=true)
+00:00 +1: All tests passed!
+
+{"switchDefault": true, "cancelWaiter": true, "originalFrames": 5760, "recoveredFrames": 2304}
+EXIT=0

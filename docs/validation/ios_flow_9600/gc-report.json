@@ -1,0 +1,230 @@
+{
+  "active": {
+    "samples": 49,
+    "firstRequest": 20,
+    "lastRequest": 9580,
+    "footprintBytes": {
+      "first": 121571872,
+      "last": 154733112,
+      "minimum": 121571872,
+      "maximum": 154733112
+    },
+    "heapUsage": {
+      "first": 61784912,
+      "last": 63374688,
+      "minimum": 61784912,
+      "maximum": 63374688
+    },
+    "heapCapacity": {
+      "first": 70582272,
+      "last": 72155136,
+      "minimum": 70582272,
+      "maximum": 77922304
+    },
+    "externalUsage": {
+      "first": 32,
+      "last": 32,
+      "minimum": 32,
+      "maximum": 32
+    },
+    "live": {
+      "AudioSequence": {
+        "first": 1,
+        "last": 1,
+        "minimum": 1,
+        "maximum": 1
+      },
+      "AudioStream": {
+        "first": 4,
+        "last": 4,
+        "minimum": 4,
+        "maximum": 4
+      },
+      "QueuedRequest": {
+        "first": 0,
+        "last": 0,
+        "minimum": 0,
+        "maximum": 0
+      },
+      "SequenceStream": {
+        "first": 3,
+        "last": 3,
+        "minimum": 3,
+        "maximum": 3
+      },
+      "StreamAudioOutput": {
+        "first": 1,
+        "last": 1,
+        "minimum": 1,
+        "maximum": 1
+      },
+      "StreamAudioPlayer": {
+        "first": 4,
+        "last": 4,
+        "minimum": 4,
+        "maximum": 4
+      },
+      "TtsAudioChunk": {
+        "first": 0,
+        "last": 0,
+        "minimum": 0,
+        "maximum": 0
+      },
+      "TtsFlow": {
+        "first": 1,
+        "last": 1,
+        "minimum": 1,
+        "maximum": 1
+      },
+      "TtsRequest": {
+        "first": 0,
+        "last": 0,
+        "minimum": 0,
+        "maximum": 0
+      },
+      "TtsRequestEvent": {
+        "first": 9,
+        "last": 5,
+        "minimum": 5,
+        "maximum": 9
+      },
+      "TtsRequestHandle": {
+        "first": 2,
+        "last": 2,
+        "minimum": 2,
+        "maximum": 2
+      }
+    }
+  },
+  "secondHalf": {
+    "samples": 25,
+    "firstRequest": 4800,
+    "lastRequest": 9580,
+    "footprintBytes": {
+      "first": 149473824,
+      "last": 154733112,
+      "minimum": 149473824,
+      "maximum": 154733112
+    },
+    "heapUsage": {
+      "first": 63152240,
+      "last": 63374688,
+      "minimum": 63152240,
+      "maximum": 63374688
+    },
+    "heapCapacity": {
+      "first": 73203712,
+      "last": 72155136,
+      "minimum": 71106560,
+      "maximum": 77922304
+    },
+    "externalUsage": {
+      "first": 32,
+      "last": 32,
+      "minimum": 32,
+      "maximum": 32
+    },
+    "live": {
+      "AudioSequence": {
+        "first": 1,
+        "last": 1,
+        "minimum": 1,
+        "maximum": 1
+      },
+      "AudioStream": {
+        "first": 4,
+        "last": 4,
+        "minimum": 4,
+        "maximum": 4
+      },
+      "QueuedRequest": {
+        "first": 0,
+        "last": 0,
+        "minimum": 0,
+        "maximum": 0
+      },
+      "SequenceStream": {
+        "first": 3,
+        "last": 3,
+        "minimum": 3,
+        "maximum": 3
+      },
+      "StreamAudioOutput": {
+        "first": 1,
+        "last": 1,
+        "minimum": 1,
+        "maximum": 1
+      },
+      "StreamAudioPlayer": {
+        "first": 4,
+        "last": 4,
+        "minimum": 4,
+        "maximum": 4
+      },
+      "TtsAudioChunk": {
+        "first": 0,
+        "last": 0,
+        "minimum": 0,
+        "maximum": 0
+      },
+      "TtsFlow": {
+        "first": 1,
+        "last": 1,
+        "minimum": 1,
+        "maximum": 1
+      },
+      "TtsRequest": {
+        "first": 0,
+        "last": 0,
+        "minimum": 0,
+        "maximum": 0
+      },
+      "TtsRequestEvent": {
+        "first": 5,
+        "last": 5,
+        "minimum": 5,
+        "maximum": 8
+      },
+      "TtsRequestHandle": {
+        "first": 2,
+        "last": 2,
+        "minimum": 2,
+        "maximum": 2
+      }
+    }
+  },
+  "disposed": {
+    "completed": "disposed",
+    "memory": {
+      "type": "MemoryUsage",
+      "heapUsage": 63571392,
+      "heapCapacity": 71630848,
+      "externalUsage": 32
+    },
+    "live": {
+      "AudioSequence": 0,
+      "AudioStream": 0,
+      "QueuedRequest": 0,
+      "SequenceStream": 0,
+      "StreamAudioOutput": 0,
+      "StreamAudioPlayer": 0,
+      "TtsAudioChunk": 0,
+      "TtsFlow": 0,
+      "TtsRequest": 0,
+      "TtsRequestEvent": 0,
+      "TtsRequestHandle": 0
+    },
+    "footprintBytes": 154454560,
+    "elapsedMs": null,
+    "largestIncreasesBytes": {
+      "Instructions": 134272,
+      "_List": 100000,
+      "_Uint8List": 47664,
+      "ICData": 37760,
+      "Code": 34848,
+      "ObjectPool": 32000,
+      "CodeSourceMap": 31744,
+      "PcDescriptors": 25760
+    }
+  }
+}

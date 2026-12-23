@@ -1,0 +1,367 @@
+{
+  "commonMs": 68954,
+  "clients": [
+    {
+      "count": 180,
+      "capacityMs": 15,
+      "startNs": 3782436251,
+      "observedUs": 1798000581465258,
+      "stopNs": 73151554159,
+      "cpuUs": 15707904,
+      "pid": 500,
+      "elapsedMs": 69162,
+      "peakProgressRssBytes": 192135168,
+      "watermarkMs": 15,
+      "startedUs": 1798000581418980,
+      "onsetUs": 46278,
+      "wave": {
+        "start": 10680,
+        "frames": 3317760,
+        "covered": 3330025,
+        "different": [
+          3296154,
+          3296154
+        ],
+        "maxError": [
+          9720,
+          9720
+        ],
+        "first": {
+          "frame": 19332,
+          "channel": 0,
+          "expected": 38,
+          "actual": 0
+        },
+        "passed": false
+      },
+      "gapCount": 4,
+      "gapFrames": 233,
+      "nearBoundary": 0,
+      "longest": [
+        284220,
+        99
+      ],
+      "firstGaps": [
+        [
+          19332,
+          43
+        ],
+        [
+          284220,
+          99
+        ],
+        [
+          369180,
+          77
+        ],
+        [
+          369288,
+          14
+        ]
+      ],
+      "pump": {
+        "positions": 16869,
+        "heldPositions": 16772,
+        "maxBetweenUs": 6679,
+        "rounds": 35432,
+        "windows": [
+          {
+            "pos": 19332,
+            "submitted": 19332,
+            "silence": 43,
+            "pumps": 4,
+            "maxHeld": 124,
+            "firstPending": true,
+            "lastPending": false,
+            "uncreditedBeforeNext": 325,
+            "nextCredit": 325,
+            "elapsedUs": 7242,
+            "maxBetweenUs": 2505,
+            "maxCollectUs": 43,
+            "maxRefillUs": 123
+          },
+          {
+            "pos": 284220,
+            "submitted": 284220,
+            "silence": 99,
+            "pumps": 3,
+            "maxHeld": 165,
+            "firstPending": true,
+            "lastPending": true,
+            "uncreditedBeforeNext": 555,
+            "nextCredit": 131,
+            "elapsedUs": 6602,
+            "maxBetweenUs": 2398,
+            "maxCollectUs": 127,
+            "maxRefillUs": 33
+          },
+          {
+            "pos": 369180,
+            "submitted": 369180,
+            "silence": 77,
+            "pumps": 7,
+            "maxHeld": 108,
+            "firstPending": true,
+            "lastPending": false,
+            "uncreditedBeforeNext": 45,
+            "nextCredit": 45,
+            "elapsedUs": 14622,
+            "maxBetweenUs": 2406,
+            "maxCollectUs": 513,
+            "maxRefillUs": 486
+          },
+          {
+            "pos": 369288,
+            "submitted": 369288,
+            "silence": 14,
+            "pumps": 1,
+            "maxHeld": 0,
+            "firstPending": false,
+            "lastPending": false,
+            "uncreditedBeforeNext": 108,
+            "nextCredit": 0,
+            "elapsedUs": 598,
+            "maxBetweenUs": 378,
+            "maxCollectUs": 125,
+            "maxRefillUs": 95
+          }
+        ]
+      }
+    },
+    {
+      "count": 180,
+      "capacityMs": 15,
+      "startNs": 3787217543,
+      "observedUs": 1798000581466407,
+      "stopNs": 73156380242,
+      "cpuUs": 15468705,
+      "pid": 502,
+      "elapsedMs": 69169,
+      "peakProgressRssBytes": 195702784,
+      "watermarkMs": 15,
+      "startedUs": 1798000581418437,
+      "onsetUs": 47970,
+      "wave": {
+        "start": 10080,
+        "frames": 3317760,
+        "covered": 3330464,
+        "different": [
+          3032076,
+          3032076
+        ],
+        "maxError": [
+          10485,
+          10485
+        ],
+        "first": {
+          "frame": 284400,
+          "channel": 0,
+          "expected": -2393,
+          "actual": 0
+        },
+        "passed": false
+      },
+      "gapCount": 3,
+      "gapFrames": 469,
+      "nearBoundary": 0,
+      "longest": [
+        2968092,
+        232
+      ],
+      "firstGaps": [
+        [
+          284400,
+          26
+        ],
+        [
+          369180,
+          211
+        ],
+        [
+          2968092,
+          232
+        ]
+      ],
+      "pump": {
+        "positions": 16909,
+        "heldPositions": 16818,
+        "maxBetweenUs": 8321,
+        "rounds": 35655,
+        "windows": [
+          {
+            "pos": 284400,
+            "submitted": 284400,
+            "silence": 26,
+            "pumps": 2,
+            "maxHeld": 144,
+            "firstPending": true,
+            "lastPending": true,
+            "uncreditedBeforeNext": 485,
+            "nextCredit": 389,
+            "elapsedUs": 11104,
+            "maxBetweenUs": 8321,
+            "maxCollectUs": 367,
+            "maxRefillUs": 73
+          },
+          {
+            "pos": 369180,
+            "submitted": 369180,
+            "silence": 211,
+            "pumps": 7,
+            "maxHeld": 108,
+            "firstPending": true,
+            "lastPending": false,
+            "uncreditedBeforeNext": 152,
+            "nextCredit": 152,
+            "elapsedUs": 16751,
+            "maxBetweenUs": 1950,
+            "maxCollectUs": 155,
+            "maxRefillUs": 2174
+          },
+          {
+            "pos": 2968092,
+            "submitted": 2968092,
+            "silence": 232,
+            "pumps": 5,
+            "maxHeld": 108,
+            "firstPending": true,
+            "lastPending": false,
+            "uncreditedBeforeNext": 420,
+            "nextCredit": 0,
+            "elapsedUs": 16572,
+            "maxBetweenUs": 4790,
+            "maxCollectUs": 481,
+            "maxRefillUs": 96
+          }
+        ]
+      }
+    },
+    {
+      "count": 180,
+      "capacityMs": 15,
+      "startNs": 3791237209,
+      "observedUs": 1798000581467830,
+      "stopNs": 73155114742,
+      "cpuUs": 15423038,
+      "pid": 512,
+      "elapsedMs": 69166,
+      "peakProgressRssBytes": 193376256,
+      "watermarkMs": 15,
+      "startedUs": 1798000581421311,
+      "onsetUs": 46519,
+      "wave": {
+        "start": 9960,
+        "frames": 3317760,
+        "covered": 3330300,
+        "different": [
+          3296440,
+          3296440
+        ],
+        "maxError": [
+          9700,
+          9700
+        ],
+        "first": {
+          "frame": 19332,
+          "channel": 0,
+          "expected": 38,
+          "actual": 0
+        },
+        "passed": false
+      },
+      "gapCount": 4,
+      "gapFrames": 460,
+      "nearBoundary": 0,
+      "longest": [
+        284040,
+        182
+      ],
+      "firstGaps": [
+        [
+          19332,
+          129
+        ],
+        [
+          284040,
+          182
+        ],
+        [
+          2968092,
+          86
+        ],
+        [
+          2968272,
+          63
+        ]
+      ],
+      "pump": {
+        "positions": 16886,
+        "heldPositions": 16797,
+        "maxBetweenUs": 6359,
+        "rounds": 35588,
+        "windows": [
+          {
+            "pos": 19332,
+            "submitted": 19332,
+            "silence": 129,
+            "pumps": 5,
+            "maxHeld": 124,
+            "firstPending": true,
+            "lastPending": false,
+            "uncreditedBeforeNext": 356,
+            "nextCredit": 356,
+            "elapsedUs": 11820,
+            "maxBetweenUs": 4074,
+            "maxCollectUs": 79,
+            "maxRefillUs": 19
+          },
+          {
+            "pos": 284040,
+            "submitted": 284040,
+            "silence": 182,
+            "pumps": 4,
+            "maxHeld": 129,
+            "firstPending": true,
+            "lastPending": true,
+            "uncreditedBeforeNext": 591,
+            "nextCredit": 591,
+            "elapsedUs": 14098,
+            "maxBetweenUs": 6359,
+            "maxCollectUs": 273,
+            "maxRefillUs": 73
+          },
+          {
+            "pos": 2968092,
+            "submitted": 2968092,
+            "silence": 86,
+            "pumps": 5,
+            "maxHeld": 108,
+            "firstPending": true,
+            "lastPending": false,
+            "uncreditedBeforeNext": 423,
+            "nextCredit": 0,
+            "elapsedUs": 16232,
+            "maxBetweenUs": 2505,
+            "maxCollectUs": 4061,
+            "maxRefillUs": 2013
+          },
+          {
+            "pos": 2968272,
+            "submitted": 2968272,
+            "silence": 63,
+            "pumps": 1,
+            "maxHeld": 117,
+            "firstPending": true,
+            "lastPending": true,
+            "uncreditedBeforeNext": 603,
+            "nextCredit": 543,
+            "elapsedUs": 3649,
+            "maxBetweenUs": 3055,
+            "maxCollectUs": 362,
+            "maxRefillUs": 232
+          }
+        ]
+      }
+    }
+  ]
+}

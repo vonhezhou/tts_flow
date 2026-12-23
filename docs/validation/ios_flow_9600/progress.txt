@@ -1,0 +1,961 @@
+FLOW_SAMPLE {"pid":43968,"states":{"draining":103,"completed":20},"completed":20,"elapsedMs":7829,"rssBytes":464601088,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 20 111102472
+FLOW_SAMPLE {"pid":43968,"states":{"draining":203,"completed":40},"completed":40,"elapsedMs":15511,"rssBytes":465715200,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 40 112216608
+FLOW_SAMPLE {"pid":43968,"states":{"draining":303,"completed":60},"completed":60,"elapsedMs":23191,"rssBytes":466731008,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 60 113199648
+FLOW_SAMPLE {"pid":43968,"states":{"draining":403,"completed":80},"completed":80,"elapsedMs":30871,"rssBytes":467730432,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 80 114166304
+FLOW_SAMPLE {"pid":43968,"states":{"draining":503,"completed":100},"completed":100,"elapsedMs":38548,"rssBytes":468205568,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 100 114625056
+FLOW_SAMPLE {"pid":43968,"states":{"draining":603,"completed":120},"completed":120,"elapsedMs":46228,"rssBytes":469172224,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 120 115542560
+FLOW_SAMPLE {"pid":43968,"states":{"draining":703,"completed":140},"completed":140,"elapsedMs":53911,"rssBytes":470171648,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 140 116525600
+FLOW_SAMPLE {"pid":43968,"states":{"draining":803,"completed":160},"completed":160,"elapsedMs":61591,"rssBytes":470679552,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 160 117033504
+FLOW_SAMPLE {"pid":43968,"states":{"draining":903,"completed":180},"completed":180,"elapsedMs":69268,"rssBytes":471711744,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 180 118000160
+FLOW_SAMPLE {"pid":43968,"states":{"draining":1003,"completed":200},"completed":200,"elapsedMs":76948,"rssBytes":472170496,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 200 118442528
+FLOW_SAMPLE {"pid":43968,"states":{"draining":1103,"completed":220},"completed":220,"elapsedMs":84630,"rssBytes":472875008,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 220 118966816
+FLOW_SAMPLE {"pid":43968,"states":{"draining":1203,"completed":240},"completed":240,"elapsedMs":92311,"rssBytes":473858048,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 240 119900704
+FLOW_SAMPLE {"pid":43968,"states":{"draining":1303,"completed":260},"completed":260,"elapsedMs":99988,"rssBytes":474316800,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 260 120343072
+FLOW_SAMPLE {"pid":43968,"states":{"draining":1403,"completed":280},"completed":280,"elapsedMs":107668,"rssBytes":474693632,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 280 120752672
+FLOW_SAMPLE {"pid":43968,"states":{"draining":1503,"completed":300},"completed":300,"elapsedMs":115350,"rssBytes":475414528,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 300 121440800
+FLOW_SAMPLE {"pid":43968,"states":{"draining":1603,"completed":320},"completed":320,"elapsedMs":123030,"rssBytes":475660288,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 320 121637408
+FLOW_SAMPLE {"pid":43968,"states":{"draining":1703,"completed":340},"completed":340,"elapsedMs":130708,"rssBytes":475955200,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 340 121768480
+FLOW_SAMPLE {"pid":43968,"states":{"draining":1803,"completed":360},"completed":360,"elapsedMs":138388,"rssBytes":476626944,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 360 122391072
+FLOW_SAMPLE {"pid":43968,"states":{"draining":1903,"completed":380},"completed":380,"elapsedMs":146071,"rssBytes":476790784,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 380 122571296
+FLOW_SAMPLE {"pid":43968,"states":{"draining":2003,"completed":400},"completed":400,"elapsedMs":153751,"rssBytes":476954624,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 400 122767904
+FLOW_SAMPLE {"pid":43968,"states":{"draining":2103,"completed":420},"completed":420,"elapsedMs":161430,"rssBytes":477118464,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 420 122866208
+FLOW_SAMPLE {"pid":43968,"states":{"draining":2203,"completed":440},"completed":440,"elapsedMs":169108,"rssBytes":477298688,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 440 123062816
+FLOW_SAMPLE {"pid":43968,"states":{"draining":2303,"completed":460},"completed":460,"elapsedMs":176790,"rssBytes":477446144,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 460 123259424
+FLOW_SAMPLE {"pid":43968,"states":{"draining":2403,"completed":480},"completed":480,"elapsedMs":184470,"rssBytes":477593600,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 480 123357728
+FLOW_SAMPLE {"pid":43968,"states":{"draining":2503,"completed":500},"completed":500,"elapsedMs":192150,"rssBytes":478314496,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 500 124078624
+FLOW_SAMPLE {"pid":43968,"states":{"draining":2603,"completed":520},"completed":520,"elapsedMs":199828,"rssBytes":478494720,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 520 124291616
+FLOW_SAMPLE {"pid":43968,"states":{"draining":2703,"completed":540},"completed":540,"elapsedMs":207510,"rssBytes":478642176,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 540 124406304
+FLOW_SAMPLE {"pid":43968,"states":{"draining":2803,"completed":560},"completed":560,"elapsedMs":215190,"rssBytes":478806016,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 560 124586528
+FLOW_SAMPLE {"pid":43968,"states":{"draining":2903,"completed":580},"completed":580,"elapsedMs":222869,"rssBytes":478953472,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 580 124750368
+FLOW_SAMPLE {"pid":43968,"states":{"draining":3003,"completed":600},"completed":600,"elapsedMs":230550,"rssBytes":479100928,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 600 124865056
+FLOW_SAMPLE {"pid":43968,"states":{"draining":3103,"completed":620},"completed":620,"elapsedMs":238230,"rssBytes":479264768,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 620 125028896
+FLOW_SAMPLE {"pid":43968,"states":{"draining":3203,"completed":640},"completed":640,"elapsedMs":245910,"rssBytes":480067584,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 640 125766176
+FLOW_SAMPLE {"pid":43968,"states":{"draining":3303,"completed":660},"completed":660,"elapsedMs":253590,"rssBytes":480690176,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 660 126339616
+FLOW_SAMPLE {"pid":43968,"states":{"draining":3403,"completed":680},"completed":680,"elapsedMs":261270,"rssBytes":480837632,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 680 126503456
+FLOW_SAMPLE {"pid":43968,"states":{"draining":3503,"completed":700},"completed":700,"elapsedMs":268949,"rssBytes":481067008,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 700 126765600
+FLOW_SAMPLE {"pid":43968,"states":{"draining":3603,"completed":720},"completed":720,"elapsedMs":276628,"rssBytes":481214464,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 720 126863904
+FLOW_SAMPLE {"pid":43968,"states":{"draining":3703,"completed":740},"completed":740,"elapsedMs":284309,"rssBytes":481378304,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 740 127044128
+FLOW_SAMPLE {"pid":43968,"states":{"draining":3803,"completed":760},"completed":760,"elapsedMs":291989,"rssBytes":481558528,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 760 127257120
+FLOW_SAMPLE {"pid":43968,"states":{"draining":3903,"completed":780},"completed":780,"elapsedMs":299669,"rssBytes":481705984,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 780 127355424
+FLOW_SAMPLE {"pid":43968,"states":{"draining":4003,"completed":800},"completed":800,"elapsedMs":307349,"rssBytes":481853440,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 800 127519264
+FLOW_SAMPLE {"pid":43968,"states":{"draining":4103,"completed":820},"completed":820,"elapsedMs":315030,"rssBytes":482000896,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 820 127699488
+FLOW_SAMPLE {"pid":43968,"states":{"draining":4203,"completed":840},"completed":840,"elapsedMs":322710,"rssBytes":482197504,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 840 127863328
+FLOW_SAMPLE {"pid":43968,"states":{"draining":4303,"completed":860},"completed":860,"elapsedMs":330389,"rssBytes":482934784,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 860 128600608
+FLOW_SAMPLE {"pid":43968,"states":{"draining":4403,"completed":880},"completed":880,"elapsedMs":338069,"rssBytes":483098624,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 880 128797216
+FLOW_SAMPLE {"pid":43968,"states":{"draining":4503,"completed":900},"completed":900,"elapsedMs":345749,"rssBytes":483246080,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 900 128895520
+FLOW_SAMPLE {"pid":43968,"states":{"draining":4603,"completed":920},"completed":920,"elapsedMs":353429,"rssBytes":483377152,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 920 129042976
+FLOW_SAMPLE {"pid":43968,"states":{"draining":4703,"completed":940},"completed":940,"elapsedMs":361108,"rssBytes":483524608,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 940 129223200
+FLOW_SAMPLE {"pid":43968,"states":{"draining":4803,"completed":960},"completed":960,"elapsedMs":368789,"rssBytes":483672064,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 960 129321504
+FLOW_SAMPLE {"pid":43968,"states":{"draining":4903,"completed":980},"completed":980,"elapsedMs":376469,"rssBytes":483835904,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 980 129501728
+FLOW_SAMPLE {"pid":43968,"states":{"draining":5003,"completed":1000},"completed":1000,"elapsedMs":384149,"rssBytes":483966976,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 1000 129731104
+FLOW_SAMPLE {"pid":43968,"states":{"draining":5103,"completed":1020},"completed":1020,"elapsedMs":391829,"rssBytes":484163584,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 1020 129829408
+FLOW_SAMPLE {"pid":43968,"states":{"draining":5203,"completed":1040},"completed":1040,"elapsedMs":399507,"rssBytes":484786176,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 1040 130484768
+FLOW_SAMPLE {"pid":43968,"states":{"draining":5303,"completed":1060},"completed":1060,"elapsedMs":407189,"rssBytes":484933632,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 1060 130664992
+FLOW_SAMPLE {"pid":43968,"states":{"draining":5403,"completed":1080},"completed":1080,"elapsedMs":414869,"rssBytes":485081088,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 1080 130763296
+FLOW_SAMPLE {"pid":43968,"states":{"draining":5503,"completed":1100},"completed":1100,"elapsedMs":422548,"rssBytes":485244928,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 1100 130959904
+FLOW_SAMPLE {"pid":43968,"states":{"draining":5603,"completed":1120},"completed":1120,"elapsedMs":430229,"rssBytes":485425152,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 1120 131156512
+FLOW_SAMPLE {"pid":43968,"states":{"draining":5703,"completed":1140},"completed":1140,"elapsedMs":437909,"rssBytes":485556224,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 1140 131254816
+FLOW_SAMPLE {"pid":43968,"states":{"draining":5803,"completed":1160},"completed":1160,"elapsedMs":445588,"rssBytes":485720064,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 1160 131418656
+FLOW_SAMPLE {"pid":43968,"states":{"draining":5903,"completed":1180},"completed":1180,"elapsedMs":453268,"rssBytes":485867520,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 1180 131598880
+FLOW_SAMPLE {"pid":43968,"states":{"draining":6003,"completed":1200},"completed":1200,"elapsedMs":460948,"rssBytes":486031360,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 1200 131729952
+FLOW_SAMPLE {"pid":43968,"states":{"draining":6103,"completed":1220},"completed":1220,"elapsedMs":468628,"rssBytes":486195200,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 1220 131893792
+FLOW_SAMPLE {"pid":43968,"states":{"draining":6203,"completed":1240},"completed":1240,"elapsedMs":476308,"rssBytes":486375424,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 1240 132106784
+FLOW_SAMPLE {"pid":43968,"states":{"draining":6303,"completed":1260},"completed":1260,"elapsedMs":483988,"rssBytes":488112128,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 1260 133270048
+FLOW_SAMPLE {"pid":43968,"states":{"draining":6403,"completed":1280},"completed":1280,"elapsedMs":491668,"rssBytes":488243200,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 1280 133401120
+FLOW_SAMPLE {"pid":43968,"states":{"draining":6503,"completed":1300},"completed":1300,"elapsedMs":499348,"rssBytes":488423424,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 1300 133614112
+FLOW_SAMPLE {"pid":43968,"states":{"draining":6603,"completed":1320},"completed":1320,"elapsedMs":507028,"rssBytes":489095168,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 1320 134236704
+FLOW_SAMPLE {"pid":43968,"states":{"draining":6703,"completed":1340},"completed":1340,"elapsedMs":514708,"rssBytes":489242624,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 1340 134400544
+FLOW_SAMPLE {"pid":43968,"states":{"draining":6803,"completed":1360},"completed":1360,"elapsedMs":522388,"rssBytes":489390080,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 1360 134580768
+FLOW_SAMPLE {"pid":43968,"states":{"draining":6903,"completed":1380},"completed":1380,"elapsedMs":530067,"rssBytes":489521152,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 1380 134662688
+FLOW_SAMPLE {"pid":43968,"states":{"draining":7003,"completed":1400},"completed":1400,"elapsedMs":537748,"rssBytes":489684992,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 1400 134826528
+FLOW_SAMPLE {"pid":43968,"states":{"draining":7103,"completed":1420},"completed":1420,"elapsedMs":545428,"rssBytes":490340352,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 1420 135531040
+FLOW_SAMPLE {"pid":43968,"states":{"draining":7203,"completed":1440},"completed":1440,"elapsedMs":553108,"rssBytes":490504192,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 1440 135645728
+FLOW_SAMPLE {"pid":43968,"states":{"draining":7303,"completed":1460},"completed":1460,"elapsedMs":560788,"rssBytes":490635264,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 1460 135760416
+FLOW_SAMPLE {"pid":43968,"states":{"draining":7403,"completed":1480},"completed":1480,"elapsedMs":568468,"rssBytes":490782720,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 1480 135957024
+FLOW_SAMPLE {"pid":43968,"states":{"draining":7503,"completed":1500},"completed":1500,"elapsedMs":576148,"rssBytes":491028480,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 1500 136137248
+FLOW_SAMPLE {"pid":43968,"states":{"draining":7603,"completed":1520},"completed":1520,"elapsedMs":583828,"rssBytes":491159552,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 1520 136251936
+FLOW_SAMPLE {"pid":43968,"states":{"draining":7703,"completed":1540},"completed":1540,"elapsedMs":591506,"rssBytes":491307008,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 1540 136448544
+FLOW_SAMPLE {"pid":43968,"states":{"draining":7803,"completed":1560},"completed":1560,"elapsedMs":599188,"rssBytes":491454464,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 1560 136546848
+FLOW_SAMPLE {"pid":43968,"states":{"draining":7903,"completed":1580},"completed":1580,"elapsedMs":606867,"rssBytes":492109824,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 1580 137202208
+FLOW_SAMPLE {"pid":43968,"states":{"draining":8003,"completed":1600},"completed":1600,"elapsedMs":614548,"rssBytes":492257280,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 1600 137398816
+FLOW_SAMPLE {"pid":43968,"states":{"draining":8103,"completed":1620},"completed":1620,"elapsedMs":622225,"rssBytes":492404736,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 1620 137497120
+FLOW_SAMPLE {"pid":43968,"states":{"draining":8203,"completed":1640},"completed":1640,"elapsedMs":629907,"rssBytes":492552192,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 1640 137644576
+FLOW_SAMPLE {"pid":43968,"states":{"draining":8303,"completed":1660},"completed":1660,"elapsedMs":637588,"rssBytes":492683264,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 1660 137824800
+FLOW_SAMPLE {"pid":43968,"states":{"draining":8403,"completed":1680},"completed":1680,"elapsedMs":645268,"rssBytes":492781568,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 1680 137873952
+FLOW_SAMPLE {"pid":43968,"states":{"draining":8503,"completed":1700},"completed":1700,"elapsedMs":652947,"rssBytes":492945408,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 1700 138037792
+FLOW_SAMPLE {"pid":43968,"states":{"draining":8603,"completed":1720},"completed":1720,"elapsedMs":660627,"rssBytes":493076480,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 1720 138218016
+FLOW_SAMPLE {"pid":43968,"states":{"draining":8703,"completed":1740},"completed":1740,"elapsedMs":668307,"rssBytes":493223936,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 1740 138316320
+FLOW_SAMPLE {"pid":43968,"states":{"draining":8803,"completed":1760},"completed":1760,"elapsedMs":675988,"rssBytes":404553728,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 1760 143034912
+FLOW_SAMPLE {"pid":43968,"states":{"draining":8903,"completed":1780},"completed":1780,"elapsedMs":683668,"rssBytes":407617536,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 1780 143165984
+FLOW_SAMPLE {"pid":43968,"states":{"draining":9003,"completed":1800},"completed":1800,"elapsedMs":691346,"rssBytes":408109056,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 1800 143280672
+FLOW_SAMPLE {"pid":43968,"states":{"draining":9103,"completed":1820},"completed":1820,"elapsedMs":699026,"rssBytes":408649728,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 1820 143411744
+FLOW_SAMPLE {"pid":43968,"states":{"draining":9203,"completed":1840},"completed":1840,"elapsedMs":706707,"rssBytes":409141248,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 1840 143641120
+FLOW_SAMPLE {"pid":43968,"states":{"draining":9303,"completed":1860},"completed":1860,"elapsedMs":714385,"rssBytes":409550848,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 1860 143723040
+FLOW_SAMPLE {"pid":43968,"states":{"draining":9403,"completed":1880},"completed":1880,"elapsedMs":722068,"rssBytes":410025984,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 1880 144394784
+FLOW_SAMPLE {"pid":43968,"states":{"draining":9503,"completed":1900},"completed":1900,"elapsedMs":729747,"rssBytes":410681344,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 1900 144607776
+FLOW_SAMPLE {"pid":43968,"states":{"draining":9603,"completed":1920},"completed":1920,"elapsedMs":737427,"rssBytes":410861568,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 1920 144689696
+FLOW_SAMPLE {"pid":43968,"states":{"draining":9703,"completed":1940},"completed":1940,"elapsedMs":745107,"rssBytes":411074560,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 1940 144853536
+FLOW_SAMPLE {"pid":43968,"states":{"draining":9803,"completed":1960},"completed":1960,"elapsedMs":752787,"rssBytes":411254784,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 1960 145050144
+FLOW_SAMPLE {"pid":43968,"states":{"draining":9903,"completed":1980},"completed":1980,"elapsedMs":760467,"rssBytes":411484160,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 1980 145181216
+FLOW_SAMPLE {"pid":43968,"states":{"draining":10003,"completed":2000},"completed":2000,"elapsedMs":768146,"rssBytes":411811840,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 2000 148687392
+FLOW_SAMPLE {"pid":43968,"states":{"draining":10103,"completed":2020},"completed":2020,"elapsedMs":775826,"rssBytes":412319744,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 2020 145558048
+FLOW_SAMPLE {"pid":43968,"states":{"draining":10203,"completed":2040},"completed":2040,"elapsedMs":783506,"rssBytes":412581888,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 2040 145689120
+FLOW_SAMPLE {"pid":43968,"states":{"draining":10303,"completed":2060},"completed":2060,"elapsedMs":791186,"rssBytes":412745728,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 2060 145836576
+FLOW_SAMPLE {"pid":43968,"states":{"draining":10403,"completed":2080},"completed":2080,"elapsedMs":798866,"rssBytes":412909568,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 2080 146049568
+FLOW_SAMPLE {"pid":43968,"states":{"draining":10503,"completed":2100},"completed":2100,"elapsedMs":806547,"rssBytes":413057024,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 2100 146147872
+FLOW_SAMPLE {"pid":43968,"states":{"draining":10603,"completed":2120},"completed":2120,"elapsedMs":814227,"rssBytes":413204480,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 2120 146295328
+FLOW_SAMPLE {"pid":43968,"states":{"draining":10703,"completed":2140},"completed":2140,"elapsedMs":821906,"rssBytes":413401088,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 2140 146524704
+FLOW_SAMPLE {"pid":43968,"states":{"draining":10803,"completed":2160},"completed":2160,"elapsedMs":829587,"rssBytes":413564928,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 2160 146623008
+FLOW_SAMPLE {"pid":43968,"states":{"draining":10903,"completed":2180},"completed":2180,"elapsedMs":837266,"rssBytes":413728768,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 2180 146786848
+FLOW_SAMPLE {"pid":43968,"states":{"draining":11003,"completed":2200},"completed":2200,"elapsedMs":844946,"rssBytes":413908992,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 2200 146999840
+FLOW_SAMPLE {"pid":43968,"states":{"draining":11103,"completed":2220},"completed":2220,"elapsedMs":852626,"rssBytes":414072832,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 2220 147098144
+FLOW_SAMPLE {"pid":43968,"states":{"draining":11203,"completed":2240},"completed":2240,"elapsedMs":860306,"rssBytes":414236672,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 2240 147261984
+FLOW_SAMPLE {"pid":43968,"states":{"draining":11303,"completed":2260},"completed":2260,"elapsedMs":867986,"rssBytes":414466048,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 2260 147474976
+FLOW_SAMPLE {"pid":43968,"states":{"draining":11403,"completed":2280},"completed":2280,"elapsedMs":875667,"rssBytes":414613504,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 2280 147622432
+FLOW_SAMPLE {"pid":43968,"states":{"draining":11503,"completed":2300},"completed":2300,"elapsedMs":883346,"rssBytes":414777344,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 2300 147769888
+FLOW_SAMPLE {"pid":43968,"states":{"draining":11603,"completed":2320},"completed":2320,"elapsedMs":891026,"rssBytes":414924800,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 2320 147966496
+FLOW_SAMPLE {"pid":43968,"states":{"draining":11703,"completed":2340},"completed":2340,"elapsedMs":898706,"rssBytes":415088640,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 2340 148064800
+FLOW_SAMPLE {"pid":43968,"states":{"draining":11803,"completed":2360},"completed":2360,"elapsedMs":906386,"rssBytes":415236096,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 2360 148212256
+FLOW_SAMPLE {"pid":43968,"states":{"draining":11903,"completed":2380},"completed":2380,"elapsedMs":914066,"rssBytes":415399936,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 2380 148425248
+FLOW_SAMPLE {"pid":43968,"states":{"draining":12003,"completed":2400},"completed":2400,"elapsedMs":921746,"rssBytes":415547392,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 2400 148523552
+FLOW_SAMPLE {"pid":43968,"states":{"draining":12103,"completed":2420},"completed":2420,"elapsedMs":929425,"rssBytes":415711232,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 2420 148703776
+FLOW_SAMPLE {"pid":43968,"states":{"draining":12203,"completed":2440},"completed":2440,"elapsedMs":937106,"rssBytes":415891456,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 2440 148900384
+FLOW_SAMPLE {"pid":43968,"states":{"draining":12303,"completed":2460},"completed":2460,"elapsedMs":944786,"rssBytes":416038912,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 2460 148998688
+FLOW_SAMPLE {"pid":43968,"states":{"draining":12403,"completed":2480},"completed":2480,"elapsedMs":952465,"rssBytes":416202752,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 2480 149162528
+FLOW_SAMPLE {"pid":43968,"states":{"draining":12503,"completed":2500},"completed":2500,"elapsedMs":960146,"rssBytes":416399360,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 2500 149375520
+FLOW_SAMPLE {"pid":43968,"states":{"draining":12603,"completed":2520},"completed":2520,"elapsedMs":967825,"rssBytes":419708928,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 2520 151079456
+FLOW_SAMPLE {"pid":43968,"states":{"draining":12703,"completed":2540},"completed":2540,"elapsedMs":975506,"rssBytes":419872768,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 2540 151210528
+FLOW_SAMPLE {"pid":43968,"states":{"draining":12803,"completed":2560},"completed":2560,"elapsedMs":983185,"rssBytes":419987456,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 2560 151374368
+FLOW_SAMPLE {"pid":43968,"states":{"draining":12903,"completed":2580},"completed":2580,"elapsedMs":990865,"rssBytes":420134912,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 2580 151472672
+FLOW_SAMPLE {"pid":43968,"states":{"draining":13003,"completed":2600},"completed":2600,"elapsedMs":998545,"rssBytes":420265984,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 2600 151603744
+FLOW_SAMPLE {"pid":43968,"states":{"draining":13103,"completed":2620},"completed":2620,"elapsedMs":1006225,"rssBytes":420413440,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 2620 151800352
+FLOW_SAMPLE {"pid":43968,"states":{"draining":13203,"completed":2640},"completed":2640,"elapsedMs":1013905,"rssBytes":420544512,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 2640 151898656
+FLOW_SAMPLE {"pid":43968,"states":{"draining":13303,"completed":2660},"completed":2660,"elapsedMs":1021586,"rssBytes":420691968,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 2660 152029728
+FLOW_SAMPLE {"pid":43968,"states":{"draining":13403,"completed":2680},"completed":2680,"elapsedMs":1029265,"rssBytes":420823040,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 2680 152209952
+FLOW_SAMPLE {"pid":43968,"states":{"draining":13503,"completed":2700},"completed":2700,"elapsedMs":1036946,"rssBytes":420954112,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 2700 152308256
+FLOW_SAMPLE {"pid":43968,"states":{"draining":13603,"completed":2720},"completed":2720,"elapsedMs":1044624,"rssBytes":421068800,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 2720 152324640
+FLOW_SAMPLE {"pid":43968,"states":{"draining":13703,"completed":2740},"completed":2740,"elapsedMs":1052305,"rssBytes":421199872,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 2740 152373792
+FLOW_SAMPLE {"pid":43968,"states":{"draining":13803,"completed":2760},"completed":2760,"elapsedMs":1059985,"rssBytes":421347328,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 2760 152341024
+FLOW_SAMPLE {"pid":43968,"states":{"draining":13903,"completed":2780},"completed":2780,"elapsedMs":1067665,"rssBytes":421462016,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 2780 152341024
+FLOW_SAMPLE {"pid":43968,"states":{"draining":14003,"completed":2800},"completed":2800,"elapsedMs":1075344,"rssBytes":421576704,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 2800 152390176
+FLOW_SAMPLE {"pid":43968,"states":{"draining":14103,"completed":2820},"completed":2820,"elapsedMs":1083025,"rssBytes":421707776,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 2820 152357408
+FLOW_SAMPLE {"pid":43968,"states":{"draining":14203,"completed":2840},"completed":2840,"elapsedMs":1090705,"rssBytes":421888000,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 2840 152406560
+FLOW_SAMPLE {"pid":43968,"states":{"draining":14303,"completed":2860},"completed":2860,"elapsedMs":1098385,"rssBytes":422019072,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 2860 152472096
+FLOW_SAMPLE {"pid":43968,"states":{"draining":14403,"completed":2880},"completed":2880,"elapsedMs":1106063,"rssBytes":422166528,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 2880 152422944
+FLOW_SAMPLE {"pid":43968,"states":{"draining":14503,"completed":2900},"completed":2900,"elapsedMs":1113745,"rssBytes":422330368,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 2900 152422944
+FLOW_SAMPLE {"pid":43968,"states":{"draining":14603,"completed":2920},"completed":2920,"elapsedMs":1121425,"rssBytes":422477824,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 2920 152488480
+FLOW_SAMPLE {"pid":43968,"states":{"draining":14703,"completed":2940},"completed":2940,"elapsedMs":1129105,"rssBytes":422608896,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 2940 152439328
+FLOW_SAMPLE {"pid":43968,"states":{"draining":14803,"completed":2960},"completed":2960,"elapsedMs":1136783,"rssBytes":422739968,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 2960 152455712
+FLOW_SAMPLE {"pid":43968,"states":{"draining":14903,"completed":2980},"completed":2980,"elapsedMs":1144464,"rssBytes":422871040,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 2980 152504864
+FLOW_SAMPLE {"pid":43968,"states":{"draining":15003,"completed":3000},"completed":3000,"elapsedMs":1152145,"rssBytes":423215104,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 3000 152488480
+FLOW_SAMPLE {"pid":43968,"states":{"draining":15103,"completed":3020},"completed":3020,"elapsedMs":1159824,"rssBytes":423886848,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 3020 153012768
+FLOW_SAMPLE {"pid":43968,"states":{"draining":15203,"completed":3040},"completed":3040,"elapsedMs":1167503,"rssBytes":424017920,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 3040 153061920
+FLOW_SAMPLE {"pid":43968,"states":{"draining":15303,"completed":3060},"completed":3060,"elapsedMs":1175184,"rssBytes":424165376,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 3060 153029152
+FLOW_SAMPLE {"pid":43968,"states":{"draining":15403,"completed":3080},"completed":3080,"elapsedMs":1182863,"rssBytes":424247296,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 3080 152996384
+FLOW_SAMPLE {"pid":43968,"states":{"draining":15503,"completed":3100},"completed":3100,"elapsedMs":1190545,"rssBytes":424378368,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 3100 153045536
+FLOW_SAMPLE {"pid":43968,"states":{"draining":15603,"completed":3120},"completed":3120,"elapsedMs":1198223,"rssBytes":424525824,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 3120 153012768
+FLOW_SAMPLE {"pid":43968,"states":{"draining":15703,"completed":3140},"completed":3140,"elapsedMs":1205903,"rssBytes":424656896,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 3140 153029152
+FLOW_SAMPLE {"pid":43968,"states":{"draining":15803,"completed":3160},"completed":3160,"elapsedMs":1213584,"rssBytes":424787968,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 3160 152635936
+FLOW_SAMPLE {"pid":43968,"states":{"draining":15903,"completed":3180},"completed":3180,"elapsedMs":1221263,"rssBytes":427835392,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 3180 152455712
+FLOW_SAMPLE {"pid":43968,"states":{"draining":16003,"completed":3200},"completed":3200,"elapsedMs":1228944,"rssBytes":427950080,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 3200 152455712
+FLOW_SAMPLE {"pid":43968,"states":{"draining":16103,"completed":3220},"completed":3220,"elapsedMs":1236624,"rssBytes":428097536,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 3220 152521248
+FLOW_SAMPLE {"pid":43968,"states":{"draining":16203,"completed":3240},"completed":3240,"elapsedMs":1244304,"rssBytes":428212224,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 3240 152472096
+FLOW_SAMPLE {"pid":43968,"states":{"draining":16303,"completed":3260},"completed":3260,"elapsedMs":1251984,"rssBytes":427966464,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 3260 152488480
+FLOW_SAMPLE {"pid":43968,"states":{"draining":16403,"completed":3280},"completed":3280,"elapsedMs":1259664,"rssBytes":428097536,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 3280 152537632
+FLOW_SAMPLE {"pid":43968,"states":{"draining":16503,"completed":3300},"completed":3300,"elapsedMs":1267344,"rssBytes":428310528,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 3300 152504864
+FLOW_SAMPLE {"pid":43968,"states":{"draining":16603,"completed":3320},"completed":3320,"elapsedMs":1275023,"rssBytes":428408832,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 3320 152488480
+FLOW_SAMPLE {"pid":43968,"states":{"draining":16703,"completed":3340},"completed":3340,"elapsedMs":1282705,"rssBytes":423706624,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 3340 152586784
+FLOW_SAMPLE {"pid":43968,"states":{"draining":16803,"completed":3360},"completed":3360,"elapsedMs":1290385,"rssBytes":423854080,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 3360 152554016
+FLOW_SAMPLE {"pid":43968,"states":{"draining":16903,"completed":3380},"completed":3380,"elapsedMs":1298064,"rssBytes":424034304,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 3380 152603168
+FLOW_SAMPLE {"pid":43968,"states":{"draining":17003,"completed":3400},"completed":3400,"elapsedMs":1305744,"rssBytes":424148992,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 3400 152652320
+FLOW_SAMPLE {"pid":43968,"states":{"draining":17103,"completed":3420},"completed":3420,"elapsedMs":1313423,"rssBytes":424312832,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 3420 152619552
+FLOW_SAMPLE {"pid":43968,"states":{"draining":17203,"completed":3440},"completed":3440,"elapsedMs":1321103,"rssBytes":424443904,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 3440 152619552
+FLOW_SAMPLE {"pid":43968,"states":{"draining":17303,"completed":3460},"completed":3460,"elapsedMs":1328784,"rssBytes":424542208,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 3460 152603168
+FLOW_SAMPLE {"pid":43968,"states":{"draining":17403,"completed":3480},"completed":3480,"elapsedMs":1336464,"rssBytes":424706048,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 3480 152603168
+FLOW_SAMPLE {"pid":43968,"states":{"draining":17503,"completed":3500},"completed":3500,"elapsedMs":1344143,"rssBytes":424837120,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 3500 152586784
+FLOW_SAMPLE {"pid":43968,"states":{"draining":17603,"completed":3520},"completed":3520,"elapsedMs":1351824,"rssBytes":425000960,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 3520 152635936
+FLOW_SAMPLE {"pid":43968,"states":{"draining":17703,"completed":3540},"completed":3540,"elapsedMs":1359504,"rssBytes":425115648,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 3540 152586784
+FLOW_SAMPLE {"pid":43968,"states":{"draining":17803,"completed":3560},"completed":3560,"elapsedMs":1367184,"rssBytes":425263104,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 3560 152603168
+FLOW_SAMPLE {"pid":43968,"states":{"draining":17903,"completed":3580},"completed":3580,"elapsedMs":1374862,"rssBytes":425377792,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 3580 152652320
+FLOW_SAMPLE {"pid":43968,"states":{"draining":18003,"completed":3600},"completed":3600,"elapsedMs":1382543,"rssBytes":425525248,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 3600 152619552
+FLOW_SAMPLE {"pid":43968,"states":{"draining":18103,"completed":3620},"completed":3620,"elapsedMs":1390224,"rssBytes":438452224,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 3620 152717856
+FLOW_SAMPLE {"pid":43968,"states":{"draining":18203,"completed":3640},"completed":3640,"elapsedMs":1397904,"rssBytes":438550528,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 3640 152717856
+FLOW_SAMPLE {"pid":43968,"states":{"draining":18303,"completed":3660},"completed":3660,"elapsedMs":1405581,"rssBytes":438697984,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 3660 152685088
+FLOW_SAMPLE {"pid":43968,"states":{"draining":18403,"completed":3680},"completed":3680,"elapsedMs":1413264,"rssBytes":438845440,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 3680 152685088
+FLOW_SAMPLE {"pid":43968,"states":{"draining":18503,"completed":3700},"completed":3700,"elapsedMs":1420943,"rssBytes":438992896,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 3700 152750624
+FLOW_SAMPLE {"pid":43968,"states":{"draining":18603,"completed":3720},"completed":3720,"elapsedMs":1428622,"rssBytes":439123968,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 3720 152701472
+FLOW_SAMPLE {"pid":43968,"states":{"draining":18703,"completed":3740},"completed":3740,"elapsedMs":1436301,"rssBytes":439238656,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 3740 152701472
+FLOW_SAMPLE {"pid":43968,"states":{"draining":18803,"completed":3760},"completed":3760,"elapsedMs":1443983,"rssBytes":439484416,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 3760 152783392
+FLOW_SAMPLE {"pid":43968,"states":{"draining":18903,"completed":3780},"completed":3780,"elapsedMs":1451663,"rssBytes":439599104,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 3780 152717856
+FLOW_SAMPLE {"pid":43968,"states":{"draining":19003,"completed":3800},"completed":3800,"elapsedMs":1459343,"rssBytes":439746560,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 3800 152734240
+FLOW_SAMPLE {"pid":43968,"states":{"draining":19103,"completed":3820},"completed":3820,"elapsedMs":1467021,"rssBytes":439894016,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 3820 152783392
+FLOW_SAMPLE {"pid":43968,"states":{"draining":19203,"completed":3840},"completed":3840,"elapsedMs":1474703,"rssBytes":440008704,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 3840 152734240
+FLOW_SAMPLE {"pid":43968,"states":{"draining":19303,"completed":3860},"completed":3860,"elapsedMs":1482382,"rssBytes":440156160,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 3860 152750624
+FLOW_SAMPLE {"pid":43968,"states":{"draining":19403,"completed":3880},"completed":3880,"elapsedMs":1490063,"rssBytes":440287232,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 3880 152799776
+FLOW_SAMPLE {"pid":43968,"states":{"draining":19503,"completed":3900},"completed":3900,"elapsedMs":1497741,"rssBytes":440418304,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 3900 152767008
+FLOW_SAMPLE {"pid":43968,"states":{"draining":19603,"completed":3920},"completed":3920,"elapsedMs":1505423,"rssBytes":440565760,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 3920 152767008
+FLOW_SAMPLE {"pid":43968,"states":{"draining":19703,"completed":3940},"completed":3940,"elapsedMs":1513103,"rssBytes":440696832,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 3940 152816160
+FLOW_SAMPLE {"pid":43968,"states":{"draining":19803,"completed":3960},"completed":3960,"elapsedMs":1520782,"rssBytes":440827904,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 3960 152783392
+FLOW_SAMPLE {"pid":43968,"states":{"draining":19903,"completed":3980},"completed":3980,"elapsedMs":1528461,"rssBytes":440975360,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 3980 152783392
+FLOW_SAMPLE {"pid":43968,"states":{"draining":20003,"completed":4000},"completed":4000,"elapsedMs":1536143,"rssBytes":441122816,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 4000 152848928
+FLOW_SAMPLE {"pid":43968,"states":{"draining":20103,"completed":4020},"completed":4020,"elapsedMs":1543823,"rssBytes":441253888,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 4020 152799776
+FLOW_SAMPLE {"pid":43968,"states":{"draining":20203,"completed":4040},"completed":4040,"elapsedMs":1551502,"rssBytes":441384960,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 4040 152799776
+FLOW_SAMPLE {"pid":43968,"states":{"draining":20303,"completed":4060},"completed":4060,"elapsedMs":1559183,"rssBytes":441532416,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 4060 152865312
+FLOW_SAMPLE {"pid":43968,"states":{"draining":20403,"completed":4080},"completed":4080,"elapsedMs":1566863,"rssBytes":441679872,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 4080 152816160
+FLOW_SAMPLE {"pid":43968,"states":{"draining":20503,"completed":4100},"completed":4100,"elapsedMs":1574543,"rssBytes":441810944,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 4100 152832544
+FLOW_SAMPLE {"pid":43968,"states":{"draining":20603,"completed":4120},"completed":4120,"elapsedMs":1582222,"rssBytes":441942016,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 4120 152881696
+FLOW_SAMPLE {"pid":43968,"states":{"draining":20703,"completed":4140},"completed":4140,"elapsedMs":1589905,"rssBytes":442089472,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 4140 152848928
+FLOW_SAMPLE {"pid":43968,"states":{"draining":20803,"completed":4160},"completed":4160,"elapsedMs":1597582,"rssBytes":442220544,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 4160 152848928
+FLOW_SAMPLE {"pid":43968,"states":{"draining":20903,"completed":4180},"completed":4180,"elapsedMs":1605262,"rssBytes":442351616,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 4180 152898080
+FLOW_SAMPLE {"pid":43968,"states":{"draining":21003,"completed":4200},"completed":4200,"elapsedMs":1612940,"rssBytes":442122240,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 4200 152816160
+FLOW_SAMPLE {"pid":43968,"states":{"draining":21103,"completed":4220},"completed":4220,"elapsedMs":1620622,"rssBytes":442253312,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 4220 152816160
+FLOW_SAMPLE {"pid":43968,"states":{"draining":21203,"completed":4240},"completed":4240,"elapsedMs":1628302,"rssBytes":442400768,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 4240 152881696
+FLOW_SAMPLE {"pid":43968,"states":{"draining":21303,"completed":4260},"completed":4260,"elapsedMs":1635982,"rssBytes":442531840,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 4260 152832544
+FLOW_SAMPLE {"pid":43968,"states":{"draining":21403,"completed":4280},"completed":4280,"elapsedMs":1643661,"rssBytes":442662912,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 4280 152832544
+FLOW_SAMPLE {"pid":43968,"states":{"draining":21503,"completed":4300},"completed":4300,"elapsedMs":1651342,"rssBytes":442859520,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 4300 152947232
+FLOW_SAMPLE {"pid":43968,"states":{"draining":21603,"completed":4320},"completed":4320,"elapsedMs":1659022,"rssBytes":442990592,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 4320 152898080
+FLOW_SAMPLE {"pid":43968,"states":{"draining":21703,"completed":4340},"completed":4340,"elapsedMs":1666702,"rssBytes":443138048,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 4340 152914464
+FLOW_SAMPLE {"pid":43968,"states":{"draining":21803,"completed":4360},"completed":4360,"elapsedMs":1674381,"rssBytes":441139200,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 4360 152963616
+FLOW_SAMPLE {"pid":43968,"states":{"draining":21903,"completed":4380},"completed":4380,"elapsedMs":1682062,"rssBytes":441253888,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 4380 152914464
+FLOW_SAMPLE {"pid":43968,"states":{"draining":22003,"completed":4400},"completed":4400,"elapsedMs":1689742,"rssBytes":441401344,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 4400 152930848
+FLOW_SAMPLE {"pid":43968,"states":{"draining":22103,"completed":4420},"completed":4420,"elapsedMs":1697422,"rssBytes":441548800,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 4420 152980000
+FLOW_SAMPLE {"pid":43968,"states":{"draining":22203,"completed":4440},"completed":4440,"elapsedMs":1705102,"rssBytes":441663488,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 4440 152947232
+FLOW_SAMPLE {"pid":43968,"states":{"draining":22303,"completed":4460},"completed":4460,"elapsedMs":1712782,"rssBytes":441794560,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 4460 152947232
+FLOW_SAMPLE {"pid":43968,"states":{"draining":22403,"completed":4480},"completed":4480,"elapsedMs":1720462,"rssBytes":441925632,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 4480 152996384
+FLOW_SAMPLE {"pid":43968,"states":{"draining":22503,"completed":4500},"completed":4500,"elapsedMs":1728142,"rssBytes":442269696,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 4500 152996384
+FLOW_SAMPLE {"pid":43968,"states":{"draining":22603,"completed":4520},"completed":4520,"elapsedMs":1735822,"rssBytes":440598528,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 4520 152996384
+FLOW_SAMPLE {"pid":43968,"states":{"draining":22703,"completed":4540},"completed":4540,"elapsedMs":1743502,"rssBytes":440745984,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 4540 153061920
+FLOW_SAMPLE {"pid":43968,"states":{"draining":22803,"completed":4560},"completed":4560,"elapsedMs":1751181,"rssBytes":440860672,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 4560 153012768
+FLOW_SAMPLE {"pid":43968,"states":{"draining":22903,"completed":4580},"completed":4580,"elapsedMs":1758861,"rssBytes":440991744,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 4580 153012768
+FLOW_SAMPLE {"pid":43968,"states":{"draining":23003,"completed":4600},"completed":4600,"elapsedMs":1766542,"rssBytes":441139200,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 4600 153078304
+FLOW_SAMPLE {"pid":43968,"states":{"draining":23103,"completed":4620},"completed":4620,"elapsedMs":1774222,"rssBytes":441253888,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 4620 153029152
+FLOW_SAMPLE {"pid":43968,"states":{"draining":23203,"completed":4640},"completed":4640,"elapsedMs":1781901,"rssBytes":441401344,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 4640 153045536
+FLOW_SAMPLE {"pid":43968,"states":{"draining":23303,"completed":4660},"completed":4660,"elapsedMs":1789582,"rssBytes":441761792,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 4660 153127456
+FLOW_SAMPLE {"pid":43968,"states":{"draining":23403,"completed":4680},"completed":4680,"elapsedMs":1797261,"rssBytes":441810944,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 4680 153078304
+FLOW_SAMPLE {"pid":43968,"states":{"draining":23503,"completed":4700},"completed":4700,"elapsedMs":1804940,"rssBytes":441958400,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 4700 153094688
+FLOW_SAMPLE {"pid":43968,"states":{"draining":23603,"completed":4720},"completed":4720,"elapsedMs":1812621,"rssBytes":442089472,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 4720 153143840
+FLOW_SAMPLE {"pid":43968,"states":{"draining":23703,"completed":4740},"completed":4740,"elapsedMs":1820301,"rssBytes":442236928,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 4740 153111072
+FLOW_SAMPLE {"pid":43968,"states":{"draining":23803,"completed":4760},"completed":4760,"elapsedMs":1827981,"rssBytes":442384384,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 4760 153111072
+FLOW_SAMPLE {"pid":43968,"states":{"draining":23903,"completed":4780},"completed":4780,"elapsedMs":1835659,"rssBytes":442466304,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 4780 153160224
+FLOW_SAMPLE {"pid":43968,"states":{"draining":24003,"completed":4800},"completed":4800,"elapsedMs":1843341,"rssBytes":442630144,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 4800 153127456
+FLOW_SAMPLE {"pid":43968,"states":{"draining":24103,"completed":4820},"completed":4820,"elapsedMs":1851021,"rssBytes":442744832,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 4820 153127456
+FLOW_SAMPLE {"pid":43968,"states":{"draining":24203,"completed":4840},"completed":4840,"elapsedMs":1858702,"rssBytes":442892288,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 4840 153192992
+FLOW_SAMPLE {"pid":43968,"states":{"draining":24303,"completed":4860},"completed":4860,"elapsedMs":1866380,"rssBytes":443023360,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 4860 153143840
+FLOW_SAMPLE {"pid":43968,"states":{"draining":24403,"completed":4880},"completed":4880,"elapsedMs":1874061,"rssBytes":443170816,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 4880 153160224
+FLOW_SAMPLE {"pid":43968,"states":{"draining":24503,"completed":4900},"completed":4900,"elapsedMs":1881741,"rssBytes":443301888,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 4900 153209376
+FLOW_SAMPLE {"pid":43968,"states":{"draining":24603,"completed":4920},"completed":4920,"elapsedMs":1889421,"rssBytes":443383808,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 4920 153078304
+FLOW_SAMPLE {"pid":43968,"states":{"draining":24703,"completed":4940},"completed":4940,"elapsedMs":1897101,"rssBytes":443531264,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 4940 153094688
+FLOW_SAMPLE {"pid":43968,"states":{"draining":24803,"completed":4960},"completed":4960,"elapsedMs":1904781,"rssBytes":443645952,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 4960 153143840
+FLOW_SAMPLE {"pid":43968,"states":{"draining":24903,"completed":4980},"completed":4980,"elapsedMs":1912461,"rssBytes":443809792,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 4980 153111072
+FLOW_SAMPLE {"pid":43968,"states":{"draining":25003,"completed":5000},"completed":5000,"elapsedMs":1920141,"rssBytes":444121088,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 5000 153160224
+FLOW_SAMPLE {"pid":43968,"states":{"draining":25103,"completed":5020},"completed":5020,"elapsedMs":1927821,"rssBytes":444252160,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 5020 153192992
+FLOW_SAMPLE {"pid":43968,"states":{"draining":25203,"completed":5040},"completed":5040,"elapsedMs":1935501,"rssBytes":447561728,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 5040 156305952
+FLOW_SAMPLE {"pid":43968,"states":{"draining":25303,"completed":5060},"completed":5060,"elapsedMs":1943181,"rssBytes":447692800,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 5060 156305952
+FLOW_SAMPLE {"pid":43968,"states":{"draining":25403,"completed":5080},"completed":5080,"elapsedMs":1950861,"rssBytes":447856640,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 5080 156371488
+FLOW_SAMPLE {"pid":43968,"states":{"draining":25503,"completed":5100},"completed":5100,"elapsedMs":1958541,"rssBytes":447954944,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 5100 156322336
+FLOW_SAMPLE {"pid":43968,"states":{"draining":25603,"completed":5120},"completed":5120,"elapsedMs":1966220,"rssBytes":448102400,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 5120 156322336
+FLOW_SAMPLE {"pid":43968,"states":{"draining":25703,"completed":5140},"completed":5140,"elapsedMs":1973901,"rssBytes":448249856,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 5140 156387872
+FLOW_SAMPLE {"pid":43968,"states":{"draining":25803,"completed":5160},"completed":5160,"elapsedMs":1981580,"rssBytes":448364544,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 5160 156338720
+FLOW_SAMPLE {"pid":43968,"states":{"draining":25903,"completed":5180},"completed":5180,"elapsedMs":1989261,"rssBytes":448512000,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 5180 156355104
+FLOW_SAMPLE {"pid":43968,"states":{"draining":26003,"completed":5200},"completed":5200,"elapsedMs":1996940,"rssBytes":448643072,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 5200 156404256
+FLOW_SAMPLE {"pid":43968,"states":{"draining":26103,"completed":5220},"completed":5220,"elapsedMs":2004620,"rssBytes":448774144,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 5220 156355104
+FLOW_SAMPLE {"pid":43968,"states":{"draining":26203,"completed":5240},"completed":5240,"elapsedMs":2012301,"rssBytes":448905216,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 5240 156371488
+FLOW_SAMPLE {"pid":43968,"states":{"draining":26303,"completed":5260},"completed":5260,"elapsedMs":2019980,"rssBytes":449052672,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 5260 156437024
+FLOW_SAMPLE {"pid":43968,"states":{"draining":26403,"completed":5280},"completed":5280,"elapsedMs":2027660,"rssBytes":449200128,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 5280 156387872
+FLOW_SAMPLE {"pid":43968,"states":{"draining":26503,"completed":5300},"completed":5300,"elapsedMs":2035341,"rssBytes":449331200,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 5300 156387872
+FLOW_SAMPLE {"pid":43968,"states":{"draining":26603,"completed":5320},"completed":5320,"elapsedMs":2043020,"rssBytes":449445888,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 5320 156437024
+FLOW_SAMPLE {"pid":43968,"states":{"draining":26703,"completed":5340},"completed":5340,"elapsedMs":2050701,"rssBytes":449593344,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 5340 156404256
+FLOW_SAMPLE {"pid":43968,"states":{"draining":26803,"completed":5360},"completed":5360,"elapsedMs":2058380,"rssBytes":449740800,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 5360 156404256
+FLOW_SAMPLE {"pid":43968,"states":{"draining":26903,"completed":5380},"completed":5380,"elapsedMs":2066060,"rssBytes":449871872,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 5380 156469792
+FLOW_SAMPLE {"pid":43968,"states":{"draining":27003,"completed":5400},"completed":5400,"elapsedMs":2073740,"rssBytes":449986560,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 5400 156420640
+FLOW_SAMPLE {"pid":43968,"states":{"draining":27103,"completed":5420},"completed":5420,"elapsedMs":2081419,"rssBytes":450117632,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 5420 156437024
+FLOW_SAMPLE {"pid":43968,"states":{"draining":27203,"completed":5440},"completed":5440,"elapsedMs":2089100,"rssBytes":450265088,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 5440 156486176
+FLOW_SAMPLE {"pid":43968,"states":{"draining":27303,"completed":5460},"completed":5460,"elapsedMs":2096781,"rssBytes":450396160,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 5460 156437024
+FLOW_SAMPLE {"pid":43968,"states":{"draining":27403,"completed":5480},"completed":5480,"elapsedMs":2104460,"rssBytes":450543616,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 5480 156453408
+FLOW_SAMPLE {"pid":43968,"states":{"draining":27503,"completed":5500},"completed":5500,"elapsedMs":2112140,"rssBytes":450674688,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 5500 156518944
+FLOW_SAMPLE {"pid":43968,"states":{"draining":27603,"completed":5520},"completed":5520,"elapsedMs":2119819,"rssBytes":450789376,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 5520 156469792
+FLOW_SAMPLE {"pid":43968,"states":{"draining":27703,"completed":5540},"completed":5540,"elapsedMs":2127500,"rssBytes":450920448,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 5540 156469792
+FLOW_SAMPLE {"pid":43968,"states":{"draining":27803,"completed":5560},"completed":5560,"elapsedMs":2135180,"rssBytes":451051520,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 5560 156518944
+FLOW_SAMPLE {"pid":43968,"states":{"draining":27903,"completed":5580},"completed":5580,"elapsedMs":2142860,"rssBytes":451198976,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 5580 156486176
+FLOW_SAMPLE {"pid":43968,"states":{"draining":28003,"completed":5600},"completed":5600,"elapsedMs":2150540,"rssBytes":451313664,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 5600 156486176
+FLOW_SAMPLE {"pid":43968,"states":{"draining":28103,"completed":5620},"completed":5620,"elapsedMs":2158219,"rssBytes":451461120,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 5620 156551712
+FLOW_SAMPLE {"pid":43968,"states":{"draining":28203,"completed":5640},"completed":5640,"elapsedMs":2165900,"rssBytes":451559424,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 5640 156502560
+FLOW_SAMPLE {"pid":43968,"states":{"draining":28303,"completed":5660},"completed":5660,"elapsedMs":2173580,"rssBytes":451706880,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 5660 156502560
+FLOW_SAMPLE {"pid":43968,"states":{"draining":28403,"completed":5680},"completed":5680,"elapsedMs":2181259,"rssBytes":451854336,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 5680 156568096
+FLOW_SAMPLE {"pid":43968,"states":{"draining":28503,"completed":5700},"completed":5700,"elapsedMs":2188940,"rssBytes":451985408,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 5700 156518944
+FLOW_SAMPLE {"pid":43968,"states":{"draining":28603,"completed":5720},"completed":5720,"elapsedMs":2196620,"rssBytes":452132864,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 5720 156535328
+FLOW_SAMPLE {"pid":43968,"states":{"draining":28703,"completed":5740},"completed":5740,"elapsedMs":2204299,"rssBytes":452214784,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 5740 156584480
+FLOW_SAMPLE {"pid":43968,"states":{"draining":28803,"completed":5760},"completed":5760,"elapsedMs":2211979,"rssBytes":448790528,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 5760 156584480
+FLOW_SAMPLE {"pid":43968,"states":{"draining":28903,"completed":5780},"completed":5780,"elapsedMs":2219659,"rssBytes":448921600,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 5780 156600864
+FLOW_SAMPLE {"pid":43968,"states":{"draining":29003,"completed":5800},"completed":5800,"elapsedMs":2227339,"rssBytes":449036288,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 5800 156617248
+FLOW_SAMPLE {"pid":43968,"states":{"draining":29103,"completed":5820},"completed":5820,"elapsedMs":2235019,"rssBytes":449183744,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 5820 156584480
+FLOW_SAMPLE {"pid":43968,"states":{"draining":29203,"completed":5840},"completed":5840,"elapsedMs":2242700,"rssBytes":449298432,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 5840 156584480
+FLOW_SAMPLE {"pid":43968,"states":{"draining":29303,"completed":5860},"completed":5860,"elapsedMs":2250379,"rssBytes":449413120,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 5860 156633632
+FLOW_SAMPLE {"pid":43968,"states":{"draining":29403,"completed":5880},"completed":5880,"elapsedMs":2258057,"rssBytes":449560576,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 5880 156600864
+FLOW_SAMPLE {"pid":43968,"states":{"draining":29503,"completed":5900},"completed":5900,"elapsedMs":2265738,"rssBytes":449691648,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 5900 156600864
+FLOW_SAMPLE {"pid":43968,"states":{"draining":29603,"completed":5920},"completed":5920,"elapsedMs":2273419,"rssBytes":449839104,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 5920 156666400
+FLOW_SAMPLE {"pid":43968,"states":{"draining":29703,"completed":5940},"completed":5940,"elapsedMs":2281099,"rssBytes":449970176,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 5940 156617248
+FLOW_SAMPLE {"pid":43968,"states":{"draining":29803,"completed":5960},"completed":5960,"elapsedMs":2288777,"rssBytes":450101248,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 5960 156650016
+FLOW_SAMPLE {"pid":43968,"states":{"draining":29903,"completed":5980},"completed":5980,"elapsedMs":2296459,"rssBytes":450297856,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 5980 156699168
+FLOW_SAMPLE {"pid":43968,"states":{"draining":30003,"completed":6000},"completed":6000,"elapsedMs":2304140,"rssBytes":450445312,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 6000 156666400
+FLOW_SAMPLE {"pid":43968,"states":{"draining":30103,"completed":6020},"completed":6020,"elapsedMs":2311819,"rssBytes":450560000,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 6020 156666400
+FLOW_SAMPLE {"pid":43968,"states":{"draining":30203,"completed":6040},"completed":6040,"elapsedMs":2319497,"rssBytes":450691072,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 6040 156715552
+FLOW_SAMPLE {"pid":43968,"states":{"draining":30303,"completed":6060},"completed":6060,"elapsedMs":2327179,"rssBytes":450838528,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 6060 156682784
+FLOW_SAMPLE {"pid":43968,"states":{"draining":30403,"completed":6080},"completed":6080,"elapsedMs":2334859,"rssBytes":450985984,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 6080 156682784
+FLOW_SAMPLE {"pid":43968,"states":{"draining":30503,"completed":6100},"completed":6100,"elapsedMs":2342537,"rssBytes":451100672,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 6100 156731936
+FLOW_SAMPLE {"pid":43968,"states":{"draining":30603,"completed":6120},"completed":6120,"elapsedMs":2350219,"rssBytes":451248128,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 6120 156699168
+FLOW_SAMPLE {"pid":43968,"states":{"draining":30703,"completed":6140},"completed":6140,"elapsedMs":2357899,"rssBytes":451362816,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 6140 156699168
+FLOW_SAMPLE {"pid":43968,"states":{"draining":30803,"completed":6160},"completed":6160,"elapsedMs":2365579,"rssBytes":451510272,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 6160 156764704
+FLOW_SAMPLE {"pid":43968,"states":{"draining":30903,"completed":6180},"completed":6180,"elapsedMs":2373259,"rssBytes":451526656,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 6180 156715552
+FLOW_SAMPLE {"pid":43968,"states":{"draining":31003,"completed":6200},"completed":6200,"elapsedMs":2380938,"rssBytes":451657728,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 6200 156715552
+FLOW_SAMPLE {"pid":43968,"states":{"draining":31103,"completed":6220},"completed":6220,"elapsedMs":2388618,"rssBytes":451805184,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 6220 156781088
+FLOW_SAMPLE {"pid":43968,"states":{"draining":31203,"completed":6240},"completed":6240,"elapsedMs":2396299,"rssBytes":451395584,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 6240 156731936
+FLOW_SAMPLE {"pid":43968,"states":{"draining":31303,"completed":6260},"completed":6260,"elapsedMs":2403978,"rssBytes":451543040,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 6260 156748320
+FLOW_SAMPLE {"pid":43968,"states":{"draining":31403,"completed":6280},"completed":6280,"elapsedMs":2411658,"rssBytes":451674112,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 6280 156797472
+FLOW_SAMPLE {"pid":43968,"states":{"draining":31503,"completed":6300},"completed":6300,"elapsedMs":2419338,"rssBytes":451805184,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 6300 156748320
+FLOW_SAMPLE {"pid":43968,"states":{"draining":31603,"completed":6320},"completed":6320,"elapsedMs":2427018,"rssBytes":451952640,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 6320 156764704
+FLOW_SAMPLE {"pid":43968,"states":{"draining":31703,"completed":6340},"completed":6340,"elapsedMs":2434699,"rssBytes":452083712,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 6340 156813856
+FLOW_SAMPLE {"pid":43968,"states":{"draining":31803,"completed":6360},"completed":6360,"elapsedMs":2442379,"rssBytes":452231168,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 6360 156781088
+FLOW_SAMPLE {"pid":43968,"states":{"draining":31903,"completed":6380},"completed":6380,"elapsedMs":2450057,"rssBytes":452296704,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 6380 156781088
+FLOW_SAMPLE {"pid":43968,"states":{"draining":32003,"completed":6400},"completed":6400,"elapsedMs":2457738,"rssBytes":452296704,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 6400 156830240
+FLOW_SAMPLE {"pid":43968,"states":{"draining":32103,"completed":6420},"completed":6420,"elapsedMs":2465418,"rssBytes":452313088,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 6420 156797472
+FLOW_SAMPLE {"pid":43968,"states":{"draining":32203,"completed":6440},"completed":6440,"elapsedMs":2473098,"rssBytes":452313088,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 6440 156797472
+FLOW_SAMPLE {"pid":43968,"states":{"draining":32303,"completed":6460},"completed":6460,"elapsedMs":2480776,"rssBytes":452329472,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 6460 156863008
+FLOW_SAMPLE {"pid":43968,"states":{"draining":32403,"completed":6480},"completed":6480,"elapsedMs":2488458,"rssBytes":452329472,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 6480 156813856
+FLOW_SAMPLE {"pid":43968,"states":{"draining":32503,"completed":6500},"completed":6500,"elapsedMs":2496138,"rssBytes":452329472,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 6500 156813856
+FLOW_SAMPLE {"pid":43968,"states":{"draining":32603,"completed":6520},"completed":6520,"elapsedMs":2503818,"rssBytes":452345856,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 6520 156879392
+FLOW_SAMPLE {"pid":43968,"states":{"draining":32703,"completed":6540},"completed":6540,"elapsedMs":2511496,"rssBytes":452345856,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 6540 156830240
+FLOW_SAMPLE {"pid":43968,"states":{"draining":32803,"completed":6560},"completed":6560,"elapsedMs":2519177,"rssBytes":452362240,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 6560 156846624
+FLOW_SAMPLE {"pid":43968,"states":{"draining":32903,"completed":6580},"completed":6580,"elapsedMs":2526858,"rssBytes":452362240,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 6580 156895776
+FLOW_SAMPLE {"pid":43968,"states":{"draining":33003,"completed":6600},"completed":6600,"elapsedMs":2534538,"rssBytes":452362240,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 6600 156846624
+FLOW_SAMPLE {"pid":43968,"states":{"draining":33103,"completed":6620},"completed":6620,"elapsedMs":2542216,"rssBytes":452395008,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 6620 156863008
+FLOW_SAMPLE {"pid":43968,"states":{"draining":33203,"completed":6640},"completed":6640,"elapsedMs":2549898,"rssBytes":452395008,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 6640 156912160
+FLOW_SAMPLE {"pid":43968,"states":{"draining":33303,"completed":6660},"completed":6660,"elapsedMs":2557578,"rssBytes":452411392,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 6660 156879392
+FLOW_SAMPLE {"pid":43968,"states":{"draining":33403,"completed":6680},"completed":6680,"elapsedMs":2565258,"rssBytes":452411392,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 6680 156879392
+FLOW_SAMPLE {"pid":43968,"states":{"draining":33503,"completed":6700},"completed":6700,"elapsedMs":2572936,"rssBytes":452427776,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 6700 156944928
+FLOW_SAMPLE {"pid":43968,"states":{"draining":33603,"completed":6720},"completed":6720,"elapsedMs":2580618,"rssBytes":452427776,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 6720 156895776
+FLOW_SAMPLE {"pid":43968,"states":{"draining":33703,"completed":6740},"completed":6740,"elapsedMs":2588298,"rssBytes":452427776,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 6740 156895776
+FLOW_SAMPLE {"pid":43968,"states":{"draining":33803,"completed":6760},"completed":6760,"elapsedMs":2595977,"rssBytes":452444160,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 6760 156961312
+FLOW_SAMPLE {"pid":43968,"states":{"draining":33903,"completed":6780},"completed":6780,"elapsedMs":2603656,"rssBytes":452444160,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 6780 156912160
+FLOW_SAMPLE {"pid":43968,"states":{"draining":34003,"completed":6800},"completed":6800,"elapsedMs":2611336,"rssBytes":452460544,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 6800 156928544
+FLOW_SAMPLE {"pid":43968,"states":{"draining":34103,"completed":6820},"completed":6820,"elapsedMs":2619017,"rssBytes":452460544,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 6820 156977696
+FLOW_SAMPLE {"pid":43968,"states":{"draining":34203,"completed":6840},"completed":6840,"elapsedMs":2626698,"rssBytes":452460544,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 6840 156928544
+FLOW_SAMPLE {"pid":43968,"states":{"draining":34303,"completed":6860},"completed":6860,"elapsedMs":2634377,"rssBytes":452411392,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 6860 156944928
+FLOW_SAMPLE {"pid":43968,"states":{"draining":34403,"completed":6880},"completed":6880,"elapsedMs":2642056,"rssBytes":452411392,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 6880 156994080
+FLOW_SAMPLE {"pid":43968,"states":{"draining":34503,"completed":6900},"completed":6900,"elapsedMs":2649738,"rssBytes":452427776,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 6900 156944928
+FLOW_SAMPLE {"pid":43968,"states":{"draining":34603,"completed":6920},"completed":6920,"elapsedMs":2657417,"rssBytes":452427776,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 6920 156944928
+FLOW_SAMPLE {"pid":43968,"states":{"draining":34703,"completed":6940},"completed":6940,"elapsedMs":2665096,"rssBytes":452427776,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 6940 156994080
+FLOW_SAMPLE {"pid":43968,"states":{"draining":34803,"completed":6960},"completed":6960,"elapsedMs":2672775,"rssBytes":452444160,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 6960 156961312
+FLOW_SAMPLE {"pid":43968,"states":{"draining":34903,"completed":6980},"completed":6980,"elapsedMs":2680458,"rssBytes":452444160,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 6980 156961312
+FLOW_SAMPLE {"pid":43968,"states":{"draining":35003,"completed":7000},"completed":7000,"elapsedMs":2688137,"rssBytes":452460544,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 7000 157026848
+FLOW_SAMPLE {"pid":43968,"states":{"draining":35103,"completed":7020},"completed":7020,"elapsedMs":2695816,"rssBytes":452476928,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 7020 156977696
+FLOW_SAMPLE {"pid":43968,"states":{"draining":35203,"completed":7040},"completed":7040,"elapsedMs":2703495,"rssBytes":452476928,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 7040 156977696
+FLOW_SAMPLE {"pid":43968,"states":{"draining":35303,"completed":7060},"completed":7060,"elapsedMs":2711175,"rssBytes":452493312,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 7060 157043232
+FLOW_SAMPLE {"pid":43968,"states":{"draining":35403,"completed":7080},"completed":7080,"elapsedMs":2718857,"rssBytes":452493312,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 7080 156994080
+FLOW_SAMPLE {"pid":43968,"states":{"draining":35503,"completed":7100},"completed":7100,"elapsedMs":2726537,"rssBytes":452509696,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 7100 157010464
+FLOW_SAMPLE {"pid":43968,"states":{"draining":35603,"completed":7120},"completed":7120,"elapsedMs":2734215,"rssBytes":452509696,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 7120 157059616
+FLOW_SAMPLE {"pid":43968,"states":{"draining":35703,"completed":7140},"completed":7140,"elapsedMs":2741895,"rssBytes":452509696,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 7140 157010464
+FLOW_SAMPLE {"pid":43968,"states":{"draining":35803,"completed":7160},"completed":7160,"elapsedMs":2749577,"rssBytes":452526080,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 7160 157026848
+FLOW_SAMPLE {"pid":43968,"states":{"draining":35903,"completed":7180},"completed":7180,"elapsedMs":2757257,"rssBytes":452526080,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 7180 157076000
+FLOW_SAMPLE {"pid":43968,"states":{"draining":36003,"completed":7200},"completed":7200,"elapsedMs":2764935,"rssBytes":452542464,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 7200 157043232
+FLOW_SAMPLE {"pid":43968,"states":{"draining":36103,"completed":7220},"completed":7220,"elapsedMs":2772617,"rssBytes":452542464,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 7220 157043232
+FLOW_SAMPLE {"pid":43968,"states":{"draining":36203,"completed":7240},"completed":7240,"elapsedMs":2780296,"rssBytes":452542464,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 7240 157108768
+FLOW_SAMPLE {"pid":43968,"states":{"draining":36303,"completed":7260},"completed":7260,"elapsedMs":2787976,"rssBytes":452558848,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 7260 157059616
+FLOW_SAMPLE {"pid":43968,"states":{"draining":36403,"completed":7280},"completed":7280,"elapsedMs":2795656,"rssBytes":452558848,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 7280 157059616
+FLOW_SAMPLE {"pid":43968,"states":{"draining":36503,"completed":7300},"completed":7300,"elapsedMs":2803337,"rssBytes":452575232,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 7300 157125152
+FLOW_SAMPLE {"pid":43968,"states":{"draining":36603,"completed":7320},"completed":7320,"elapsedMs":2811016,"rssBytes":452575232,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 7320 157076000
+FLOW_SAMPLE {"pid":43968,"states":{"draining":36703,"completed":7340},"completed":7340,"elapsedMs":2818697,"rssBytes":452575232,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 7340 157092384
+FLOW_SAMPLE {"pid":43968,"states":{"draining":36803,"completed":7360},"completed":7360,"elapsedMs":2826377,"rssBytes":452591616,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 7360 157141536
+FLOW_SAMPLE {"pid":43968,"states":{"draining":36903,"completed":7380},"completed":7380,"elapsedMs":2834056,"rssBytes":452591616,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 7380 157092384
+FLOW_SAMPLE {"pid":43968,"states":{"draining":37003,"completed":7400},"completed":7400,"elapsedMs":2841737,"rssBytes":452608000,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 7400 157108768
+FLOW_SAMPLE {"pid":43968,"states":{"draining":37103,"completed":7420},"completed":7420,"elapsedMs":2849416,"rssBytes":452608000,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 7420 157157920
+FLOW_SAMPLE {"pid":43968,"states":{"draining":37203,"completed":7440},"completed":7440,"elapsedMs":2857097,"rssBytes":452624384,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 7440 157125152
+FLOW_SAMPLE {"pid":43968,"states":{"draining":37303,"completed":7460},"completed":7460,"elapsedMs":2864777,"rssBytes":452624384,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 7460 157125152
+FLOW_SAMPLE {"pid":43968,"states":{"draining":37403,"completed":7480},"completed":7480,"elapsedMs":2872457,"rssBytes":452624384,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 7480 157174304
+FLOW_SAMPLE {"pid":43968,"states":{"draining":37503,"completed":7500},"completed":7500,"elapsedMs":2880136,"rssBytes":452689920,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 7500 157141536
+FLOW_SAMPLE {"pid":43968,"states":{"draining":37603,"completed":7520},"completed":7520,"elapsedMs":2887816,"rssBytes":452673536,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 7520 157125152
+FLOW_SAMPLE {"pid":43968,"states":{"draining":37703,"completed":7540},"completed":7540,"elapsedMs":2895496,"rssBytes":452689920,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 7540 157190688
+FLOW_SAMPLE {"pid":43968,"states":{"draining":37803,"completed":7560},"completed":7560,"elapsedMs":2903176,"rssBytes":452689920,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 7560 157141536
+FLOW_SAMPLE {"pid":43968,"states":{"draining":37903,"completed":7580},"completed":7580,"elapsedMs":2910856,"rssBytes":452689920,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 7580 157141536
+FLOW_SAMPLE {"pid":43968,"states":{"draining":38003,"completed":7600},"completed":7600,"elapsedMs":2918536,"rssBytes":452706304,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 7600 157207072
+FLOW_SAMPLE {"pid":43968,"states":{"draining":38103,"completed":7620},"completed":7620,"elapsedMs":2926216,"rssBytes":452706304,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 7620 157157920
+FLOW_SAMPLE {"pid":43968,"states":{"draining":38203,"completed":7640},"completed":7640,"elapsedMs":2933896,"rssBytes":452722688,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 7640 157174304
+FLOW_SAMPLE {"pid":43968,"states":{"draining":38303,"completed":7660},"completed":7660,"elapsedMs":2941576,"rssBytes":452722688,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 7660 157223456
+FLOW_SAMPLE {"pid":43968,"states":{"draining":38403,"completed":7680},"completed":7680,"elapsedMs":2949256,"rssBytes":452722688,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 7680 157174304
+FLOW_SAMPLE {"pid":43968,"states":{"draining":38503,"completed":7700},"completed":7700,"elapsedMs":2956936,"rssBytes":452739072,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 7700 157190688
+FLOW_SAMPLE {"pid":43968,"states":{"draining":38603,"completed":7720},"completed":7720,"elapsedMs":2964616,"rssBytes":452739072,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 7720 157239840
+FLOW_SAMPLE {"pid":43968,"states":{"draining":38703,"completed":7740},"completed":7740,"elapsedMs":2972296,"rssBytes":452755456,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 7740 157207072
+FLOW_SAMPLE {"pid":43968,"states":{"draining":38803,"completed":7760},"completed":7760,"elapsedMs":2979976,"rssBytes":452755456,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 7760 157207072
+FLOW_SAMPLE {"pid":43968,"states":{"draining":38903,"completed":7780},"completed":7780,"elapsedMs":2987655,"rssBytes":452755456,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 7780 157256224
+FLOW_SAMPLE {"pid":43968,"states":{"draining":39003,"completed":7800},"completed":7800,"elapsedMs":2995336,"rssBytes":452771840,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 7800 157223456
+FLOW_SAMPLE {"pid":43968,"states":{"draining":39103,"completed":7820},"completed":7820,"elapsedMs":3003016,"rssBytes":452771840,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 7820 157223456
+FLOW_SAMPLE {"pid":43968,"states":{"draining":39203,"completed":7840},"completed":7840,"elapsedMs":3010696,"rssBytes":452788224,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 7840 157288992
+FLOW_SAMPLE {"pid":43968,"states":{"draining":39303,"completed":7860},"completed":7860,"elapsedMs":3018375,"rssBytes":452788224,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 7860 157239840
+FLOW_SAMPLE {"pid":43968,"states":{"draining":39403,"completed":7880},"completed":7880,"elapsedMs":3026056,"rssBytes":452788224,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 7880 157239840
+FLOW_SAMPLE {"pid":43968,"states":{"draining":39503,"completed":7900},"completed":7900,"elapsedMs":3033736,"rssBytes":452804608,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 7900 157305376
+FLOW_SAMPLE {"pid":43968,"states":{"draining":39603,"completed":7920},"completed":7920,"elapsedMs":3041416,"rssBytes":452804608,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 7920 157256224
+FLOW_SAMPLE {"pid":43968,"states":{"draining":39703,"completed":7940},"completed":7940,"elapsedMs":3049096,"rssBytes":452820992,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 7940 157272608
+FLOW_SAMPLE {"pid":43968,"states":{"draining":39803,"completed":7960},"completed":7960,"elapsedMs":3056776,"rssBytes":452820992,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 7960 157321760
+FLOW_SAMPLE {"pid":43968,"states":{"draining":39903,"completed":7980},"completed":7980,"elapsedMs":3064455,"rssBytes":452837376,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 7980 157288992
+FLOW_SAMPLE {"pid":43968,"states":{"draining":40003,"completed":8000},"completed":8000,"elapsedMs":3072135,"rssBytes":452837376,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 8000 157288992
+FLOW_SAMPLE {"pid":43968,"states":{"draining":40103,"completed":8020},"completed":8020,"elapsedMs":3079816,"rssBytes":452837376,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 8020 157338144
+FLOW_SAMPLE {"pid":43968,"states":{"draining":40203,"completed":8040},"completed":8040,"elapsedMs":3087495,"rssBytes":452853760,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 8040 157305376
+FLOW_SAMPLE {"pid":43968,"states":{"draining":40303,"completed":8060},"completed":8060,"elapsedMs":3095175,"rssBytes":452853760,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 8060 157305376
+FLOW_SAMPLE {"pid":43968,"states":{"draining":40403,"completed":8080},"completed":8080,"elapsedMs":3102856,"rssBytes":452870144,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 8080 157370912
+FLOW_SAMPLE {"pid":43968,"states":{"draining":40503,"completed":8100},"completed":8100,"elapsedMs":3110536,"rssBytes":452870144,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 8100 157321760
+FLOW_SAMPLE {"pid":43968,"states":{"draining":40603,"completed":8120},"completed":8120,"elapsedMs":3118216,"rssBytes":452870144,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 8120 157321760
+FLOW_SAMPLE {"pid":43968,"states":{"draining":40703,"completed":8140},"completed":8140,"elapsedMs":3125895,"rssBytes":452886528,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 8140 157387296
+FLOW_SAMPLE {"pid":43968,"states":{"draining":40803,"completed":8160},"completed":8160,"elapsedMs":3133576,"rssBytes":452886528,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 8160 157338144
+FLOW_SAMPLE {"pid":43968,"states":{"draining":40903,"completed":8180},"completed":8180,"elapsedMs":3141255,"rssBytes":452902912,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 8180 157354528
+FLOW_SAMPLE {"pid":43968,"states":{"draining":41003,"completed":8200},"completed":8200,"elapsedMs":3148934,"rssBytes":452902912,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 8200 157403680
+FLOW_SAMPLE {"pid":43968,"states":{"draining":41103,"completed":8220},"completed":8220,"elapsedMs":3156615,"rssBytes":452902912,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 8220 157354528
+FLOW_SAMPLE {"pid":43968,"states":{"draining":41203,"completed":8240},"completed":8240,"elapsedMs":3164295,"rssBytes":452919296,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 8240 157370912
+FLOW_SAMPLE {"pid":43968,"states":{"draining":41303,"completed":8260},"completed":8260,"elapsedMs":3171974,"rssBytes":452919296,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 8260 157420064
+FLOW_SAMPLE {"pid":43968,"states":{"draining":41403,"completed":8280},"completed":8280,"elapsedMs":3179654,"rssBytes":452935680,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 8280 157387296
+FLOW_SAMPLE {"pid":43968,"states":{"draining":41503,"completed":8300},"completed":8300,"elapsedMs":3187335,"rssBytes":452935680,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 8300 157387296
+FLOW_SAMPLE {"pid":43968,"states":{"draining":41603,"completed":8320},"completed":8320,"elapsedMs":3195013,"rssBytes":452935680,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 8320 157436448
+FLOW_SAMPLE {"pid":43968,"states":{"draining":41703,"completed":8340},"completed":8340,"elapsedMs":3202695,"rssBytes":452952064,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 8340 157403680
+FLOW_SAMPLE {"pid":43968,"states":{"draining":41803,"completed":8360},"completed":8360,"elapsedMs":3210375,"rssBytes":452952064,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 8360 157403680
+FLOW_SAMPLE {"pid":43968,"states":{"draining":41903,"completed":8380},"completed":8380,"elapsedMs":3218055,"rssBytes":452968448,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 8380 157469216
+FLOW_SAMPLE {"pid":43968,"states":{"draining":42003,"completed":8400},"completed":8400,"elapsedMs":3225733,"rssBytes":452968448,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 8400 157420064
+FLOW_SAMPLE {"pid":43968,"states":{"draining":42103,"completed":8420},"completed":8420,"elapsedMs":3233415,"rssBytes":452968448,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 8420 157420064
+FLOW_SAMPLE {"pid":43968,"states":{"draining":42203,"completed":8440},"completed":8440,"elapsedMs":3241095,"rssBytes":452984832,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 8440 157485600
+FLOW_SAMPLE {"pid":43968,"states":{"draining":42303,"completed":8460},"completed":8460,"elapsedMs":3248775,"rssBytes":452984832,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 8460 157436448
+FLOW_SAMPLE {"pid":43968,"states":{"draining":42403,"completed":8480},"completed":8480,"elapsedMs":3256453,"rssBytes":453001216,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 8480 157452832
+FLOW_SAMPLE {"pid":43968,"states":{"draining":42503,"completed":8500},"completed":8500,"elapsedMs":3264136,"rssBytes":453050368,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 8500 157551136
+FLOW_SAMPLE {"pid":43968,"states":{"draining":42603,"completed":8520},"completed":8520,"elapsedMs":3271815,"rssBytes":453033984,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 8520 157501984
+FLOW_SAMPLE {"pid":43968,"states":{"draining":42703,"completed":8540},"completed":8540,"elapsedMs":3279495,"rssBytes":453050368,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 8540 157501984
+FLOW_SAMPLE {"pid":43968,"states":{"draining":42803,"completed":8560},"completed":8560,"elapsedMs":3287174,"rssBytes":453050368,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 8560 157551136
+FLOW_SAMPLE {"pid":43968,"states":{"draining":42903,"completed":8580},"completed":8580,"elapsedMs":3294854,"rssBytes":453066752,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 8580 157518368
+FLOW_SAMPLE {"pid":43968,"states":{"draining":43003,"completed":8600},"completed":8600,"elapsedMs":3302535,"rssBytes":453066752,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 8600 157518368
+FLOW_SAMPLE {"pid":43968,"states":{"draining":43103,"completed":8620},"completed":8620,"elapsedMs":3310214,"rssBytes":453083136,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 8620 157583904
+FLOW_SAMPLE {"pid":43968,"states":{"draining":43203,"completed":8640},"completed":8640,"elapsedMs":3317894,"rssBytes":453083136,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 8640 157534752
+FLOW_SAMPLE {"pid":43968,"states":{"draining":43303,"completed":8660},"completed":8660,"elapsedMs":3325574,"rssBytes":453083136,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 8660 157534752
+FLOW_SAMPLE {"pid":43968,"states":{"draining":43403,"completed":8680},"completed":8680,"elapsedMs":3333254,"rssBytes":453099520,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 8680 157600288
+FLOW_SAMPLE {"pid":43968,"states":{"draining":43503,"completed":8700},"completed":8700,"elapsedMs":3340934,"rssBytes":453099520,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 8700 157551136
+FLOW_SAMPLE {"pid":43968,"states":{"draining":43603,"completed":8720},"completed":8720,"elapsedMs":3348614,"rssBytes":453115904,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 8720 157567520
+FLOW_SAMPLE {"pid":43968,"states":{"draining":43703,"completed":8740},"completed":8740,"elapsedMs":3356294,"rssBytes":453115904,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 8740 157616672
+FLOW_SAMPLE {"pid":43968,"states":{"draining":43803,"completed":8760},"completed":8760,"elapsedMs":3363974,"rssBytes":453115904,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 8760 157567520
+FLOW_SAMPLE {"pid":43968,"states":{"draining":43903,"completed":8780},"completed":8780,"elapsedMs":3371654,"rssBytes":453132288,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 8780 157583904
+FLOW_SAMPLE {"pid":43968,"states":{"draining":44003,"completed":8800},"completed":8800,"elapsedMs":3379334,"rssBytes":453132288,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 8800 157633056
+FLOW_SAMPLE {"pid":43968,"states":{"draining":44103,"completed":8820},"completed":8820,"elapsedMs":3387014,"rssBytes":453574656,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 8820 157600288
+FLOW_SAMPLE {"pid":43968,"states":{"draining":44203,"completed":8840},"completed":8840,"elapsedMs":3394694,"rssBytes":453574656,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 8840 157600288
+FLOW_SAMPLE {"pid":43968,"states":{"draining":44303,"completed":8860},"completed":8860,"elapsedMs":3402373,"rssBytes":453574656,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 8860 157649440
+FLOW_SAMPLE {"pid":43968,"states":{"draining":44403,"completed":8880},"completed":8880,"elapsedMs":3410053,"rssBytes":453591040,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 8880 157616672
+FLOW_SAMPLE {"pid":43968,"states":{"draining":44503,"completed":8900},"completed":8900,"elapsedMs":3417734,"rssBytes":453591040,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 8900 157616672
+FLOW_SAMPLE {"pid":43968,"states":{"draining":44603,"completed":8920},"completed":8920,"elapsedMs":3425414,"rssBytes":453607424,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 8920 157682208
+FLOW_SAMPLE {"pid":43968,"states":{"draining":44703,"completed":8940},"completed":8940,"elapsedMs":3433094,"rssBytes":453607424,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 8940 157633056
+FLOW_SAMPLE {"pid":43968,"states":{"draining":44803,"completed":8960},"completed":8960,"elapsedMs":3440774,"rssBytes":453607424,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 8960 157633056
+FLOW_SAMPLE {"pid":43968,"states":{"draining":44903,"completed":8980},"completed":8980,"elapsedMs":3448454,"rssBytes":453623808,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 8980 157698592
+FLOW_SAMPLE {"pid":43968,"states":{"draining":45003,"completed":9000},"completed":9000,"elapsedMs":3456135,"rssBytes":453640192,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 9000 157665824
+FLOW_SAMPLE {"pid":43968,"states":{"draining":45103,"completed":9020},"completed":9020,"elapsedMs":3463814,"rssBytes":453640192,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 9020 157665824
+FLOW_SAMPLE {"pid":43968,"states":{"draining":45203,"completed":9040},"completed":9040,"elapsedMs":3471493,"rssBytes":453640192,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 9040 157714976
+FLOW_SAMPLE {"pid":43968,"states":{"draining":45303,"completed":9060},"completed":9060,"elapsedMs":3479174,"rssBytes":453640192,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 9060 157665824
+FLOW_SAMPLE {"pid":43968,"states":{"draining":45403,"completed":9080},"completed":9080,"elapsedMs":3486854,"rssBytes":453656576,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 9080 157682208
+FLOW_SAMPLE {"pid":43968,"states":{"draining":45503,"completed":9100},"completed":9100,"elapsedMs":3494534,"rssBytes":453656576,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 9100 157731360
+FLOW_SAMPLE {"pid":43968,"states":{"draining":45603,"completed":9120},"completed":9120,"elapsedMs":3502213,"rssBytes":453672960,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 9120 157698592
+FLOW_SAMPLE {"pid":43968,"states":{"draining":45703,"completed":9140},"completed":9140,"elapsedMs":3509894,"rssBytes":453672960,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 9140 157698592
+FLOW_SAMPLE {"pid":43968,"states":{"draining":45803,"completed":9160},"completed":9160,"elapsedMs":3517572,"rssBytes":453689344,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 9160 157764128
+FLOW_SAMPLE {"pid":43968,"states":{"draining":45903,"completed":9180},"completed":9180,"elapsedMs":3525253,"rssBytes":453689344,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 9180 157714976
+FLOW_SAMPLE {"pid":43968,"states":{"draining":46003,"completed":9200},"completed":9200,"elapsedMs":3532933,"rssBytes":453689344,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 9200 157714976
+FLOW_SAMPLE {"pid":43968,"states":{"draining":46103,"completed":9220},"completed":9220,"elapsedMs":3540613,"rssBytes":453705728,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 9220 157780512
+FLOW_SAMPLE {"pid":43968,"states":{"draining":46203,"completed":9240},"completed":9240,"elapsedMs":3548293,"rssBytes":453705728,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 9240 157731360
+FLOW_SAMPLE {"pid":43968,"states":{"draining":46303,"completed":9260},"completed":9260,"elapsedMs":3555973,"rssBytes":453722112,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 9260 157747744
+FLOW_SAMPLE {"pid":43968,"states":{"draining":46403,"completed":9280},"completed":9280,"elapsedMs":3563653,"rssBytes":453722112,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 9280 157796896
+FLOW_SAMPLE {"pid":43968,"states":{"draining":46503,"completed":9300},"completed":9300,"elapsedMs":3571333,"rssBytes":453722112,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 9300 157747744
+FLOW_SAMPLE {"pid":43968,"states":{"draining":46603,"completed":9320},"completed":9320,"elapsedMs":3579014,"rssBytes":453738496,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 9320 157764128
+FLOW_SAMPLE {"pid":43968,"states":{"draining":46703,"completed":9340},"completed":9340,"elapsedMs":3586692,"rssBytes":453738496,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 9340 157813280
+FLOW_SAMPLE {"pid":43968,"states":{"draining":46803,"completed":9360},"completed":9360,"elapsedMs":3594373,"rssBytes":453754880,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 9360 157780512
+FLOW_SAMPLE {"pid":43968,"states":{"draining":46903,"completed":9380},"completed":9380,"elapsedMs":3602053,"rssBytes":453754880,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 9380 157780512
+FLOW_SAMPLE {"pid":43968,"states":{"draining":47003,"completed":9400},"completed":9400,"elapsedMs":3609734,"rssBytes":453754880,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 9400 157829664
+FLOW_SAMPLE {"pid":43968,"states":{"draining":47103,"completed":9420},"completed":9420,"elapsedMs":3617413,"rssBytes":453771264,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 9420 157796896
+FLOW_SAMPLE {"pid":43968,"states":{"draining":47203,"completed":9440},"completed":9440,"elapsedMs":3625093,"rssBytes":453771264,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 9440 157796896
+FLOW_SAMPLE {"pid":43968,"states":{"draining":47303,"completed":9460},"completed":9460,"elapsedMs":3632773,"rssBytes":453787648,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 9460 157862432
+FLOW_SAMPLE {"pid":43968,"states":{"draining":47403,"completed":9480},"completed":9480,"elapsedMs":3640452,"rssBytes":453787648,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 9480 157813280
+FLOW_SAMPLE {"pid":43968,"states":{"draining":47503,"completed":9500},"completed":9500,"elapsedMs":3648131,"rssBytes":453820416,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 9500 157846048
+FLOW_SAMPLE {"pid":43968,"states":{"draining":47603,"completed":9520},"completed":9520,"elapsedMs":3655813,"rssBytes":453820416,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 9520 157895200
+FLOW_SAMPLE {"pid":43968,"states":{"draining":47703,"completed":9540},"completed":9540,"elapsedMs":3663493,"rssBytes":453820416,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 9540 157846048
+FLOW_SAMPLE {"pid":43968,"states":{"draining":47803,"completed":9560},"completed":9560,"elapsedMs":3671171,"rssBytes":453836800,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 9560 157862432
+FLOW_SAMPLE {"pid":43968,"states":{"draining":47903,"completed":9580},"completed":9580,"elapsedMs":3678851,"rssBytes":453836800,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 9580 157911584
+FLOW_SAMPLE {"pid":43968,"states":{"draining":48004,"completed":9600},"completed":9600,"elapsedMs":3686590,"rssBytes":453902336,"bufferingSnapshots":0,"peakBufferedUs":384000}
+FOOTPRINT 9600 157911584
+61:27 +1: All tests passed!

@@ -1,0 +1,3 @@
+{"capacityUs": null, "positionsUs": [456000, 469333, 428000], "source": 64960, "target": 59682, "gaps": [], "contentMatches": true, "trailing": 24236, "exact": true}
+{"capacityUs": 120000, "positionsUs": [456000, 469333, 428000], "source": 64960, "target": 59682, "gaps": [], "contentMatches": true, "trailing": 26019, "exact": true}
+{"capacityUs": 20000, "positionsUs": [456000, 469333, 428000], "source": 64960, "target": 59682, "gaps": [[12675, 481], [20575, 23], [21538, 57]], "contentMatches": true, "trailing": 26165, "exact": false, "artifacts": "sequence-failure-j5pdorv6"}

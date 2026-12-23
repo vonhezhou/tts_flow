@@ -1,0 +1,121 @@
+=== Instrumented matrix and original cadence vs 1 ms ===
+Linux (none) 6.12.115-0-virt #1-Alpine SMP PREEMPT_DYNAMIC 2026-11-01 10:34:06 aarch64 Linux
+3.22.8
+00:00 +0: delayed third request with admission limit 2
+COLLECT 59 bytes=82944
+LOOKAHEAD limit=2 startsMs=[6, 38, 287] thirdReadyMs=288 firstAcceptedMs=289 peakPendingBytes=2304 endsMs=[284, 428, 466]
+00:00 +1: All tests passed!
+shortMs=96 delayMs=0 limit=2 gapFrames=0 gapMs=0.000
+00:00 +0: delayed third request with admission limit 3
+COLLECT 60 bytes=82944
+LOOKAHEAD limit=3 startsMs=[6, 35, 39] thirdReadyMs=39 firstAcceptedMs=304 peakPendingBytes=2304 endsMs=[302, 397, 484]
+00:00 +1: All tests passed!
+shortMs=96 delayMs=0 limit=3 gapFrames=0 gapMs=0.000
+00:00 +0: delayed third request with admission limit 2
+COLLECT 48 bytes=64512
+COLLECT 16 bytes=18432
+LOOKAHEAD limit=2 startsMs=[6, 35, 298] thirdReadyMs=462 firstAcceptedMs=474 peakPendingBytes=2304 endsMs=[295, 378, 579]
+00:00 +1: All tests passed!
+shortMs=96 delayMs=160 limit=2 gapFrames=5494 gapMs=114.458
+00:00 +0: delayed third request with admission limit 3
+COLLECT 61 bytes=82944
+LOOKAHEAD limit=3 startsMs=[6, 36, 41] thirdReadyMs=202 firstAcceptedMs=331 peakPendingBytes=2304 endsMs=[329, 400, 472]
+00:00 +1: All tests passed!
+shortMs=96 delayMs=160 limit=3 gapFrames=0 gapMs=0.000
+00:00 +0: delayed third request with admission limit 2
+COLLECT 47 bytes=64512
+COLLECT 17 bytes=18432
+LOOKAHEAD limit=2 startsMs=[6, 35, 343] thirdReadyMs=826 firstAcceptedMs=838 peakPendingBytes=2304 endsMs=[339, 373, 950]
+00:01 +1: All tests passed!
+shortMs=96 delayMs=480 limit=2 gapFrames=23359 gapMs=486.646
+00:00 +0: delayed third request with admission limit 3
+COLLECT 49 bytes=64512
+COLLECT 17 bytes=18432
+LOOKAHEAD limit=3 startsMs=[7, 36, 40] thirdReadyMs=524 firstAcceptedMs=535 peakPendingBytes=2304 endsMs=[333, 393, 641]
+00:00 +1: All tests passed!
+shortMs=96 delayMs=480 limit=3 gapFrames=7996 gapMs=166.583
+00:00 +0: delayed third request with admission limit 2
+COLLECT 46 bytes=50688
+COLLECT 10 bytes=4608
+LOOKAHEAD limit=2 startsMs=[8, 44, 290] thirdReadyMs=415 firstAcceptedMs=426 peakPendingBytes=2304 endsMs=[287, 307, 468]
+00:00 +1: All tests passed!
+shortMs=24 delayMs=120 limit=2 gapFrames=6570 gapMs=136.875
+00:00 +0: delayed third request with admission limit 3
+COLLECT 57 bytes=55296
+LOOKAHEAD limit=3 startsMs=[6, 35, 39] thirdReadyMs=160 firstAcceptedMs=283 peakPendingBytes=2304 endsMs=[282, 301, 325]
+00:00 +1: All tests passed!
+shortMs=24 delayMs=120 limit=3 gapFrames=0 gapMs=0.000
+MATRIX=0
+PAIR 0 PRIOR 851 ['COLLECT 47 bytes=55296', 'LOOKAHEAD limit=3 startsMs=[6, 35, 38] thirdReadyMs=162 firstAcceptedMs=314 peakPendingBytes=2304 endsMs=[311, 313, 355]']
+PAIR 0 AHEAD3 0 ['COLLECT 51 bytes=55296', 'LOOKAHEAD limit=3 startsMs=[6, 35, 39] thirdReadyMs=161 firstAcceptedMs=283 peakPendingBytes=2304 endsMs=[281, 297, 325]']
+PAIR 1 AHEAD3 0 ['COLLECT 58 bytes=55296', 'LOOKAHEAD limit=3 startsMs=[6, 35, 38] thirdReadyMs=162 firstAcceptedMs=281 peakPendingBytes=2304 endsMs=[279, 302, 335]']
+PAIR 1 PRIOR 920 ['COLLECT 46 bytes=55296', 'LOOKAHEAD limit=3 startsMs=[6, 35, 38] thirdReadyMs=160 firstAcceptedMs=309 peakPendingBytes=2304 endsMs=[307, 309, 346]']
+PAIR 2 PRIOR 302 ['COLLECT 46 bytes=55296', 'LOOKAHEAD limit=3 startsMs=[6, 35, 38] thirdReadyMs=160 firstAcceptedMs=304 peakPendingBytes=2304 endsMs=[301, 304, 338]']
+PAIR 2 AHEAD3 0 ['COLLECT 58 bytes=55296', 'LOOKAHEAD limit=3 startsMs=[7, 36, 40] thirdReadyMs=163 firstAcceptedMs=280 peakPendingBytes=2304 endsMs=[278, 301, 329]']
+PAIR 3 AHEAD3 0 ['COLLECT 60 bytes=55296', 'LOOKAHEAD limit=3 startsMs=[6, 35, 39] thirdReadyMs=161 firstAcceptedMs=282 peakPendingBytes=2304 endsMs=[280, 299, 327]']
+PAIR 3 PRIOR 294 ['COLLECT 44 bytes=55296', 'LOOKAHEAD limit=3 startsMs=[7, 36, 39] thirdReadyMs=163 firstAcceptedMs=301 peakPendingBytes=2304 endsMs=[298, 301, 338]']
+PAIR 4 PRIOR 0 ['COLLECT 44 bytes=55296', 'LOOKAHEAD limit=3 startsMs=[6, 35, 39] thirdReadyMs=162 firstAcceptedMs=291 peakPendingBytes=2304 endsMs=[289, 307, 324]']
+PAIR 4 AHEAD3 0 ['COLLECT 60 bytes=55296', 'LOOKAHEAD limit=3 startsMs=[6, 35, 38] thirdReadyMs=161 firstAcceptedMs=283 peakPendingBytes=2304 endsMs=[281, 300, 325]']
+PAIR 5 AHEAD3 0 ['COLLECT 60 bytes=55296', 'LOOKAHEAD limit=3 startsMs=[6, 34, 38] thirdReadyMs=162 firstAcceptedMs=283 peakPendingBytes=2304 endsMs=[281, 306, 330]']
+PAIR 5 PRIOR 1261 ['COLLECT 48 bytes=55296', 'LOOKAHEAD limit=3 startsMs=[7, 39, 43] thirdReadyMs=167 firstAcceptedMs=309 peakPendingBytes=2304 endsMs=[307, 308, 363]']
+EXIT=0
+=== 2 ms vs 1 ms ===
+Linux (none) 6.12.115-0-virt #1-Alpine SMP PREEMPT_DYNAMIC 2026-11-01 10:34:06 aarch64 Linux
+3.22.8
+PAIR 0 TWO 0 ['COLLECT 53 bytes=55296', 'LOOKAHEAD limit=3 startsMs=[6, 35, 39] thirdReadyMs=160 firstAcceptedMs=285 peakPendingBytes=2304 endsMs=[282, 306, 333]']
+PAIR 0 AHEAD3 0 ['COLLECT 53 bytes=55296', 'LOOKAHEAD limit=3 startsMs=[7, 39, 42] thirdReadyMs=164 firstAcceptedMs=290 peakPendingBytes=2304 endsMs=[289, 309, 333]']
+PAIR 1 AHEAD3 0 ['COLLECT 61 bytes=55296', 'LOOKAHEAD limit=3 startsMs=[7, 37, 41] thirdReadyMs=166 firstAcceptedMs=284 peakPendingBytes=2304 endsMs=[282, 300, 326]']
+PAIR 1 TWO 0 ['COLLECT 52 bytes=55296', 'LOOKAHEAD limit=3 startsMs=[6, 35, 38] thirdReadyMs=163 firstAcceptedMs=281 peakPendingBytes=2304 endsMs=[279, 298, 324]']
+PAIR 2 TWO 0 ['COLLECT 52 bytes=55296', 'LOOKAHEAD limit=3 startsMs=[6, 35, 39] thirdReadyMs=160 firstAcceptedMs=287 peakPendingBytes=2304 endsMs=[285, 305, 331]']
+PAIR 2 AHEAD3 0 ['COLLECT 59 bytes=55296', 'LOOKAHEAD limit=3 startsMs=[7, 36, 40] thirdReadyMs=164 firstAcceptedMs=284 peakPendingBytes=2304 endsMs=[282, 305, 331]']
+PAIR 3 AHEAD3 0 ['COLLECT 57 bytes=55296', 'LOOKAHEAD limit=3 startsMs=[7, 38, 41] thirdReadyMs=163 firstAcceptedMs=287 peakPendingBytes=2304 endsMs=[284, 304, 329]']
+PAIR 3 TWO 0 ['COLLECT 52 bytes=55296', 'LOOKAHEAD limit=3 startsMs=[7, 37, 41] thirdReadyMs=163 firstAcceptedMs=291 peakPendingBytes=2304 endsMs=[288, 310, 336]']
+PAIR 4 TWO 0 ['COLLECT 50 bytes=55296', 'LOOKAHEAD limit=3 startsMs=[6, 35, 38] thirdReadyMs=159 firstAcceptedMs=287 peakPendingBytes=2304 endsMs=[285, 304, 328]']
+PAIR 4 AHEAD3 0 ['COLLECT 58 bytes=55296', 'LOOKAHEAD limit=3 startsMs=[6, 35, 39] thirdReadyMs=163 firstAcceptedMs=282 peakPendingBytes=2304 endsMs=[281, 305, 330]']
+PAIR 5 AHEAD3 0 ['COLLECT 55 bytes=55296', 'LOOKAHEAD limit=3 startsMs=[6, 35, 38] thirdReadyMs=163 firstAcceptedMs=283 peakPendingBytes=2304 endsMs=[281, 299, 326]']
+PAIR 5 TWO 0 ['COLLECT 53 bytes=55296', 'LOOKAHEAD limit=3 startsMs=[6, 34, 37] thirdReadyMs=162 firstAcceptedMs=286 peakPendingBytes=2304 endsMs=[284, 305, 330]']
+PAIR 6 TWO 296 ['COLLECT 57 bytes=55296', 'LOOKAHEAD limit=3 startsMs=[6, 40, 48] thirdReadyMs=171 firstAcceptedMs=296 peakPendingBytes=2304 endsMs=[294, 314, 341]']
+PAIR 6 AHEAD3 0 ['COLLECT 57 bytes=55296', 'LOOKAHEAD limit=3 startsMs=[8, 39, 43] thirdReadyMs=166 firstAcceptedMs=289 peakPendingBytes=2304 endsMs=[286, 304, 335]']
+PAIR 7 AHEAD3 0 ['COLLECT 55 bytes=55296', 'LOOKAHEAD limit=3 startsMs=[6, 35, 38] thirdReadyMs=162 firstAcceptedMs=281 peakPendingBytes=2304 endsMs=[279, 301, 326]']
+PAIR 7 TWO 0 ['COLLECT 53 bytes=55296', 'LOOKAHEAD limit=3 startsMs=[6, 36, 40] thirdReadyMs=165 firstAcceptedMs=285 peakPendingBytes=2304 endsMs=[283, 310, 330]']
+PAIR 8 TWO 0 ['COLLECT 50 bytes=55296', 'LOOKAHEAD limit=3 startsMs=[6, 34, 38] thirdReadyMs=161 firstAcceptedMs=282 peakPendingBytes=2304 endsMs=[280, 302, 319]']
+PAIR 8 AHEAD3 0 ['COLLECT 61 bytes=55296', 'LOOKAHEAD limit=3 startsMs=[6, 35, 39] thirdReadyMs=162 firstAcceptedMs=288 peakPendingBytes=2304 endsMs=[286, 307, 333]']
+PAIR 9 AHEAD3 0 ['COLLECT 60 bytes=55296', 'LOOKAHEAD limit=3 startsMs=[7, 37, 40] thirdReadyMs=161 firstAcceptedMs=286 peakPendingBytes=2304 endsMs=[284, 302, 328]']
+PAIR 9 TWO 0 ['COLLECT 52 bytes=55296', 'LOOKAHEAD limit=3 startsMs=[6, 35, 38] thirdReadyMs=162 firstAcceptedMs=290 peakPendingBytes=2304 endsMs=[288, 309, 336]']
+EXIT=0
+=== Production matrix ===
+Linux (none) 6.12.115-0-virt #1-Alpine SMP PREEMPT_DYNAMIC 2026-11-01 10:34:06 aarch64 Linux
+3.22.8
+00:00 +0: delayed third request with admission limit 2
+LOOKAHEAD limit=2 startsMs=[6, 36, 341] thirdReadyMs=342 firstAcceptedMs=343 peakPendingBytes=2304 endsMs=[338, 391, 478]
+00:00 +1: All tests passed!
+shortMs=96 delayMs=0 limit=2 gapFrames=0 gapMs=0.000
+00:00 +0: delayed third request with admission limit 3
+LOOKAHEAD limit=3 startsMs=[6, 35, 39] thirdReadyMs=39 firstAcceptedMs=329 peakPendingBytes=2304 endsMs=[327, 377, 482]
+00:00 +1: All tests passed!
+shortMs=96 delayMs=0 limit=3 gapFrames=0 gapMs=0.000
+00:00 +0: delayed third request with admission limit 2
+LOOKAHEAD limit=2 startsMs=[6, 35, 298] thirdReadyMs=466 firstAcceptedMs=477 peakPendingBytes=2304 endsMs=[295, 380, 575]
+00:00 +1: All tests passed!
+shortMs=96 delayMs=160 limit=2 gapFrames=5151 gapMs=107.312
+00:00 +0: delayed third request with admission limit 3
+LOOKAHEAD limit=3 startsMs=[6, 37, 42] thirdReadyMs=203 firstAcceptedMs=327 peakPendingBytes=2304 endsMs=[326, 393, 478]
+00:00 +1: All tests passed!
+shortMs=96 delayMs=160 limit=3 gapFrames=0 gapMs=0.000
+00:00 +0: delayed third request with admission limit 2
+LOOKAHEAD limit=2 startsMs=[6, 35, 332] thirdReadyMs=819 firstAcceptedMs=829 peakPendingBytes=2304 endsMs=[329, 380, 936]
+00:01 +1: All tests passed!
+shortMs=96 delayMs=480 limit=2 gapFrames=22325 gapMs=465.104
+00:00 +0: delayed third request with admission limit 3
+LOOKAHEAD limit=3 startsMs=[6, 35, 39] thirdReadyMs=523 firstAcceptedMs=534 peakPendingBytes=2304 endsMs=[330, 373, 635]
+00:00 +1: All tests passed!
+shortMs=96 delayMs=480 limit=3 gapFrames=8006 gapMs=166.792
+00:00 +0: delayed third request with admission limit 2
+LOOKAHEAD limit=2 startsMs=[7, 37, 282] thirdReadyMs=409 firstAcceptedMs=419 peakPendingBytes=2304 endsMs=[280, 305, 465]
+00:00 +1: All tests passed!
+shortMs=24 delayMs=120 limit=2 gapFrames=6550 gapMs=136.458
+00:00 +0: delayed third request with admission limit 3
+LOOKAHEAD limit=3 startsMs=[6, 35, 38] thirdReadyMs=163 firstAcceptedMs=288 peakPendingBytes=2304 endsMs=[286, 304, 329]
+00:00 +1: All tests passed!
+shortMs=24 delayMs=120 limit=3 gapFrames=0 gapMs=0.000
+EXIT=0

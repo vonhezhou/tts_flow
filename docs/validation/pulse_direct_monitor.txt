@@ -1,0 +1,6 @@
+renderExact True False 20 3456 0 True
+renderExact True False 40 3456 0 True
+renderExact True False 80 3456 0 True
+renderExact True True 20 3216 240 False
+renderExact True True 40 2976 480 False
+renderExact True True 80 2496 960 False

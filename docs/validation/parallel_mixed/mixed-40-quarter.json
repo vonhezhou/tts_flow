@@ -1,0 +1,108 @@
+{
+  "commonMs": 46283,
+  "clients": [
+    {
+      "startNs": 432192479492375,
+      "stopNs": 432264419025375,
+      "count": 180,
+      "capacityMs": 40,
+      "exitCode": 1,
+      "client": "client-0",
+      "pid": 41544,
+      "elapsedMs": 69206,
+      "cpuPercentOfCore": 13.39,
+      "samples": 7,
+      "peakFootprintBytes": 110167048,
+      "wavePassed": false,
+      "gaps": {
+        "count": 3,
+        "frames": 1334,
+        "longest": [
+          78528,
+          480
+        ],
+        "first": [
+          [
+            78528,
+            480
+          ],
+          [
+            2852448,
+            480
+          ],
+          [
+            2930828,
+            374
+          ]
+        ],
+        "byCodec": [
+          374,
+          960,
+          0
+        ],
+        "nearBoundary": 1
+      }
+    },
+    {
+      "startNs": 432202511639916,
+      "stopNs": 432274532770000,
+      "count": 180,
+      "capacityMs": 40,
+      "exitCode": 0,
+      "client": "client-1",
+      "pid": 41583,
+      "elapsedMs": 69179,
+      "cpuPercentOfCore": 13.98,
+      "samples": 7,
+      "peakFootprintBytes": 108987400,
+      "wavePassed": true,
+      "gaps": null
+    },
+    {
+      "startNs": 432212554950125,
+      "stopNs": 432284616972166,
+      "count": 180,
+      "capacityMs": 40,
+      "exitCode": 1,
+      "client": "client-2",
+      "pid": 41625,
+      "elapsedMs": 69215,
+      "cpuPercentOfCore": 14.97,
+      "samples": 7,
+      "peakFootprintBytes": 109429792,
+      "wavePassed": false,
+      "gaps": {
+        "count": 4,
+        "frames": 2261,
+        "longest": [
+          1660320,
+          821
+        ],
+        "first": [
+          [
+            1590912,
+            480
+          ],
+          [
+            1660320,
+            821
+          ],
+          [
+            1886304,
+            480
+          ],
+          [
+            3248352,
+            480
+          ]
+        ],
+        "byCodec": [
+          1301,
+          0,
+          960
+        ],
+        "nearBoundary": 0
+      }
+    }
+  ]
+}

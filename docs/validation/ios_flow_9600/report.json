@@ -1,0 +1,92 @@
+{
+  "final": {
+    "pid": 43968,
+    "states": {
+      "draining": 48004,
+      "completed": 9600
+    },
+    "completed": 9600,
+    "elapsedMs": 3686590,
+    "rssBytes": 453902336,
+    "bufferingSnapshots": 0,
+    "peakBufferedUs": 384000,
+    "footprint": 157911584
+  },
+  "samples": 480,
+  "windowSeconds": 300,
+  "windows": [
+    {
+      "startSeconds": 0,
+      "samples": 39,
+      "medianFootprintBytes": 122767904,
+      "medianRssBytes": 476954624
+    },
+    {
+      "startSeconds": 300,
+      "samples": 39,
+      "medianFootprintBytes": 131598880,
+      "medianRssBytes": 485867520
+    },
+    {
+      "startSeconds": 600,
+      "samples": 39,
+      "medianFootprintBytes": 145050144,
+      "medianRssBytes": 413401088
+    },
+    {
+      "startSeconds": 900,
+      "samples": 39,
+      "medianFootprintBytes": 152341024,
+      "medianRssBytes": 421199872
+    },
+    {
+      "startSeconds": 1200,
+      "samples": 39,
+      "medianFootprintBytes": 152635936,
+      "medianRssBytes": 428097536
+    },
+    {
+      "startSeconds": 1500,
+      "samples": 39,
+      "medianFootprintBytes": 152898080,
+      "medianRssBytes": 441663488
+    },
+    {
+      "startSeconds": 1800,
+      "samples": 39,
+      "medianFootprintBytes": 156322336,
+      "medianRssBytes": 447856640
+    },
+    {
+      "startSeconds": 2100,
+      "samples": 39,
+      "medianFootprintBytes": 156600864,
+      "medianRssBytes": 450920448
+    },
+    {
+      "startSeconds": 2400,
+      "samples": 39,
+      "medianFootprintBytes": 156879392,
+      "medianRssBytes": 452395008
+    },
+    {
+      "startSeconds": 2700,
+      "samples": 39,
+      "medianFootprintBytes": 157125152,
+      "medianRssBytes": 452608000
+    },
+    {
+      "startSeconds": 3000,
+      "samples": 39,
+      "medianFootprintBytes": 157370912,
+      "medianRssBytes": 452902912
+    },
+    {
+      "startSeconds": 3300,
+      "samples": 39,
+      "medianFootprintBytes": 157665824,
+      "medianRssBytes": 453623808
+    }
+  ],
+  "peakFootprintBytes": 157911584
+}

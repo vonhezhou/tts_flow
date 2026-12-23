@@ -1,0 +1,1148 @@
+{
+  "15": {
+    "commonMs": 69003,
+    "staggerMs": 0,
+    "clients": [
+      {
+        "count": 180,
+        "capacityMs": 15,
+        "formatOffset": 0,
+        "deferred": true,
+        "serverId": 498,
+        "startNs": 5084087918,
+        "observedUs": 1798005428779909,
+        "stopNs": 74530150410,
+        "serverCpuUs": 4330000,
+        "cpuUs": 12915062,
+        "pid": 523,
+        "elapsedMs": 69225,
+        "peakProgressRssBytes": 206020608,
+        "watermarkMs": 15,
+        "startedUs": 1798005428729531,
+        "onsetUs": 50378,
+        "wave": {
+          "start": 10920,
+          "frames": 3317760,
+          "covered": 3332870,
+          "different": [
+            0,
+            0
+          ],
+          "maxError": [
+            1,
+            1
+          ],
+          "first": null,
+          "passed": true
+        },
+        "pump": {
+          "blocks": 3240,
+          "samplesUs": [
+            [
+              1798005436456582,
+              1798005436456981
+            ],
+            [
+              1798005444140291,
+              1798005444140320
+            ],
+            [
+              1798005451817353,
+              1798005451817386
+            ],
+            [
+              1798005459497387,
+              1798005459497411
+            ],
+            [
+              1798005467178278,
+              1798005467178313
+            ],
+            [
+              1798005474856478,
+              1798005474856510
+            ],
+            [
+              1798005482537522,
+              1798005482537555
+            ],
+            [
+              1798005490215463,
+              1798005490215501
+            ],
+            [
+              1798005497959575,
+              1798005497959594
+            ]
+          ],
+          "maxSampleUs": 399,
+          "longIntervals": [],
+          "creditCrossings": {
+            "boundary": {
+              "count": 179,
+              "collect": {
+                "medianUs": 177.0,
+                "p95Us": 434,
+                "maxUs": 726,
+                "over5ms": 0
+              },
+              "refill": {
+                "medianUs": 90.0,
+                "p95Us": 270,
+                "maxUs": 514,
+                "over5ms": 0
+              },
+              "between": {
+                "medianUs": 1694.0,
+                "p95Us": 2234,
+                "maxUs": 2463,
+                "over5ms": 0
+              },
+              "nextWrite": {
+                "medianUs": 4224.0,
+                "p95Us": 6236,
+                "maxUs": 6783,
+                "over5ms": 78
+              },
+              "worst": {
+                "mark": 1548288,
+                "played": 1548524,
+                "sent": 1549188,
+                "betweenUs": 2314,
+                "pumps": 3
+              }
+            },
+            "middle": {
+              "count": 179,
+              "collect": {
+                "medianUs": 198.0,
+                "p95Us": 446,
+                "maxUs": 787,
+                "over5ms": 0
+              },
+              "refill": {
+                "medianUs": 83.0,
+                "p95Us": 191,
+                "maxUs": 411,
+                "over5ms": 0
+              },
+              "between": {
+                "medianUs": 1688.0,
+                "p95Us": 2009,
+                "maxUs": 2171,
+                "over5ms": 0
+              },
+              "nextWrite": {
+                "medianUs": 2242.0,
+                "p95Us": 5993,
+                "maxUs": 6704,
+                "over5ms": 33
+              },
+              "worst": {
+                "mark": 949248,
+                "played": 949324,
+                "sent": 949932,
+                "betweenUs": 1815,
+                "pumps": 3
+              }
+            }
+          },
+          "firstCompletion": [
+            1798005429163342,
+            1798005429163525,
+            1798005429163593
+          ],
+          "firstSuccessorReply": {
+            "waitUs": 34,
+            "cpuMinUs": 12,
+            "cpuMaxUs": 19,
+            "sampleSpanUs": 4,
+            "checkUs": 0,
+            "enqueueUs": 0,
+            "sentUs": 1798005429169525
+          },
+          "firstFromReplyUs": [
+            -9628,
+            -8572,
+            -7813,
+            -7223,
+            -7182,
+            -6999
+          ],
+          "firstSuccessorDelivery": {
+            "acceptToSendUs": 7,
+            "sendToDispatchUs": 34,
+            "dispatchToAckUs": 19,
+            "replyCpu": {
+              "waitUs": 34,
+              "cpuMinUs": 12,
+              "cpuMaxUs": 19,
+              "sampleSpanUs": 4,
+              "checkUs": 0,
+              "enqueueUs": 0
+            },
+            "blockStart": 19456,
+            "acceptToAckUs": 60,
+            "ackToCallbackUs": 114,
+            "callbackToSubmitUs": 3,
+            "submitToWorkerUs": 22
+          },
+          "slowestDeliveries": [
+            {
+              "acceptToSendUs": 98,
+              "sendToDispatchUs": 34,
+              "dispatchToAckUs": 31,
+              "replyCpu": {
+                "waitUs": 34,
+                "cpuMinUs": 9,
+                "cpuMaxUs": 16,
+                "sampleSpanUs": 4
+              },
+              "blockStart": 1830528,
+              "acceptToAckUs": 163,
+              "ackToCallbackUs": 1199,
+              "callbackToSubmitUs": 4,
+              "submitToWorkerUs": 41
+            },
+            {
+              "acceptToSendUs": 64,
+              "sendToDispatchUs": 83,
+              "dispatchToAckUs": 85,
+              "replyCpu": {
+                "waitUs": 83,
+                "cpuMinUs": 39,
+                "cpuMaxUs": 49,
+                "sampleSpanUs": 7
+              },
+              "blockStart": 44232,
+              "acceptToAckUs": 232,
+              "ackToCallbackUs": 261,
+              "callbackToSubmitUs": 13,
+              "submitToWorkerUs": 865
+            },
+            {
+              "acceptToSendUs": 6,
+              "sendToDispatchUs": 103,
+              "dispatchToAckUs": 45,
+              "replyCpu": {
+                "waitUs": 103,
+                "cpuMinUs": 26,
+                "cpuMaxUs": 35,
+                "sampleSpanUs": 6
+              },
+              "blockStart": 314952,
+              "acceptToAckUs": 154,
+              "ackToCallbackUs": 1152,
+              "callbackToSubmitUs": 5,
+              "submitToWorkerUs": 41
+            },
+            {
+              "acceptToSendUs": 51,
+              "sendToDispatchUs": 918,
+              "dispatchToAckUs": 14,
+              "replyCpu": {
+                "waitUs": 918,
+                "cpuMinUs": 678,
+                "cpuMaxUs": 686,
+                "sampleSpanUs": 5
+              },
+              "blockStart": 756360,
+              "acceptToAckUs": 983,
+              "ackToCallbackUs": 266,
+              "callbackToSubmitUs": 4,
+              "submitToWorkerUs": 95
+            },
+            {
+              "acceptToSendUs": 183,
+              "sendToDispatchUs": 76,
+              "dispatchToAckUs": 68,
+              "replyCpu": {
+                "waitUs": 76,
+                "cpuMinUs": 30,
+                "cpuMaxUs": 41,
+                "sampleSpanUs": 8
+              },
+              "blockStart": 1612800,
+              "acceptToAckUs": 327,
+              "ackToCallbackUs": 899,
+              "callbackToSubmitUs": 15,
+              "submitToWorkerUs": 75
+            }
+          ],
+          "replyCount": 3240,
+          "slowReplies": [],
+          "positions": 17756,
+          "heldPositions": 17447,
+          "maxBetweenUs": 6295,
+          "rounds": 37398,
+          "windows": []
+        },
+        "serverQueue": {
+          "packets": 18540,
+          "drained": 0,
+          "totalDryUs": 0,
+          "longestDryUs": 0,
+          "dryOverMs": 0,
+          "handoffs": {
+            "count": 179,
+            "first": {
+              "blockEnd": 19456,
+              "deliveryUs": 199,
+              "toQueueUs": 58,
+              "beforeFrames": 300,
+              "mergedFrames": 124,
+              "takeToCreditUs": 5817,
+              "creditToAcceptUs": 9,
+              "extraCredit": 216,
+              "acceptMin": 300,
+              "acceptMax": 300,
+              "atReceipt": 300
+            },
+            "empty": 0,
+            "below5ms": 0,
+            "lowest": {
+              "blockEnd": 1235968,
+              "deliveryUs": 562,
+              "toQueueUs": 295,
+              "beforeFrames": 240,
+              "mergedFrames": 124,
+              "takeToCreditUs": 6050,
+              "creditToAcceptUs": 3,
+              "extraCredit": 236,
+              "acceptMin": 300,
+              "acceptMax": 300,
+              "atReceipt": 240
+            },
+            "slowest": {
+              "blockEnd": 922248,
+              "deliveryUs": 476,
+              "toQueueUs": 5003,
+              "beforeFrames": 248,
+              "mergedFrames": 108,
+              "takeToCreditUs": 2132,
+              "creditToAcceptUs": 5,
+              "extraCredit": 0,
+              "acceptMin": 372,
+              "acceptMax": 372,
+              "atReceipt": 492
+            },
+            "lateCredit": {
+              "blockEnd": 3078792,
+              "deliveryUs": 639,
+              "toQueueUs": 544,
+              "beforeFrames": 246,
+              "mergedFrames": 108,
+              "takeToCreditUs": 6242,
+              "creditToAcceptUs": 8,
+              "extraCredit": 183,
+              "acceptMin": 306,
+              "acceptMax": 306,
+              "atReceipt": 306
+            },
+            "lowAtAccept": 1,
+            "lowRefills": []
+          }
+        },
+        "mixer": {},
+        "emptyCount": 0
+      },
+      {
+        "count": 180,
+        "capacityMs": 15,
+        "formatOffset": 0,
+        "deferred": true,
+        "serverId": 499,
+        "startNs": 5089481168,
+        "observedUs": 1798005428764312,
+        "stopNs": 74534338326,
+        "serverCpuUs": 4160000,
+        "cpuUs": 13139304,
+        "pid": 529,
+        "elapsedMs": 69244,
+        "peakProgressRssBytes": 200269824,
+        "watermarkMs": 15,
+        "startedUs": 1798005428718135,
+        "onsetUs": 46177,
+        "wave": {
+          "start": 9900,
+          "frames": 3317760,
+          "covered": 3333711,
+          "different": [
+            0,
+            0
+          ],
+          "maxError": [
+            1,
+            1
+          ],
+          "first": null,
+          "passed": true
+        },
+        "pump": {
+          "blocks": 3240,
+          "samplesUs": [
+            [
+              1798005436443279,
+              1798005436443620
+            ],
+            [
+              1798005444123721,
+              1798005444123774
+            ],
+            [
+              1798005451803518,
+              1798005451803556
+            ],
+            [
+              1798005459481069,
+              1798005459481098
+            ],
+            [
+              1798005467160214,
+              1798005467160245
+            ],
+            [
+              1798005474844530,
+              1798005474844561
+            ],
+            [
+              1798005482520110,
+              1798005482520150
+            ],
+            [
+              1798005490203157,
+              1798005490203188
+            ],
+            [
+              1798005497966662,
+              1798005497966683
+            ]
+          ],
+          "maxSampleUs": 341,
+          "longIntervals": [],
+          "creditCrossings": {
+            "boundary": {
+              "count": 179,
+              "collect": {
+                "medianUs": 192.0,
+                "p95Us": 457,
+                "maxUs": 840,
+                "over5ms": 0
+              },
+              "refill": {
+                "medianUs": 98.0,
+                "p95Us": 328,
+                "maxUs": 846,
+                "over5ms": 0
+              },
+              "between": {
+                "medianUs": 1754.0,
+                "p95Us": 2476,
+                "maxUs": 4277,
+                "over5ms": 0
+              },
+              "nextWrite": {
+                "medianUs": 4088.0,
+                "p95Us": 6642,
+                "maxUs": 8494,
+                "over5ms": 67
+              },
+              "worst": {
+                "mark": 2580480,
+                "played": 2580550,
+                "sent": 2581200,
+                "betweenUs": 3387,
+                "pumps": 3
+              }
+            },
+            "middle": {
+              "count": 179,
+              "collect": {
+                "medianUs": 192.0,
+                "p95Us": 455,
+                "maxUs": 677,
+                "over5ms": 0
+              },
+              "refill": {
+                "medianUs": 62.0,
+                "p95Us": 185,
+                "maxUs": 487,
+                "over5ms": 0
+              },
+              "between": {
+                "medianUs": 1742.0,
+                "p95Us": 2067,
+                "maxUs": 2305,
+                "over5ms": 0
+              },
+              "nextWrite": {
+                "medianUs": 2421.0,
+                "p95Us": 6135,
+                "maxUs": 6547,
+                "over5ms": 26
+              },
+              "worst": {
+                "mark": 488448,
+                "played": 488702,
+                "sent": 489312,
+                "betweenUs": 1856,
+                "pumps": 4
+              }
+            }
+          },
+          "firstCompletion": [
+            1798005429150684,
+            1798005429150876,
+            1798005429150950
+          ],
+          "firstSuccessorReply": {
+            "waitUs": 105,
+            "cpuMinUs": 20,
+            "cpuMaxUs": 27,
+            "sampleSpanUs": 4,
+            "checkUs": 0,
+            "enqueueUs": 0,
+            "sentUs": 1798005429154537
+          },
+          "firstFromReplyUs": [
+            -9691,
+            -8383,
+            -6706,
+            -5575,
+            -5519,
+            -4843
+          ],
+          "firstSuccessorDelivery": {
+            "acceptToSendUs": 9,
+            "sendToDispatchUs": 105,
+            "dispatchToAckUs": 66,
+            "replyCpu": {
+              "waitUs": 105,
+              "cpuMinUs": 20,
+              "cpuMaxUs": 27,
+              "sampleSpanUs": 4,
+              "checkUs": 0,
+              "enqueueUs": 0
+            },
+            "blockStart": 19456,
+            "acceptToAckUs": 180,
+            "ackToCallbackUs": 156,
+            "callbackToSubmitUs": 5,
+            "submitToWorkerUs": 37
+          },
+          "slowestDeliveries": [
+            {
+              "acceptToSendUs": 29,
+              "sendToDispatchUs": 1856,
+              "dispatchToAckUs": 38,
+              "replyCpu": {
+                "waitUs": 1856,
+                "cpuMinUs": 1642,
+                "cpuMaxUs": 1652,
+                "sampleSpanUs": 7
+              },
+              "blockStart": 369288,
+              "acceptToAckUs": 1923,
+              "ackToCallbackUs": 218,
+              "callbackToSubmitUs": 7,
+              "submitToWorkerUs": 112
+            },
+            {
+              "acceptToSendUs": 564,
+              "sendToDispatchUs": 27,
+              "dispatchToAckUs": 20,
+              "replyCpu": {
+                "waitUs": 27,
+                "cpuMinUs": 12,
+                "cpuMaxUs": 19,
+                "sampleSpanUs": 4
+              },
+              "blockStart": 2172672,
+              "acceptToAckUs": 611,
+              "ackToCallbackUs": 750,
+              "callbackToSubmitUs": 4,
+              "submitToWorkerUs": 40
+            },
+            {
+              "acceptToSendUs": 54,
+              "sendToDispatchUs": 125,
+              "dispatchToAckUs": 32,
+              "replyCpu": {
+                "waitUs": 125,
+                "cpuMinUs": 110,
+                "cpuMaxUs": 119,
+                "sampleSpanUs": 6
+              },
+              "blockStart": 176256,
+              "acceptToAckUs": 211,
+              "ackToCallbackUs": 1105,
+              "callbackToSubmitUs": 6,
+              "submitToWorkerUs": 50
+            },
+            {
+              "acceptToSendUs": 102,
+              "sendToDispatchUs": 885,
+              "dispatchToAckUs": 20,
+              "replyCpu": {
+                "waitUs": 885,
+                "cpuMinUs": 845,
+                "cpuMaxUs": 854,
+                "sampleSpanUs": 6
+              },
+              "blockStart": 811656,
+              "acceptToAckUs": 1007,
+              "ackToCallbackUs": 139,
+              "callbackToSubmitUs": 4,
+              "submitToWorkerUs": 219
+            },
+            {
+              "acceptToSendUs": 6,
+              "sendToDispatchUs": 63,
+              "dispatchToAckUs": 52,
+              "replyCpu": {
+                "waitUs": 63,
+                "cpuMinUs": 22,
+                "cpuMaxUs": 31,
+                "sampleSpanUs": 6
+              },
+              "blockStart": 549576,
+              "acceptToAckUs": 121,
+              "ackToCallbackUs": 1180,
+              "callbackToSubmitUs": 7,
+              "submitToWorkerUs": 57
+            }
+          ],
+          "replyCount": 3240,
+          "slowReplies": [],
+          "positions": 17726,
+          "heldPositions": 17443,
+          "maxBetweenUs": 4277,
+          "rounds": 37318,
+          "windows": []
+        },
+        "serverQueue": {
+          "packets": 18540,
+          "drained": 0,
+          "totalDryUs": 0,
+          "longestDryUs": 0,
+          "dryOverMs": 0,
+          "handoffs": {
+            "count": 179,
+            "first": {
+              "blockEnd": 19456,
+              "deliveryUs": 378,
+              "toQueueUs": 69,
+              "beforeFrames": 240,
+              "mergedFrames": 124,
+              "takeToCreditUs": 6513,
+              "creditToAcceptUs": 10,
+              "extraCredit": 213,
+              "acceptMin": 240,
+              "acceptMax": 240,
+              "atReceipt": 240
+            },
+            "empty": 0,
+            "below5ms": 1,
+            "lowest": {
+              "blockEnd": 369288,
+              "deliveryUs": 2260,
+              "toQueueUs": 134,
+              "beforeFrames": 183,
+              "mergedFrames": 108,
+              "takeToCreditUs": 7287,
+              "creditToAcceptUs": 8,
+              "extraCredit": 186,
+              "acceptMin": 303,
+              "acceptMax": 303,
+              "atReceipt": 183
+            },
+            "slowest": {
+              "blockEnd": 1198728,
+              "deliveryUs": 595,
+              "toQueueUs": 4663,
+              "beforeFrames": 306,
+              "mergedFrames": 108,
+              "takeToCreditUs": 1779,
+              "creditToAcceptUs": 5,
+              "extraCredit": 0,
+              "acceptMin": 372,
+              "acceptMax": 372,
+              "atReceipt": 552
+            },
+            "lateCredit": {
+              "blockEnd": 369288,
+              "deliveryUs": 2260,
+              "toQueueUs": 134,
+              "beforeFrames": 183,
+              "mergedFrames": 108,
+              "takeToCreditUs": 7287,
+              "creditToAcceptUs": 8,
+              "extraCredit": 186,
+              "acceptMin": 303,
+              "acceptMax": 303,
+              "atReceipt": 183
+            },
+            "lowAtAccept": 1,
+            "lowRefills": [
+              {
+                "blockEnd": 369288,
+                "deliveryUs": 2260,
+                "toQueueUs": 134,
+                "beforeFrames": 183,
+                "mergedFrames": 108,
+                "takeToCreditUs": 7287,
+                "creditToAcceptUs": 8,
+                "extraCredit": 186,
+                "acceptMin": 303,
+                "acceptMax": 303,
+                "atReceipt": 183
+              }
+            ]
+          }
+        },
+        "mixer": {},
+        "emptyCount": 0
+      },
+      {
+        "count": 180,
+        "capacityMs": 15,
+        "formatOffset": 0,
+        "deferred": true,
+        "serverId": 500,
+        "startNs": 5097050835,
+        "observedUs": 1798005428765618,
+        "stopNs": 74512881076,
+        "serverCpuUs": 4190000,
+        "cpuUs": 13260136,
+        "pid": 535,
+        "elapsedMs": 69222,
+        "peakProgressRssBytes": 196403200,
+        "watermarkMs": 15,
+        "startedUs": 1798005428714761,
+        "onsetUs": 50857,
+        "wave": {
+          "start": 9720,
+          "frames": 3317760,
+          "covered": 3332689,
+          "different": [
+            0,
+            0
+          ],
+          "maxError": [
+            1,
+            1
+          ],
+          "first": null,
+          "passed": true
+        },
+        "pump": {
+          "blocks": 3240,
+          "samplesUs": [
+            [
+              1798005436441765,
+              1798005436442110
+            ],
+            [
+              1798005444121528,
+              1798005444121590
+            ],
+            [
+              1798005451803387,
+              1798005451803448
+            ],
+            [
+              1798005459479778,
+              1798005459479814
+            ],
+            [
+              1798005467162260,
+              1798005467162285
+            ],
+            [
+              1798005474841295,
+              1798005474841335
+            ],
+            [
+              1798005482520330,
+              1798005482520356
+            ],
+            [
+              1798005490201316,
+              1798005490201345
+            ],
+            [
+              1798005497941573,
+              1798005497941598
+            ]
+          ],
+          "maxSampleUs": 345,
+          "longIntervals": [],
+          "creditCrossings": {
+            "boundary": {
+              "count": 179,
+              "collect": {
+                "medianUs": 202.0,
+                "p95Us": 441,
+                "maxUs": 594,
+                "over5ms": 0
+              },
+              "refill": {
+                "medianUs": 99.0,
+                "p95Us": 265,
+                "maxUs": 488,
+                "over5ms": 0
+              },
+              "between": {
+                "medianUs": 1728.0,
+                "p95Us": 2486,
+                "maxUs": 4371,
+                "over5ms": 0
+              },
+              "nextWrite": {
+                "medianUs": 4210.0,
+                "p95Us": 6679,
+                "maxUs": 9158,
+                "over5ms": 72
+              },
+              "worst": {
+                "mark": 2875392,
+                "played": 2875446,
+                "sent": 2876112,
+                "betweenUs": 4371,
+                "pumps": 3
+              }
+            },
+            "middle": {
+              "count": 179,
+              "collect": {
+                "medianUs": 197.0,
+                "p95Us": 436,
+                "maxUs": 700,
+                "over5ms": 0
+              },
+              "refill": {
+                "medianUs": 64.0,
+                "p95Us": 249,
+                "maxUs": 518,
+                "over5ms": 0
+              },
+              "between": {
+                "medianUs": 1706.0,
+                "p95Us": 2019,
+                "maxUs": 2311,
+                "over5ms": 0
+              },
+              "nextWrite": {
+                "medianUs": 2445.0,
+                "p95Us": 6224,
+                "maxUs": 7106,
+                "over5ms": 35
+              },
+              "worst": {
+                "mark": 2073600,
+                "played": 2073744,
+                "sent": 2074464,
+                "betweenUs": 2311,
+                "pumps": 4
+              }
+            }
+          },
+          "firstCompletion": [
+            1798005429149203,
+            1798005429149556,
+            1798005429149636
+          ],
+          "firstSuccessorReply": {
+            "waitUs": 35,
+            "cpuMinUs": 15,
+            "cpuMaxUs": 23,
+            "sampleSpanUs": 5,
+            "checkUs": 0,
+            "enqueueUs": 0,
+            "sentUs": 1798005429154232
+          },
+          "firstFromReplyUs": [
+            -9385,
+            -8327,
+            -7398,
+            -6554,
+            -6491,
+            -6204
+          ],
+          "firstSuccessorDelivery": {
+            "acceptToSendUs": 11,
+            "sendToDispatchUs": 35,
+            "dispatchToAckUs": 32,
+            "replyCpu": {
+              "waitUs": 35,
+              "cpuMinUs": 15,
+              "cpuMaxUs": 23,
+              "sampleSpanUs": 5,
+              "checkUs": 0,
+              "enqueueUs": 0
+            },
+            "blockStart": 19456,
+            "acceptToAckUs": 78,
+            "ackToCallbackUs": 266,
+            "callbackToSubmitUs": 5,
+            "submitToWorkerUs": 54
+          },
+          "slowestDeliveries": [
+            {
+              "acceptToSendUs": 18,
+              "sendToDispatchUs": 92,
+              "dispatchToAckUs": 88,
+              "replyCpu": {
+                "waitUs": 92,
+                "cpuMinUs": 43,
+                "cpuMaxUs": 54,
+                "sampleSpanUs": 8
+              },
+              "blockStart": 35840,
+              "acceptToAckUs": 198,
+              "ackToCallbackUs": 202,
+              "callbackToSubmitUs": 14,
+              "submitToWorkerUs": 2733
+            },
+            {
+              "acceptToSendUs": 90,
+              "sendToDispatchUs": 2120,
+              "dispatchToAckUs": 36,
+              "replyCpu": {
+                "waitUs": 2120,
+                "cpuMinUs": 1784,
+                "cpuMaxUs": 1793,
+                "sampleSpanUs": 6
+              },
+              "blockStart": 369288,
+              "acceptToAckUs": 2246,
+              "ackToCallbackUs": 174,
+              "callbackToSubmitUs": 5,
+              "submitToWorkerUs": 85
+            },
+            {
+              "acceptToSendUs": 76,
+              "sendToDispatchUs": 661,
+              "dispatchToAckUs": 21,
+              "replyCpu": {
+                "waitUs": 661,
+                "cpuMinUs": 651,
+                "cpuMaxUs": 658,
+                "sampleSpanUs": 4
+              },
+              "blockStart": 590472,
+              "acceptToAckUs": 758,
+              "ackToCallbackUs": 1610,
+              "callbackToSubmitUs": 6,
+              "submitToWorkerUs": 35
+            },
+            {
+              "acceptToSendUs": 107,
+              "sendToDispatchUs": 1426,
+              "dispatchToAckUs": 15,
+              "replyCpu": {
+                "waitUs": 1426,
+                "cpuMinUs": 630,
+                "cpuMaxUs": 637,
+                "sampleSpanUs": 4
+              },
+              "blockStart": 1419912,
+              "acceptToAckUs": 1548,
+              "ackToCallbackUs": 120,
+              "callbackToSubmitUs": 3,
+              "submitToWorkerUs": 144
+            },
+            {
+              "acceptToSendUs": 117,
+              "sendToDispatchUs": 1139,
+              "dispatchToAckUs": 15,
+              "replyCpu": {
+                "waitUs": 1139,
+                "cpuMinUs": 672,
+                "cpuMaxUs": 678,
+                "sampleSpanUs": 3
+              },
+              "blockStart": 1530504,
+              "acceptToAckUs": 1271,
+              "ackToCallbackUs": 262,
+              "callbackToSubmitUs": 4,
+              "submitToWorkerUs": 35
+            }
+          ],
+          "replyCount": 3240,
+          "slowReplies": [],
+          "positions": 17836,
+          "heldPositions": 17450,
+          "maxBetweenUs": 5154,
+          "rounds": 37322,
+          "windows": []
+        },
+        "serverQueue": {
+          "packets": 18540,
+          "drained": 0,
+          "totalDryUs": 0,
+          "longestDryUs": 0,
+          "dryOverMs": 0,
+          "handoffs": {
+            "count": 179,
+            "first": {
+              "blockEnd": 19456,
+              "deliveryUs": 403,
+              "toQueueUs": 186,
+              "beforeFrames": 300,
+              "mergedFrames": 124,
+              "takeToCreditUs": 4835,
+              "creditToAcceptUs": 10,
+              "extraCredit": 173,
+              "acceptMin": 363,
+              "acceptMax": 363,
+              "atReceipt": 300
+            },
+            "empty": 0,
+            "below5ms": 0,
+            "lowest": {
+              "blockEnd": 590472,
+              "deliveryUs": 2409,
+              "toQueueUs": 642,
+              "beforeFrames": 240,
+              "mergedFrames": 108,
+              "takeToCreditUs": 4502,
+              "creditToAcceptUs": 7,
+              "extraCredit": 129,
+              "acceptMin": 240,
+              "acceptMax": 240,
+              "atReceipt": 300
+            },
+            "slowest": {
+              "blockEnd": 3244680,
+              "deliveryUs": 380,
+              "toQueueUs": 5209,
+              "beforeFrames": 300,
+              "mergedFrames": 108,
+              "takeToCreditUs": 1962,
+              "creditToAcceptUs": 4,
+              "extraCredit": 0,
+              "acceptMin": 372,
+              "acceptMax": 372,
+              "atReceipt": 552
+            },
+            "lateCredit": {
+              "blockEnd": 167040,
+              "deliveryUs": 321,
+              "toQueueUs": 93,
+              "beforeFrames": 300,
+              "mergedFrames": 72,
+              "takeToCreditUs": 6837,
+              "creditToAcceptUs": 4,
+              "extraCredit": 260,
+              "acceptMin": 300,
+              "acceptMax": 300,
+              "atReceipt": 300
+            },
+            "lowAtAccept": 3,
+            "lowRefills": []
+          }
+        },
+        "mixer": {},
+        "emptyCount": 0
+      }
+    ],
+    "observers": [
+      {
+        "cpu": 0,
+        "count": 61586,
+        "start": 1798005428182001,
+        "stop": 1798005498306258,
+        "delays": [
+          [
+            1798005428350432,
+            1798005428353437
+          ],
+          [
+            1798005428379432,
+            1798005428382437
+          ]
+        ]
+      },
+      {
+        "cpu": 1,
+        "count": 61531,
+        "start": 1798005428198700,
+        "stop": 1798005498306674,
+        "delays": [
+          [
+            1798005431206493,
+            1798005431210441
+          ],
+          [
+            1798005497890329,
+            1798005497893455
+          ],
+          [
+            1798005497915434,
+            1798005497918434
+          ]
+        ]
+      },
+      {
+        "cpu": 2,
+        "count": 61554,
+        "start": 1798005428215257,
+        "stop": 1798005498306689,
+        "delays": [
+          [
+            1798005428370133,
+            1798005428373434
+          ],
+          [
+            1798005489446989,
+            1798005489450442
+          ]
+        ]
+      }
+    ],
+    "commonLateUs": [],
+    "queueFrames": []
+  },
+  "20": {
+    "traceback": [
+      "Traceback (most recent call last):",
+      "  File \"/tts_flow/tool/linux_mixed.py\", line 413, in <module>",
+      "    print(json.dumps(client(bundle, args.capacity_ms, args.watermark_ms, args.offset)))",
+      "                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+      "  File \"/tts_flow/tool/linux_mixed.py\", line 370, in client",
+      "    result['pump'] = pump_report(out/'pump.bin', extra, np.tile(refs.ravel(), COUNT//3), ms, native)",
+      "                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+      "  File \"/tts_flow/tool/linux_mixed.py\", line 241, in pump_report",
+      "    windows = pump_windows(trace, extra, len(reference), ms*48, reference)",
+      "              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+      "  File \"/tts_flow/tool/mixed_gaps.py\", line 48, in pump_windows",
+      "    raise ValueError(f'Gap not aligned to a pump at {pos}')",
+      "ValueError: Gap not aligned to a pump at 3177024",
+      "Traceback (most recent call last):",
+      "  File \"/tts_flow/tool/linux_mixed.py\", line 415, in <module>",
+      "    sys.exit(parallel(bundle, args.capacity_ms, args.watermark_ms, args.stagger_ms, args.rotate))",
+      "             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+      "  File \"/tts_flow/tool/linux_mixed.py\", line 386, in parallel",
+      "    raise RuntimeError('Incomplete Linux playback')",
+      "RuntimeError: Incomplete Linux playback",
+      "Traceback (most recent call last):",
+      "  File \"/tts_flow/tool/linux_wake.py\", line 218, in <module>",
+      "    sys.exit(main(sys.argv[2:], Path(tmp)))",
+      "             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+      "  File \"/tts_flow/tool/linux_wake.py\", line 203, in main",
+      "    result = json.loads(run.stdout)",
+      "             ^^^^^^^^^^^^^^^^^^^^^^",
+      "  File \"/usr/lib/python3.12/json/__init__.py\", line 346, in loads",
+      "    return _default_decoder.decode(s)",
+      "           ^^^^^^^^^^^^^^^^^^^^^^^^^^",
+      "  File \"/usr/lib/python3.12/json/decoder.py\", line 338, in decode",
+      "    obj, end = self.raw_decode(s, idx=_w(s, 0).end())",
+      "               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+      "  File \"/usr/lib/python3.12/json/decoder.py\", line 356, in raw_decode",
+      "    raise JSONDecodeError(\"Expecting value\", s, err.value) from None",
+      "json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)"
+    ]
+  },
+  "exitCode": 1
+}

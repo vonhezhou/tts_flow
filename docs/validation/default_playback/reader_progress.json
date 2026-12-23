@@ -1,0 +1,46 @@
+{
+  "launches": [
+    {
+      "live": false,
+      "restore": false,
+      "sealed": 3,
+      "completed": 1,
+      "offset": "6",
+      "errors": []
+    },
+    {
+      "live": true,
+      "restore": true,
+      "sealed": 2,
+      "completed": 2,
+      "offset": null,
+      "errors": []
+    }
+  ],
+  "planner": {
+    "codeUnits": 158893,
+    "sentences": 10000,
+    "take2Us": [
+      14,
+      203,
+      12,
+      128,
+      18,
+      130,
+      11,
+      134,
+      12
+    ],
+    "allUs": [
+      12036,
+      10988,
+      11725,
+      11309,
+      11769,
+      10799,
+      11629,
+      10775,
+      11515
+    ]
+  }
+}

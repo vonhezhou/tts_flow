@@ -1,0 +1,448 @@
+{
+  "commonMs": 69001,
+  "clients": [
+    {
+      "count": 180,
+      "capacityMs": 15,
+      "startNs": 3903544459,
+      "observedUs": 1798001058580027,
+      "stopNs": 73306110284,
+      "cpuUs": 15878027,
+      "pid": 515,
+      "elapsedMs": 69210,
+      "peakProgressRssBytes": 205258752,
+      "watermarkMs": 15,
+      "startedUs": 1798001058530241,
+      "onsetUs": 49786,
+      "wave": {
+        "start": 10560,
+        "frames": 3317760,
+        "covered": 3332134,
+        "different": [
+          3294542,
+          3294542
+        ],
+        "maxError": [
+          10191,
+          10191
+        ],
+        "first": {
+          "frame": 19332,
+          "channel": 0,
+          "expected": 38,
+          "actual": 0
+        },
+        "passed": false
+      },
+      "gapCount": 2,
+      "gapFrames": 179,
+      "nearBoundary": 0,
+      "longest": [
+        363708,
+        120
+      ],
+      "firstGaps": [
+        [
+          19332,
+          59
+        ],
+        [
+          363708,
+          120
+        ]
+      ],
+      "pump": {
+        "blocks": 3240,
+        "samplesUs": [
+          [
+            1798001066262079,
+            1798001066268243
+          ],
+          [
+            1798001073936799,
+            1798001073937028
+          ],
+          [
+            1798001081620224,
+            1798001081620405
+          ],
+          [
+            1798001089293415,
+            1798001089293601
+          ],
+          [
+            1798001096974940,
+            1798001096975111
+          ],
+          [
+            1798001104654946,
+            1798001104655133
+          ],
+          [
+            1798001112331011,
+            1798001112331165
+          ],
+          [
+            1798001120009863,
+            1798001120010016
+          ],
+          [
+            1798001127745047,
+            1798001127745111
+          ]
+        ],
+        "maxSampleUs": 6164,
+        "positions": 16875,
+        "heldPositions": 16787,
+        "maxBetweenUs": 9646,
+        "rounds": 35378,
+        "windows": [
+          {
+            "pos": 19332,
+            "submitted": 19332,
+            "silence": 59,
+            "pumps": 5,
+            "maxHeld": 124,
+            "firstPending": true,
+            "lastPending": false,
+            "uncreditedBeforeNext": 344,
+            "nextCredit": 234,
+            "elapsedUs": 9302,
+            "maxBetweenUs": 2712,
+            "maxCollectUs": 85,
+            "maxRefillUs": 73,
+            "native": {
+              "uncredited": 110,
+              "unreadAtSample": 101,
+              "sampleAgeUs": 612,
+              "notificationRelativeUs": null,
+              "previousWriteEndUs": 1798001058965899,
+              "refillWriteEndUs": 1798001058975152
+            },
+            "delivery": {
+              "blockEnd": 19456,
+              "receivedFromWriteUs": -12200,
+              "acceptedFromWriteUs": -23,
+              "previousAcceptedFromWriteUs": -20999,
+              "sampleOverlapUs": 0
+            }
+          },
+          {
+            "pos": 363708,
+            "submitted": 363708,
+            "silence": 120,
+            "pumps": 3,
+            "maxHeld": 170,
+            "firstPending": true,
+            "lastPending": true,
+            "uncreditedBeforeNext": 550,
+            "nextCredit": 130,
+            "elapsedUs": 14242,
+            "maxBetweenUs": 9646,
+            "maxCollectUs": 328,
+            "maxRefillUs": 52,
+            "native": {
+              "uncredited": 420,
+              "unreadAtSample": 420,
+              "sampleAgeUs": 9733,
+              "notificationRelativeUs": null,
+              "previousWriteEndUs": 1798001066137991,
+              "refillWriteEndUs": 1798001066152232
+            },
+            "delivery": {
+              "blockEnd": 364544,
+              "receivedFromWriteUs": -1965,
+              "acceptedFromWriteUs": 19988,
+              "previousAcceptedFromWriteUs": -2556,
+              "sampleOverlapUs": 0
+            }
+          }
+        ]
+      }
+    },
+    {
+      "count": 180,
+      "capacityMs": 15,
+      "startNs": 3905779709,
+      "observedUs": 1798001058592253,
+      "stopNs": 73308664659,
+      "cpuUs": 15653550,
+      "pid": 518,
+      "elapsedMs": 69207,
+      "peakProgressRssBytes": 200400896,
+      "watermarkMs": 15,
+      "startedUs": 1798001058535843,
+      "onsetUs": 56410,
+      "wave": {
+        "start": 10560,
+        "frames": 3317760,
+        "covered": 3331703,
+        "different": [
+          2945461,
+          2945461
+        ],
+        "maxError": [
+          9335,
+          9335
+        ],
+        "first": {
+          "frame": 363348,
+          "channel": 0,
+          "expected": -2498,
+          "actual": 0
+        },
+        "passed": false
+      },
+      "gapCount": 1,
+      "gapFrames": 63,
+      "nearBoundary": 0,
+      "longest": [
+        363348,
+        63
+      ],
+      "firstGaps": [
+        [
+          363348,
+          63
+        ]
+      ],
+      "pump": {
+        "blocks": 3240,
+        "samplesUs": [
+          [
+            1798001066269040,
+            1798001066273386
+          ],
+          [
+            1798001073946650,
+            1798001073946819
+          ],
+          [
+            1798001081625713,
+            1798001081625856
+          ],
+          [
+            1798001089304738,
+            1798001089304889
+          ],
+          [
+            1798001096983562,
+            1798001096983674
+          ],
+          [
+            1798001104661633,
+            1798001104661794
+          ],
+          [
+            1798001112337508,
+            1798001112337644
+          ],
+          [
+            1798001120016788,
+            1798001120016889
+          ],
+          [
+            1798001127748179,
+            1798001127748246
+          ]
+        ],
+        "maxSampleUs": 4346,
+        "positions": 16901,
+        "heldPositions": 16803,
+        "maxBetweenUs": 9322,
+        "rounds": 35404,
+        "windows": [
+          {
+            "pos": 363348,
+            "submitted": 363348,
+            "silence": 63,
+            "pumps": 3,
+            "maxHeld": 172,
+            "firstPending": true,
+            "lastPending": true,
+            "uncreditedBeforeNext": 67,
+            "nextCredit": 67,
+            "elapsedUs": 14368,
+            "maxBetweenUs": 9322,
+            "maxCollectUs": 1547,
+            "maxRefillUs": 296,
+            "native": {
+              "uncredited": 0,
+              "unreadAtSample": 0,
+              "sampleAgeUs": 863,
+              "notificationRelativeUs": null,
+              "previousWriteEndUs": 1798001066140961,
+              "refillWriteEndUs": 1798001066155131
+            },
+            "delivery": {
+              "blockEnd": 363520,
+              "receivedFromWriteUs": -16436,
+              "acceptedFromWriteUs": 12760,
+              "previousAcceptedFromWriteUs": -16983,
+              "sampleOverlapUs": 0
+            }
+          }
+        ]
+      }
+    },
+    {
+      "count": 180,
+      "capacityMs": 15,
+      "startNs": 3906068584,
+      "observedUs": 1798001058580006,
+      "stopNs": 73306739159,
+      "cpuUs": 15537728,
+      "pid": 519,
+      "elapsedMs": 69201,
+      "peakProgressRssBytes": 200245248,
+      "watermarkMs": 15,
+      "startedUs": 1798001058536203,
+      "onsetUs": 43803,
+      "wave": {
+        "start": 9960,
+        "frames": 3317760,
+        "covered": 3331936,
+        "different": [
+          3295900,
+          3295900
+        ],
+        "maxError": [
+          11261,
+          11261
+        ],
+        "first": {
+          "frame": 19332,
+          "channel": 0,
+          "expected": 38,
+          "actual": 0
+        },
+        "passed": false
+      },
+      "gapCount": 2,
+      "gapFrames": 214,
+      "nearBoundary": 0,
+      "longest": [
+        19332,
+        120
+      ],
+      "firstGaps": [
+        [
+          19332,
+          120
+        ],
+        [
+          363708,
+          94
+        ]
+      ],
+      "pump": {
+        "blocks": 3240,
+        "samplesUs": [
+          [
+            1798001066260101,
+            1798001066266508
+          ],
+          [
+            1798001073941021,
+            1798001073941227
+          ],
+          [
+            1798001081616880,
+            1798001081617092
+          ],
+          [
+            1798001089294822,
+            1798001089294992
+          ],
+          [
+            1798001096976374,
+            1798001096976549
+          ],
+          [
+            1798001104654312,
+            1798001104654558
+          ],
+          [
+            1798001112329667,
+            1798001112329848
+          ],
+          [
+            1798001120008239,
+            1798001120008430
+          ],
+          [
+            1798001127743008,
+            1798001127743076
+          ]
+        ],
+        "maxSampleUs": 6407,
+        "positions": 16838,
+        "heldPositions": 16718,
+        "maxBetweenUs": 10131,
+        "rounds": 35545,
+        "windows": [
+          {
+            "pos": 19332,
+            "submitted": 19332,
+            "silence": 120,
+            "pumps": 5,
+            "maxHeld": 124,
+            "firstPending": true,
+            "lastPending": false,
+            "uncreditedBeforeNext": 376,
+            "nextCredit": 0,
+            "elapsedUs": 12892,
+            "maxBetweenUs": 4380,
+            "maxCollectUs": 92,
+            "maxRefillUs": 1274,
+            "native": {
+              "uncredited": 376,
+              "unreadAtSample": 376,
+              "sampleAgeUs": 8906,
+              "notificationRelativeUs": null,
+              "previousWriteEndUs": 1798001058964840,
+              "refillWriteEndUs": 1798001058977722
+            },
+            "delivery": {
+              "blockEnd": 19456,
+              "receivedFromWriteUs": -11170,
+              "acceptedFromWriteUs": 1878,
+              "previousAcceptedFromWriteUs": -18757,
+              "sampleOverlapUs": 0
+            }
+          },
+          {
+            "pos": 363708,
+            "submitted": 363708,
+            "silence": 94,
+            "pumps": 1,
+            "maxHeld": 120,
+            "firstPending": true,
+            "lastPending": true,
+            "uncreditedBeforeNext": 600,
+            "nextCredit": 131,
+            "elapsedUs": 10796,
+            "maxBetweenUs": 10131,
+            "maxCollectUs": 452,
+            "maxRefillUs": 213,
+            "native": {
+              "uncredited": 469,
+              "unreadAtSample": 469,
+              "sampleAgeUs": 10240,
+              "notificationRelativeUs": null,
+              "previousWriteEndUs": 1798001066142116,
+              "refillWriteEndUs": 1798001066152910
+            },
+            "delivery": {
+              "blockEnd": 364544,
+              "receivedFromWriteUs": -2606,
+              "acceptedFromWriteUs": 16859,
+              "previousAcceptedFromWriteUs": -3180,
+              "sampleOverlapUs": 0
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

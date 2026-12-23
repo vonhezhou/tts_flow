@@ -1,0 +1,42 @@
+2
+00:00 +0: loading packages/tts_flow_flutter/tool/pulse_route_test.dart
+00:00 +0: Ogg replacement switch=false shared=true
+00:00 +1: All tests passed!
+2
+00:00 +0: loading packages/tts_flow_flutter/tool/pulse_route_test.dart
+00:00 +0: Ogg replacement switch=true shared=true
+Shell: Ogg route failed=request-1 cause=AudioException(routeChanged): PulseAudio output changed
+Shell: Ogg route failed=request-2 cause=AudioException(routeChanged): PulseAudio output changed
+00:00 +1: All tests passed!
+{"target": "replacement", "shared": true, "referenceFrames": 16935, "recoveredFrames": 16935, "equal": true}
+2
+00:00 +0: loading packages/tts_flow_flutter/tool/pulse_route_test.dart
+00:00 +0: Ogg replacement switch=false shared=false
+00:01 +1: All tests passed!
+2
+00:00 +0: loading packages/tts_flow_flutter/tool/pulse_route_test.dart
+00:00 +0: Ogg replacement switch=true shared=false
+Shell: Ogg route failed=request-1 cause=AudioException(routeChanged): PulseAudio output changed
+00:01 +1: All tests passed!
+{"target": "replacement", "shared": false, "referenceFrames": 61035, "recoveredFrames": 61035, "equal": true}
+2
+00:00 +0: loading packages/tts_flow_flutter/tool/pulse_route_test.dart
+00:00 +0: Ogg sequence switch=false shared=true
+00:00 +1: All tests passed!
+2
+00:00 +0: loading packages/tts_flow_flutter/tool/pulse_route_test.dart
+00:00 +0: Ogg sequence switch=true shared=true
+Shell: Ogg route failed=request-1 cause=AudioException(routeChanged): PulseAudio output changed
+Shell: Ogg route failed=request-2 cause=AudioException(routeChanged): PulseAudio output changed
+00:00 +1: All tests passed!
+{"target": "sequence", "shared": true, "referenceFrames": 18432, "recoveredFrames": 18432, "equal": true}
+2
+00:00 +0: loading packages/tts_flow_flutter/tool/pulse_route_test.dart
+00:00 +0: Ogg sequence switch=false shared=false
+00:01 +1: All tests passed!
+2
+00:00 +0: loading packages/tts_flow_flutter/tool/pulse_route_test.dart
+00:00 +0: Ogg sequence switch=true shared=false
+Shell: Ogg route failed=request-1 cause=AudioException(routeChanged): PulseAudio output changed
+00:01 +1: All tests passed!
+{"target": "sequence", "shared": false, "referenceFrames": 66432, "recoveredFrames": 66432, "equal": true}

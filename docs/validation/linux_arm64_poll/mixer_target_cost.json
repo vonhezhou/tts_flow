@@ -1,0 +1,268 @@
+{
+  "5000": {
+    "commonMs": 68962,
+    "staggerMs": 0,
+    "clients": [
+      {
+        "count": 180,
+        "capacityMs": 15,
+        "formatOffset": 0,
+        "deferred": false,
+        "startNs": 4069366876,
+        "observedUs": 1798003518746423,
+        "stopNs": 73443800784,
+        "serverCpuUs": 4120000,
+        "cpuUs": 12745044,
+        "pid": 514,
+        "elapsedMs": 69175,
+        "peakProgressRssBytes": 188571648,
+        "watermarkMs": 15,
+        "startedUs": 1798003518691572,
+        "onsetUs": 54851,
+        "wave": {
+          "start": 10560,
+          "frames": 3317760,
+          "covered": 3329813,
+          "different": [
+            0,
+            0
+          ],
+          "maxError": [
+            1,
+            1
+          ],
+          "first": null,
+          "passed": true
+        }
+      },
+      {
+        "count": 180,
+        "capacityMs": 15,
+        "formatOffset": 1,
+        "deferred": false,
+        "startNs": 4078712667,
+        "observedUs": 1798003518743638,
+        "stopNs": 73446571576,
+        "serverCpuUs": 4180000,
+        "cpuUs": 12646776,
+        "pid": 520,
+        "elapsedMs": 69165,
+        "peakProgressRssBytes": 187736064,
+        "watermarkMs": 15,
+        "startedUs": 1798003518700838,
+        "onsetUs": 42800,
+        "wave": {
+          "start": 9780,
+          "frames": 3317760,
+          "covered": 3329758,
+          "different": [
+            0,
+            0
+          ],
+          "maxError": [
+            1,
+            1
+          ],
+          "first": null,
+          "passed": true
+        }
+      },
+      {
+        "count": 180,
+        "capacityMs": 15,
+        "formatOffset": 2,
+        "deferred": false,
+        "startNs": 4080019126,
+        "observedUs": 1798003518740820,
+        "stopNs": 73443762992,
+        "serverCpuUs": 4370000,
+        "cpuUs": 12860734,
+        "pid": 522,
+        "elapsedMs": 69168,
+        "peakProgressRssBytes": 188354560,
+        "watermarkMs": 15,
+        "startedUs": 1798003518699664,
+        "onsetUs": 41156,
+        "wave": {
+          "start": 9720,
+          "frames": 3317760,
+          "covered": 3329760,
+          "different": [
+            0,
+            0
+          ],
+          "maxError": [
+            1,
+            1
+          ],
+          "first": null,
+          "passed": true
+        }
+      }
+    ]
+  },
+  "10000": {
+    "commonMs": 68958,
+    "staggerMs": 0,
+    "clients": [
+      {
+        "count": 180,
+        "capacityMs": 15,
+        "formatOffset": 0,
+        "deferred": false,
+        "startNs": 74124231159,
+        "observedUs": 1798003588781295,
+        "stopNs": 143464994651,
+        "serverCpuUs": 3950000,
+        "cpuUs": 15537643,
+        "pid": 805,
+        "elapsedMs": 69153,
+        "peakProgressRssBytes": 191631360,
+        "watermarkMs": 15,
+        "startedUs": 1798003588737335,
+        "onsetUs": 43960,
+        "wave": {
+          "start": 9600,
+          "frames": 3317760,
+          "covered": 3329921,
+          "different": [
+            2946018,
+            2946018
+          ],
+          "maxError": [
+            9525,
+            9525
+          ],
+          "first": {
+            "frame": 369180,
+            "channel": 0,
+            "expected": -1588,
+            "actual": 0
+          },
+          "passed": false
+        },
+        "gapCount": 2,
+        "gapFrames": 205,
+        "nearBoundary": 0,
+        "longest": [
+          369180,
+          182
+        ],
+        "firstGaps": [
+          [
+            369180,
+            182
+          ],
+          [
+            369288,
+            23
+          ]
+        ]
+      },
+      {
+        "count": 180,
+        "capacityMs": 15,
+        "formatOffset": 1,
+        "deferred": false,
+        "startNs": 74130063992,
+        "observedUs": 1798003588791674,
+        "stopNs": 143473496609,
+        "serverCpuUs": 3960000,
+        "cpuUs": 15497089,
+        "pid": 811,
+        "elapsedMs": 69155,
+        "peakProgressRssBytes": 190009344,
+        "watermarkMs": 15,
+        "startedUs": 1798003588746644,
+        "onsetUs": 45030,
+        "wave": {
+          "start": 9600,
+          "frames": 3317760,
+          "covered": 3329890,
+          "different": [
+            107720,
+            107720
+          ],
+          "maxError": [
+            9859,
+            9859
+          ],
+          "first": {
+            "frame": 3209688,
+            "channel": 0,
+            "expected": 700,
+            "actual": 0
+          },
+          "passed": false
+        },
+        "gapCount": 1,
+        "gapFrames": 36,
+        "nearBoundary": 0,
+        "longest": [
+          3209688,
+          36
+        ],
+        "firstGaps": [
+          [
+            3209688,
+            36
+          ]
+        ]
+      },
+      {
+        "count": 180,
+        "capacityMs": 15,
+        "formatOffset": 2,
+        "deferred": false,
+        "startNs": 74133242701,
+        "observedUs": 1798003588777845,
+        "stopNs": 143468053109,
+        "serverCpuUs": 3950000,
+        "cpuUs": 15522819,
+        "pid": 817,
+        "elapsedMs": 69152,
+        "peakProgressRssBytes": 188436480,
+        "watermarkMs": 15,
+        "startedUs": 1798003588740343,
+        "onsetUs": 37502,
+        "wave": {
+          "start": 9000,
+          "frames": 3317760,
+          "covered": 3329927,
+          "different": [
+            2939337,
+            2939337
+          ],
+          "maxError": [
+            9396,
+            9396
+          ],
+          "first": {
+            "frame": 369540,
+            "channel": 0,
+            "expected": 38,
+            "actual": 0
+          },
+          "passed": false
+        },
+        "gapCount": 2,
+        "gapFrames": 76,
+        "nearBoundary": 0,
+        "longest": [
+          369540,
+          63
+        ],
+        "firstGaps": [
+          [
+            369540,
+            63
+          ],
+          [
+            3210228,
+            13
+          ]
+        ]
+      }
+    ]
+  }
+}

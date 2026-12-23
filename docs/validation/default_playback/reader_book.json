@@ -1,0 +1,100 @@
+[
+  {
+    "live": false,
+    "opened": [
+      0,
+      1,
+      1,
+      2
+    ],
+    "seen": [
+      0,
+      1,
+      2
+    ],
+    "queuedMs": [
+      526,
+      534,
+      2888,
+      2888
+    ],
+    "firstWriteMs": [
+      646,
+      660,
+      2913,
+      2942
+    ],
+    "completedMs": [
+      2029,
+      4227,
+      5536
+    ],
+    "errors": [
+      "networkError"
+    ]
+  },
+  {
+    "live": true,
+    "opened": [
+      0,
+      1,
+      2
+    ],
+    "seen": [
+      0,
+      1,
+      2
+    ],
+    "queuedMs": [
+      499,
+      506,
+      2632
+    ],
+    "firstWriteMs": [
+      1314,
+      2172,
+      3367
+    ],
+    "completedMs": [
+      2631,
+      5189,
+      6817
+    ],
+    "errors": []
+  },
+  {
+    "live": false,
+    "opened": [
+      0,
+      1,
+      1,
+      2
+    ],
+    "seen": [
+      0,
+      1,
+      2
+    ],
+    "queuedMs": [
+      529,
+      537,
+      2966,
+      4336
+    ],
+    "firstWriteMs": [
+      694,
+      707,
+      2996,
+      4358
+    ],
+    "completedMs": [
+      2089,
+      4335,
+      5711
+    ],
+    "errors": [
+      "networkError"
+    ],
+    "delayedFinalChapter": true
+  }
+]

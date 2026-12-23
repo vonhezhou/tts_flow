@@ -1,0 +1,171 @@
+=== stages ===
+PAIR 0 BATCH 0
+STAGES 249573 252393 256886 257143
+LOOKAHEAD limit=3 startsMs=[7, 37, 41] thirdReadyMs=162 firstAcceptedMs=283 peakPendingBytes=2304 endsMs=[281, 306, 331]
+PAIR 0 DIRECT 0
+STAGES 250961 255928 261928 256326
+LOOKAHEAD limit=3 startsMs=[6, 36, 40] thirdReadyMs=163 firstAcceptedMs=287 peakPendingBytes=2304 endsMs=[285, 301, 331]
+PAIR 1 DIRECT 0
+STAGES 248073 252758 258531 253207
+LOOKAHEAD limit=3 startsMs=[6, 35, 38] thirdReadyMs=163 firstAcceptedMs=283 peakPendingBytes=2304 endsMs=[280, 304, 325]
+PAIR 1 BATCH 0
+STAGES 251661 255596 259665 259771
+LOOKAHEAD limit=3 startsMs=[6, 36, 40] thirdReadyMs=162 firstAcceptedMs=285 peakPendingBytes=2304 endsMs=[283, 303, 332]
+PAIR 2 BATCH 0
+STAGES 247830 251086 255694 255811
+LOOKAHEAD limit=3 startsMs=[7, 38, 42] thirdReadyMs=165 firstAcceptedMs=283 peakPendingBytes=2304 endsMs=[281, 301, 335]
+PAIR 2 DIRECT 0
+STAGES 253023 257586 262335 257938
+LOOKAHEAD limit=3 startsMs=[6, 35, 39] thirdReadyMs=161 firstAcceptedMs=287 peakPendingBytes=2304 endsMs=[285, 305, 332]
+PAIR 3 DIRECT 0
+STAGES 250516 252435 255496 252627
+LOOKAHEAD limit=3 startsMs=[6, 35, 38] thirdReadyMs=161 firstAcceptedMs=280 peakPendingBytes=2304 endsMs=[279, 300, 329]
+PAIR 3 BATCH 0
+STAGES 254797 259749 264549 264690
+LOOKAHEAD limit=3 startsMs=[7, 38, 41] thirdReadyMs=164 firstAcceptedMs=291 peakPendingBytes=2304 endsMs=[289, 310, 336]
+PAIR 4 BATCH 0
+STAGES 266696 267962 270001 270061
+LOOKAHEAD limit=3 startsMs=[7, 39, 43] thirdReadyMs=165 firstAcceptedMs=298 peakPendingBytes=2304 endsMs=[297, 309, 340]
+PAIR 4 DIRECT 0
+STAGES 252046 257045 262952 257496
+LOOKAHEAD limit=3 startsMs=[6, 35, 38] thirdReadyMs=161 firstAcceptedMs=287 peakPendingBytes=2304 endsMs=[285, 301, 322]
+PAIR 5 DIRECT 0
+STAGES 249820 252716 256826 252970
+LOOKAHEAD limit=3 startsMs=[6, 35, 39] thirdReadyMs=163 firstAcceptedMs=282 peakPendingBytes=2304 endsMs=[280, 303, 327]
+PAIR 5 BATCH 0
+STAGES 249924 254867 260035 260170
+LOOKAHEAD limit=3 startsMs=[6, 35, 39] thirdReadyMs=159 firstAcceptedMs=284 peakPendingBytes=2304 endsMs=[282, 302, 327]
+PAIR 6 BATCH 0
+STAGES 255749 259923 264448 264568
+LOOKAHEAD limit=3 startsMs=[8, 41, 44] thirdReadyMs=168 firstAcceptedMs=294 peakPendingBytes=2304 endsMs=[292, 311, 337]
+PAIR 6 DIRECT 0
+STAGES 247379 252468 258502 252969
+LOOKAHEAD limit=3 startsMs=[6, 36, 39] thirdReadyMs=161 firstAcceptedMs=283 peakPendingBytes=2304 endsMs=[281, 304, 332]
+PAIR 7 DIRECT 0
+STAGES 252748 256987 263126 257337
+LOOKAHEAD limit=3 startsMs=[6, 35, 39] thirdReadyMs=163 firstAcceptedMs=288 peakPendingBytes=2304 endsMs=[285, 301, 329]
+PAIR 7 BATCH 0
+STAGES 250381 254792 259273 259377
+LOOKAHEAD limit=3 startsMs=[6, 36, 40] thirdReadyMs=161 firstAcceptedMs=284 peakPendingBytes=2304 endsMs=[282, 303, 327]
+EXIT=0
+=== join-production ===
+LOOKAHEAD limit=2 startsMs=[6, 35, 303] thirdReadyMs=304 firstAcceptedMs=304 peakPendingBytes=2304 endsMs=[301, 392, 481]
+shortMs=96 delayMs=0 limit=2 gapFrames=0 gapMs=0.000
+LOOKAHEAD limit=3 startsMs=[6, 35, 39] thirdReadyMs=39 firstAcceptedMs=329 peakPendingBytes=2304 endsMs=[327, 400, 479]
+shortMs=96 delayMs=0 limit=3 gapFrames=0 gapMs=0.000
+LOOKAHEAD limit=2 startsMs=[6, 35, 327] thirdReadyMs=490 firstAcceptedMs=501 peakPendingBytes=2304 endsMs=[324, 382, 615]
+shortMs=96 delayMs=160 limit=2 gapFrames=6507 gapMs=135.562
+LOOKAHEAD limit=3 startsMs=[6, 35, 39] thirdReadyMs=202 firstAcceptedMs=336 peakPendingBytes=2304 endsMs=[333, 403, 470]
+shortMs=96 delayMs=160 limit=3 gapFrames=0 gapMs=0.000
+LOOKAHEAD limit=2 startsMs=[6, 36, 341] thirdReadyMs=834 firstAcceptedMs=844 peakPendingBytes=2304 endsMs=[338, 380, 956]
+shortMs=96 delayMs=480 limit=2 gapFrames=23244 gapMs=484.250
+LOOKAHEAD limit=3 startsMs=[6, 35, 40] thirdReadyMs=527 firstAcceptedMs=538 peakPendingBytes=2304 endsMs=[341, 381, 641]
+shortMs=96 delayMs=480 limit=3 gapFrames=7996 gapMs=166.583
+LOOKAHEAD limit=2 startsMs=[7, 38, 284] thirdReadyMs=409 firstAcceptedMs=420 peakPendingBytes=2304 endsMs=[281, 308, 461]
+shortMs=24 delayMs=120 limit=2 gapFrames=6056 gapMs=126.167
+LOOKAHEAD limit=3 startsMs=[6, 35, 38] thirdReadyMs=161 firstAcceptedMs=286 peakPendingBytes=2304 endsMs=[284, 305, 332]
+shortMs=24 delayMs=120 limit=3 gapFrames=0 gapMs=0.000
+MATRIX=0
+PAIR 0 OLD 0
+LOOKAHEAD limit=3 startsMs=[6, 35, 38] thirdReadyMs=160 firstAcceptedMs=282 peakPendingBytes=2304 endsMs=[280, 302, 326]
+PAIR 0 AHEAD3 0
+LOOKAHEAD limit=3 startsMs=[6, 35, 38] thirdReadyMs=161 firstAcceptedMs=272 peakPendingBytes=2304 endsMs=[272, 298, 321]
+PAIR 1 AHEAD3 0
+LOOKAHEAD limit=3 startsMs=[8, 43, 48] thirdReadyMs=169 firstAcceptedMs=288 peakPendingBytes=2304 endsMs=[287, 308, 324]
+PAIR 1 OLD 0
+LOOKAHEAD limit=3 startsMs=[6, 39, 43] thirdReadyMs=168 firstAcceptedMs=282 peakPendingBytes=2304 endsMs=[281, 309, 334]
+PAIR 2 OLD 0
+LOOKAHEAD limit=3 startsMs=[6, 36, 39] thirdReadyMs=163 firstAcceptedMs=285 peakPendingBytes=2304 endsMs=[283, 305, 328]
+PAIR 2 AHEAD3 0
+LOOKAHEAD limit=3 startsMs=[8, 39, 42] thirdReadyMs=166 firstAcceptedMs=285 peakPendingBytes=2304 endsMs=[283, 305, 333]
+PAIR 3 AHEAD3 0
+LOOKAHEAD limit=3 startsMs=[8, 42, 46] thirdReadyMs=168 firstAcceptedMs=296 peakPendingBytes=2304 endsMs=[294, 304, 331]
+PAIR 3 OLD 0
+LOOKAHEAD limit=3 startsMs=[6, 35, 38] thirdReadyMs=162 firstAcceptedMs=286 peakPendingBytes=2304 endsMs=[284, 305, 329]
+PAIR 4 OLD 0
+LOOKAHEAD limit=3 startsMs=[6, 35, 38] thirdReadyMs=162 firstAcceptedMs=286 peakPendingBytes=2304 endsMs=[283, 305, 334]
+PAIR 4 AHEAD3 0
+LOOKAHEAD limit=3 startsMs=[6, 36, 40] thirdReadyMs=163 firstAcceptedMs=284 peakPendingBytes=2304 endsMs=[282, 299, 325]
+PAIR 5 AHEAD3 0
+LOOKAHEAD limit=3 startsMs=[6, 34, 38] thirdReadyMs=161 firstAcceptedMs=290 peakPendingBytes=2304 endsMs=[288, 306, 333]
+PAIR 5 OLD 0
+LOOKAHEAD limit=3 startsMs=[7, 37, 40] thirdReadyMs=162 firstAcceptedMs=283 peakPendingBytes=2304 endsMs=[281, 300, 324]
+PAIR 6 OLD 0
+LOOKAHEAD limit=3 startsMs=[6, 35, 39] thirdReadyMs=161 firstAcceptedMs=289 peakPendingBytes=2304 endsMs=[289, 304, 327]
+PAIR 6 AHEAD3 0
+LOOKAHEAD limit=3 startsMs=[6, 35, 39] thirdReadyMs=161 firstAcceptedMs=280 peakPendingBytes=2304 endsMs=[278, 299, 325]
+PAIR 7 AHEAD3 0
+LOOKAHEAD limit=3 startsMs=[7, 37, 41] thirdReadyMs=164 firstAcceptedMs=286 peakPendingBytes=2304 endsMs=[284, 309, 334]
+PAIR 7 OLD 0
+LOOKAHEAD limit=3 startsMs=[7, 38, 42] thirdReadyMs=163 firstAcceptedMs=285 peakPendingBytes=2304 endsMs=[283, 303, 330]
+PAIR 8 OLD 0
+LOOKAHEAD limit=3 startsMs=[6, 36, 39] thirdReadyMs=160 firstAcceptedMs=280 peakPendingBytes=2304 endsMs=[277, 299, 325]
+PAIR 8 AHEAD3 0
+LOOKAHEAD limit=3 startsMs=[6, 35, 38] thirdReadyMs=162 firstAcceptedMs=286 peakPendingBytes=2304 endsMs=[284, 299, 323]
+PAIR 9 AHEAD3 0
+LOOKAHEAD limit=3 startsMs=[7, 38, 42] thirdReadyMs=164 firstAcceptedMs=281 peakPendingBytes=2304 endsMs=[279, 302, 328]
+PAIR 9 OLD 0
+LOOKAHEAD limit=3 startsMs=[6, 35, 38] thirdReadyMs=160 firstAcceptedMs=283 peakPendingBytes=2304 endsMs=[281, 306, 332]
+EXIT=0
+=== tail ===
+PAIR 0 OLD 330 0
+LOOKAHEAD limit=3 startsMs=[7, 38, 42] thirdReadyMs=164 firstAcceptedMs=287 peakPendingBytes=2304 endsMs=[284, 302, 342]
+PAIR 0 AHEAD3 0 336
+LOOKAHEAD limit=3 startsMs=[6, 35, 38] thirdReadyMs=162 firstAcceptedMs=282 peakPendingBytes=2304 endsMs=[279, 299, 336]
+PAIR 1 AHEAD3 0 0
+LOOKAHEAD limit=3 startsMs=[6, 36, 40] thirdReadyMs=161 firstAcceptedMs=282 peakPendingBytes=2304 endsMs=[280, 298, 326]
+PAIR 1 OLD 392 0
+LOOKAHEAD limit=3 startsMs=[7, 37, 40] thirdReadyMs=164 firstAcceptedMs=284 peakPendingBytes=2304 endsMs=[283, 297, 333]
+PAIR 2 OLD 317 0
+LOOKAHEAD limit=3 startsMs=[6, 35, 38] thirdReadyMs=163 firstAcceptedMs=283 peakPendingBytes=2304 endsMs=[281, 300, 343]
+PAIR 2 AHEAD3 0 0
+LOOKAHEAD limit=3 startsMs=[6, 35, 39] thirdReadyMs=162 firstAcceptedMs=284 peakPendingBytes=2304 endsMs=[283, 304, 320]
+PAIR 3 AHEAD3 0 220
+LOOKAHEAD limit=3 startsMs=[6, 36, 39] thirdReadyMs=161 firstAcceptedMs=288 peakPendingBytes=2304 endsMs=[286, 304, 337]
+PAIR 3 OLD 351 0
+LOOKAHEAD limit=3 startsMs=[6, 36, 39] thirdReadyMs=161 firstAcceptedMs=282 peakPendingBytes=2304 endsMs=[280, 299, 332]
+PAIR 4 OLD 377 0
+LOOKAHEAD limit=3 startsMs=[6, 35, 39] thirdReadyMs=161 firstAcceptedMs=284 peakPendingBytes=2304 endsMs=[282, 299, 339]
+PAIR 4 AHEAD3 0 0
+LOOKAHEAD limit=3 startsMs=[8, 39, 43] thirdReadyMs=165 firstAcceptedMs=286 peakPendingBytes=2304 endsMs=[283, 304, 336]
+PAIR 5 AHEAD3 0 0
+LOOKAHEAD limit=3 startsMs=[7, 39, 42] thirdReadyMs=164 firstAcceptedMs=286 peakPendingBytes=2304 endsMs=[284, 302, 337]
+PAIR 5 OLD 306 0
+LOOKAHEAD limit=3 startsMs=[6, 35, 39] thirdReadyMs=161 firstAcceptedMs=283 peakPendingBytes=2304 endsMs=[280, 300, 338]
+PAIR 6 OLD 358 0
+LOOKAHEAD limit=3 startsMs=[6, 35, 38] thirdReadyMs=160 firstAcceptedMs=282 peakPendingBytes=2304 endsMs=[280, 300, 342]
+PAIR 6 AHEAD3 0 0
+LOOKAHEAD limit=3 startsMs=[7, 37, 41] thirdReadyMs=164 firstAcceptedMs=286 peakPendingBytes=2304 endsMs=[283, 302, 329]
+PAIR 7 AHEAD3 0 0
+LOOKAHEAD limit=3 startsMs=[6, 35, 38] thirdReadyMs=160 firstAcceptedMs=279 peakPendingBytes=2304 endsMs=[278, 304, 329]
+PAIR 7 OLD 308 0
+LOOKAHEAD limit=3 startsMs=[6, 36, 40] thirdReadyMs=163 firstAcceptedMs=284 peakPendingBytes=2304 endsMs=[282, 302, 335]
+PAIR 8 OLD 308 0
+LOOKAHEAD limit=3 startsMs=[6, 35, 38] thirdReadyMs=160 firstAcceptedMs=282 peakPendingBytes=2304 endsMs=[280, 296, 334]
+PAIR 8 AHEAD3 0 208
+LOOKAHEAD limit=3 startsMs=[6, 35, 38] thirdReadyMs=161 firstAcceptedMs=291 peakPendingBytes=2304 endsMs=[288, 307, 341]
+PAIR 9 AHEAD3 0 0
+LOOKAHEAD limit=3 startsMs=[6, 35, 38] thirdReadyMs=163 firstAcceptedMs=288 peakPendingBytes=2304 endsMs=[286, 304, 329]
+PAIR 9 OLD 358 0
+LOOKAHEAD limit=3 startsMs=[6, 35, 38] thirdReadyMs=163 firstAcceptedMs=290 peakPendingBytes=2304 endsMs=[287, 308, 346]
+EXIT=0
+=== final-tail ===
+LOOKAHEAD limit=3 startsMs=[7, 36, 40] thirdReadyMs=164 firstAcceptedMs=292 peakPendingBytes=2304 endsMs=[290, 309, 344]
+joinFrames=317 insideFrames=0
+LOOKAHEAD limit=2 startsMs=[7, 39, 299] thirdReadyMs=300 firstAcceptedMs=300 peakPendingBytes=2304 endsMs=[297, 435, 475]
+shortMs=96 delayMs=0 limit=2 gapFrames=0 gapMs=0.000
+LOOKAHEAD limit=3 startsMs=[6, 35, 40] thirdReadyMs=40 firstAcceptedMs=328 peakPendingBytes=2304 endsMs=[326, 395, 470]
+shortMs=96 delayMs=0 limit=3 gapFrames=0 gapMs=0.000
+LOOKAHEAD limit=2 startsMs=[7, 39, 339] thirdReadyMs=505 firstAcceptedMs=516 peakPendingBytes=2304 endsMs=[337, 384, 626]
+shortMs=96 delayMs=160 limit=2 gapFrames=7055 gapMs=146.979
+LOOKAHEAD limit=3 startsMs=[6, 35, 39] thirdReadyMs=202 firstAcceptedMs=306 peakPendingBytes=2304 endsMs=[305, 394, 471]
+shortMs=96 delayMs=160 limit=3 gapFrames=0 gapMs=0.000
+LOOKAHEAD limit=2 startsMs=[7, 45, 348] thirdReadyMs=833 firstAcceptedMs=844 peakPendingBytes=2304 endsMs=[345, 391, 945]
+shortMs=96 delayMs=480 limit=2 gapFrames=22288 gapMs=464.333
+LOOKAHEAD limit=3 startsMs=[6, 36, 41] thirdReadyMs=527 firstAcceptedMs=540 peakPendingBytes=2304 endsMs=[327, 376, 648]
+shortMs=96 delayMs=480 limit=3 gapFrames=8436 gapMs=175.750
+LOOKAHEAD limit=2 startsMs=[7, 38, 293] thirdReadyMs=417 firstAcceptedMs=427 peakPendingBytes=2304 endsMs=[290, 309, 463]
+shortMs=24 delayMs=120 limit=2 gapFrames=6532 gapMs=136.083
+LOOKAHEAD limit=3 startsMs=[6, 35, 38] thirdReadyMs=161 firstAcceptedMs=284 peakPendingBytes=2304 endsMs=[282, 303, 328]
+shortMs=24 delayMs=120 limit=3 gapFrames=0 gapMs=0.000
+EXIT=0

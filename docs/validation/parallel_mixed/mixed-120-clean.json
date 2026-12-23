@@ -1,0 +1,50 @@
+{
+  "commonMs": 46236,
+  "clients": [
+    {
+      "startNs": 432093299032916,
+      "stopNs": 432165331040583,
+      "count": 180,
+      "capacityMs": 120,
+      "exitCode": 0,
+      "client": "client-0",
+      "pid": 41307,
+      "elapsedMs": 69169,
+      "cpuPercentOfCore": 12.35,
+      "samples": 7,
+      "peakFootprintBytes": 109724656,
+      "wavePassed": true,
+      "gaps": null
+    },
+    {
+      "startNs": 432103281491000,
+      "stopNs": 432175218625750,
+      "count": 180,
+      "capacityMs": 120,
+      "exitCode": 0,
+      "client": "client-1",
+      "pid": 41335,
+      "elapsedMs": 69172,
+      "cpuPercentOfCore": 13.37,
+      "samples": 7,
+      "peakFootprintBytes": 108676104,
+      "wavePassed": true,
+      "gaps": null
+    },
+    {
+      "startNs": 432113324740000,
+      "stopNs": 432185400743541,
+      "count": 180,
+      "capacityMs": 120,
+      "exitCode": 0,
+      "client": "client-2",
+      "pid": 41385,
+      "elapsedMs": 69169,
+      "cpuPercentOfCore": 13.52,
+      "samples": 7,
+      "peakFootprintBytes": 108626904,
+      "wavePassed": true,
+      "gaps": null
+    }
+  ]
+}

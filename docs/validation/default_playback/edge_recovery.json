@@ -1,0 +1,284 @@
+{
+  "socketProbe": {
+    "osError": 54,
+    "webSocketCode": 1002,
+    "reason": null,
+    "inboundTextFrameLengths": [
+      190,
+      246
+    ],
+    "audioBytes": 0
+  },
+  "threeRequests": {
+    "app": {
+      "unit": "us",
+      "ready": 3110709,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "requests": {
+        "request-1": {
+          "queued": 3535858,
+          "tap": 3497364,
+          "started": 3539227,
+          "packet": 5368913,
+          "firstWrite": 5390645,
+          "bytes": 24048,
+          "sealed": 5692541,
+          "progress": 6080914,
+          "position": 50000,
+          "ended": 9870411,
+          "duration": 4008000
+        },
+        "request-2": {
+          "queued": 5914800,
+          "tap": 5905952,
+          "started": 5915067,
+          "packet": 7930838,
+          "firstWrite": 7986232,
+          "bytes": 20736,
+          "sealed": 8126164,
+          "progress": 9976055,
+          "position": 97958,
+          "ended": 13394078,
+          "duration": 3456000
+        },
+        "request-3": {
+          "queued": 8427791,
+          "tap": 8387123,
+          "started": 9870919,
+          "reconnect": 13595729
+        }
+      },
+      "completed": [
+        "request-1",
+        "request-2"
+      ],
+      "native": {
+        "0/1": {
+          "progress": 6080141,
+          "firstPosition": 50000,
+          "position": 7464000,
+          "bufferAt3": 7464000,
+          "ended": 13393337
+        }
+      },
+      "failures": [
+        "request-3 requestSynthesisFailed TtsErrorCode.networkError WebSocket 1002"
+      ]
+    },
+    "sourceMp3Rms10msDbfs": [
+      {
+        "durationMs": 4008.0,
+        "-50": {
+          "leadMs": 170,
+          "tailMs": 578.0
+        },
+        "-40": {
+          "leadMs": 180,
+          "tailMs": 588.0
+        }
+      },
+      {
+        "durationMs": 3456.0,
+        "-50": {
+          "leadMs": 180,
+          "tailMs": 586.0
+        },
+        "-40": {
+          "leadMs": 190,
+          "tailMs": 596.0
+        }
+      }
+    ]
+  },
+  "oneRequest": {
+    "app": {
+      "unit": "us",
+      "grouped": true,
+      "ready": 2620228,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "requests": {
+        "request-1": {
+          "queued": 2856436,
+          "tap": 2829224,
+          "started": 2859101,
+          "reconnect": 6934931,
+          "packet": 8526863,
+          "firstWrite": 8559654,
+          "bytes": 52992,
+          "playing": 8802909,
+          "progress": 8904138,
+          "position": 73958,
+          "sealed": 9012332,
+          "ended": 17715027,
+          "duration": 8832000,
+          "tapToPacket": 5697639,
+          "tapToProgress": 6074914,
+          "startEstimate": 8830180
+        }
+      },
+      "completed": [
+        "request-1"
+      ],
+      "native": {
+        "0/1": {
+          "progress": 8903866,
+          "firstPosition": 73958,
+          "position": 8832000,
+          "bufferAt3": 8832000,
+          "ended": 17712335
+        }
+      },
+      "failures": []
+    },
+    "sourceMp3Rms10msDbfs": [
+      {
+        "durationMs": 8832.0,
+        "-50inner": [
+          [
+            740,
+            980,
+            240
+          ],
+          [
+            2270,
+            2510,
+            240
+          ],
+          [
+            3430,
+            4080,
+            650
+          ],
+          [
+            5550,
+            5770,
+            220
+          ],
+          [
+            6770,
+            7420,
+            650
+          ]
+        ],
+        "-50": {
+          "leadMs": 170,
+          "tailMs": 582.0
+        },
+        "-40inner": [
+          [
+            740,
+            990,
+            250
+          ],
+          [
+            2260,
+            2510,
+            250
+          ],
+          [
+            3420,
+            4090,
+            670
+          ],
+          [
+            5540,
+            5770,
+            230
+          ],
+          [
+            6760,
+            7420,
+            660
+          ]
+        ],
+        "-40": {
+          "leadMs": 180,
+          "tailMs": 592.0
+        }
+      }
+    ]
+  },
+  "twoRequests": {
+    "app": {
+      "unit": "us",
+      "grouped": false,
+      "groupTail": true,
+      "ready": 2438535,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "requests": {
+        "request-1": {
+          "queued": 2663583,
+          "tap": 2636017,
+          "started": 2666320,
+          "packet": 4497163,
+          "firstWrite": 4520163,
+          "bytes": 24048,
+          "playing": 4653144,
+          "progress": 4757180,
+          "position": 73958,
+          "sealed": 4774877,
+          "ended": 8738702,
+          "duration": 4008000
+        },
+        "request-2": {
+          "queued": 4921086,
+          "tap": 4917535,
+          "started": 4921358,
+          "reconnect": 8603340
+        }
+      },
+      "completed": [
+        "request-1"
+      ],
+      "native": {
+        "0/1": {
+          "progress": 4756951,
+          "firstPosition": 73958,
+          "position": 4008000,
+          "bufferAt3": 4008000,
+          "ended": 8733661
+        }
+      },
+      "failures": [
+        "request-2 requestSynthesisFailed TtsErrorCode.networkError WebSocket 1002"
+      ]
+    },
+    "sourceMp3Rms10msDbfs": [
+      {
+        "durationMs": 4008.0,
+        "-50inner": [
+          [
+            740,
+            980,
+            240
+          ],
+          [
+            2270,
+            2510,
+            240
+          ]
+        ],
+        "-50": {
+          "leadMs": 170,
+          "tailMs": 578.0
+        },
+        "-40inner": [
+          [
+            740,
+            990,
+            250
+          ],
+          [
+            2260,
+            2510,
+            250
+          ]
+        ],
+        "-40": {
+          "leadMs": 180,
+          "tailMs": 588.0
+        }
+      }
+    ]
+  }
+}

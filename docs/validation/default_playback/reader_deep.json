@@ -1,0 +1,33 @@
+[
+  {
+    "live": false,
+    "restore": true,
+    "codeUnits": 50338,
+    "restoreUs": 772,
+    "windowLengths": [
+      338,
+      179,
+      19,
+      16,
+      6
+    ],
+    "sealed": 5,
+    "completed": 5,
+    "offset": null,
+    "errors": []
+  },
+  {
+    "live": true,
+    "restore": true,
+    "codeUnits": 50017,
+    "restoreUs": 713,
+    "windowLengths": [
+      16,
+      6
+    ],
+    "sealed": 2,
+    "completed": 2,
+    "offset": null,
+    "errors": []
+  }
+]

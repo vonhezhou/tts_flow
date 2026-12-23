@@ -1,0 +1,101 @@
+{
+  "requests": 2000,
+  "elapsedMs": 600031,
+  "progress": 100,
+  "samples": 60,
+  "largestFootprintRise": {
+    "startSeconds": 28.0,
+    "endSeconds": 38.0,
+    "rssDeltaBytes": 1327104,
+    "footprintDeltaBytes": 1327104
+  },
+  "peakFootprintBytes": 120882184,
+  "windowSeconds": 120,
+  "windows": [
+    {
+      "startSeconds": 0,
+      "samples": 12,
+      "medianRssMiB": 182.711,
+      "medianFootprintMiB": 98.649,
+      "minFootprintMiB": 92.657,
+      "maxFootprintMiB": 103.813
+    },
+    {
+      "startSeconds": 120,
+      "samples": 12,
+      "medianRssMiB": 193.008,
+      "medianFootprintMiB": 105.267,
+      "minFootprintMiB": 101.985,
+      "maxFootprintMiB": 108.079
+    },
+    {
+      "startSeconds": 240,
+      "samples": 12,
+      "medianRssMiB": 198.0,
+      "medianFootprintMiB": 112.188,
+      "minFootprintMiB": 108.72,
+      "maxFootprintMiB": 114.282
+    },
+    {
+      "startSeconds": 360,
+      "samples": 12,
+      "medianRssMiB": 159.781,
+      "medianFootprintMiB": 114.29,
+      "minFootprintMiB": 114.267,
+      "maxFootprintMiB": 114.767
+    },
+    {
+      "startSeconds": 480,
+      "samples": 12,
+      "medianRssMiB": 156.453,
+      "medianFootprintMiB": 114.782,
+      "minFootprintMiB": 114.767,
+      "maxFootprintMiB": 115.282
+    }
+  ],
+  "vm": {
+    "samples": 100,
+    "largestFootprintRise": {
+      "fromRequest": 160,
+      "toRequest": 180,
+      "deltaBytes": {
+        "footprint": 1032192,
+        "resident": 1032192,
+        "internal": 1032192,
+        "external": 0,
+        "compressed": 0,
+        "reusable": 0,
+        "compressedLifetime": 0
+      }
+    },
+    "risesWithResidentDrop": 1,
+    "withCompressedGrowth": 1,
+    "maxUnexplainedBytes": 0,
+    "largestResidentDropDuringRise": {
+      "fromRequest": 1020,
+      "toRequest": 1040,
+      "deltaBytes": {
+        "footprint": 344064,
+        "resident": -48611328,
+        "internal": -46710784,
+        "external": -65536,
+        "compressed": 47054848,
+        "reusable": -1835008,
+        "compressedLifetime": 61030400
+      }
+    },
+    "largestRiseWithResidentDrop": {
+      "fromRequest": 1020,
+      "toRequest": 1040,
+      "deltaBytes": {
+        "footprint": 344064,
+        "resident": -48611328,
+        "internal": -46710784,
+        "external": -65536,
+        "compressed": 47054848,
+        "reusable": -1835008,
+        "compressedLifetime": 61030400
+      }
+    }
+  }
+}

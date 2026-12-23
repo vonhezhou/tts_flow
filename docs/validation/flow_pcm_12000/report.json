@@ -1,0 +1,112 @@
+{
+  "requests": 12000,
+  "elapsedMs": 3599965,
+  "progress": 600,
+  "samples": 359,
+  "largestFootprintRise": {
+    "startSeconds": 3146.0,
+    "endSeconds": 3156.0,
+    "rssDeltaBytes": -24117248,
+    "footprintDeltaBytes": 5029888
+  },
+  "peakFootprintBytes": 122405848,
+  "windowSeconds": 300,
+  "windows": [
+    {
+      "startSeconds": 0,
+      "samples": 30,
+      "medianRssMiB": 163.883,
+      "medianFootprintMiB": 103.563,
+      "minFootprintMiB": 92.423,
+      "maxFootprintMiB": 113.626
+    },
+    {
+      "startSeconds": 300,
+      "samples": 30,
+      "medianRssMiB": 173.484,
+      "medianFootprintMiB": 108.54,
+      "minFootprintMiB": 108.017,
+      "maxFootprintMiB": 116.407
+    },
+    {
+      "startSeconds": 600,
+      "samples": 29,
+      "medianRssMiB": 173.969,
+      "medianFootprintMiB": 109.095,
+      "minFootprintMiB": 108.579,
+      "maxFootprintMiB": 109.142
+    },
+    {
+      "startSeconds": 900,
+      "samples": 30,
+      "medianRssMiB": 175.203,
+      "medianFootprintMiB": 109.579,
+      "minFootprintMiB": 109.126,
+      "maxFootprintMiB": 110.157
+    },
+    {
+      "startSeconds": 1200,
+      "samples": 30,
+      "medianRssMiB": 175.531,
+      "medianFootprintMiB": 110.142,
+      "minFootprintMiB": 110.095,
+      "maxFootprintMiB": 110.157
+    },
+    {
+      "startSeconds": 1500,
+      "samples": 30,
+      "medianRssMiB": 176.016,
+      "medianFootprintMiB": 110.626,
+      "minFootprintMiB": 110.626,
+      "maxFootprintMiB": 110.688
+    },
+    {
+      "startSeconds": 1800,
+      "samples": 30,
+      "medianRssMiB": 176.062,
+      "medianFootprintMiB": 110.673,
+      "minFootprintMiB": 110.657,
+      "maxFootprintMiB": 110.688
+    },
+    {
+      "startSeconds": 2100,
+      "samples": 30,
+      "medianRssMiB": 176.047,
+      "medianFootprintMiB": 110.657,
+      "minFootprintMiB": 110.626,
+      "maxFootprintMiB": 110.688
+    },
+    {
+      "startSeconds": 2400,
+      "samples": 30,
+      "medianRssMiB": 176.531,
+      "medianFootprintMiB": 111.142,
+      "minFootprintMiB": 110.626,
+      "maxFootprintMiB": 111.173
+    },
+    {
+      "startSeconds": 2700,
+      "samples": 30,
+      "medianRssMiB": 176.562,
+      "medianFootprintMiB": 111.173,
+      "minFootprintMiB": 111.126,
+      "maxFootprintMiB": 111.204
+    },
+    {
+      "startSeconds": 3000,
+      "samples": 30,
+      "medianRssMiB": 163.93,
+      "medianFootprintMiB": 113.579,
+      "minFootprintMiB": 111.173,
+      "maxFootprintMiB": 115.985
+    },
+    {
+      "startSeconds": 3300,
+      "samples": 30,
+      "medianRssMiB": 152.484,
+      "medianFootprintMiB": 115.985,
+      "minFootprintMiB": 115.97,
+      "maxFootprintMiB": 116.735
+    }
+  ]
+}

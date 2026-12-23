@@ -1,0 +1,145 @@
+{
+  "platform": [
+    "Linux (none) 6.12.115-0-virt #1-Alpine SMP PREEMPT_DYNAMIC 2026-11-01 10:34:06 aarch64 Linux",
+    "3.22.8"
+  ],
+  "sameSink": [
+    {
+      "before": [
+        0,
+        "sequence",
+        "s16le 2ch 44100Hz"
+      ],
+      "after": [
+        0,
+        "sequence",
+        "s16le 2ch 48000Hz"
+      ],
+      "cancelWaiter": false,
+      "recoveredFrames": 3456
+    },
+    {
+      "before": [
+        0,
+        "sequence",
+        "s16le 2ch 44100Hz"
+      ],
+      "after": [
+        0,
+        "sequence",
+        "s16le 2ch 48000Hz"
+      ],
+      "cancelWaiter": true,
+      "recoveredFrames": 2304
+    }
+  ],
+  "route3": [
+    {
+      "switchDefault": false,
+      "cancelWaiter": false,
+      "rate": 48000,
+      "channels": 2,
+      "originalFrames": 4800,
+      "inputFrames": 3456,
+      "recoveredFrames": 3456
+    },
+    {
+      "switchDefault": false,
+      "cancelWaiter": true,
+      "rate": 48000,
+      "channels": 2,
+      "originalFrames": 5760,
+      "inputFrames": 2304,
+      "recoveredFrames": 2304
+    },
+    {
+      "switchDefault": true,
+      "cancelWaiter": false,
+      "rate": 48000,
+      "channels": 2,
+      "originalFrames": 6240,
+      "inputFrames": 3456,
+      "recoveredFrames": 3456
+    },
+    {
+      "switchDefault": true,
+      "cancelWaiter": true,
+      "rate": 48000,
+      "channels": 2,
+      "originalFrames": 5280,
+      "inputFrames": 2304,
+      "recoveredFrames": 2304
+    },
+    {
+      "switchDefault": true,
+      "cancelWaiter": false,
+      "rate": 48000,
+      "channels": 1,
+      "originalFrames": 6240,
+      "inputFrames": 3456,
+      "directFrames": 3456,
+      "recoveredFrames": 3456
+    },
+    {
+      "switchDefault": true,
+      "cancelWaiter": true,
+      "rate": 48000,
+      "channels": 1,
+      "originalFrames": 6240,
+      "inputFrames": 2304,
+      "directFrames": 2304,
+      "recoveredFrames": 2304
+    },
+    {
+      "switchDefault": true,
+      "cancelWaiter": false,
+      "rate": 44100,
+      "channels": 2,
+      "originalFrames": 5760,
+      "inputFrames": 3456,
+      "recoveredFrames": 3176,
+      "offlineFrames": 3176,
+      "directFrames": 3165,
+      "extraActiveFrames": 20,
+      "extraPeak": 1203
+    },
+    {
+      "switchDefault": true,
+      "cancelWaiter": true,
+      "rate": 44100,
+      "channels": 2,
+      "originalFrames": 5280,
+      "inputFrames": 2304,
+      "recoveredFrames": 2117,
+      "offlineFrames": 2117,
+      "directFrames": 2106,
+      "extraActiveFrames": 21,
+      "extraPeak": 1261
+    },
+    {
+      "switchDefault": true,
+      "cancelWaiter": false,
+      "rate": 44100,
+      "channels": 1,
+      "originalFrames": 5760,
+      "inputFrames": 3456,
+      "directFrames": 3165,
+      "recoveredFrames": 3165,
+      "extraActiveFrames": 20,
+      "extraPeak": 605
+    },
+    {
+      "switchDefault": true,
+      "cancelWaiter": true,
+      "rate": 44100,
+      "channels": 1,
+      "originalFrames": 4800,
+      "inputFrames": 2304,
+      "directFrames": 2106,
+      "recoveredFrames": 2106,
+      "extraActiveFrames": 21,
+      "extraPeak": 634
+    }
+  ],
+  "exitCode": 0
+}

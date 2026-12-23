@@ -1,0 +1,143 @@
+{
+  "commonMs": 46447,
+  "clients": [
+    {
+      "startNs": 431999681222541,
+      "stopNs": 432072435595666,
+      "count": 180,
+      "capacityMs": 40,
+      "exitCode": 1,
+      "client": "client-0",
+      "pid": 41085,
+      "elapsedMs": 69847,
+      "cpuPercentOfCore": 12.47,
+      "samples": 7,
+      "peakFootprintBytes": 107119600,
+      "wavePassed": false,
+      "gaps": {
+        "count": 68,
+        "frames": 32244,
+        "longest": [
+          1537224,
+          1297
+        ],
+        "first": [
+          [
+            73730,
+            835
+          ],
+          [
+            188160,
+            480
+          ],
+          [
+            369600,
+            480
+          ],
+          [
+            418944,
+            480
+          ]
+        ],
+        "byCodec": [
+          7218,
+          14492,
+          10534
+        ],
+        "nearBoundary": 15
+      }
+    },
+    {
+      "startNs": 432009964066333,
+      "stopNs": 432082583278875,
+      "count": 180,
+      "capacityMs": 40,
+      "exitCode": 1,
+      "client": "client-1",
+      "pid": 41118,
+      "elapsedMs": 69821,
+      "cpuPercentOfCore": 12.58,
+      "samples": 7,
+      "peakFootprintBytes": 109773808,
+      "wavePassed": false,
+      "gaps": {
+        "count": 70,
+        "frames": 31089,
+        "longest": [
+          1003008,
+          960
+        ],
+        "first": [
+          [
+            130944,
+            372
+          ],
+          [
+            221324,
+            402
+          ],
+          [
+            240576,
+            356
+          ],
+          [
+            258048,
+            338
+          ]
+        ],
+        "byCodec": [
+          10686,
+          10486,
+          9917
+        ],
+        "nearBoundary": 15
+      }
+    },
+    {
+      "startNs": 432020245296250,
+      "stopNs": 432093071688375,
+      "count": 180,
+      "capacityMs": 40,
+      "exitCode": 1,
+      "client": "client-2",
+      "pid": 41158,
+      "elapsedMs": 69991,
+      "cpuPercentOfCore": 13.6,
+      "samples": 7,
+      "peakFootprintBytes": 108659696,
+      "wavePassed": false,
+      "gaps": {
+        "count": 85,
+        "frames": 39835,
+        "longest": [
+          1861632,
+          1029
+        ],
+        "first": [
+          [
+            21312,
+            430
+          ],
+          [
+            78528,
+            450
+          ],
+          [
+            187200,
+            792
+          ],
+          [
+            241536,
+            816
+          ]
+        ],
+        "byCodec": [
+          14389,
+          16419,
+          9027
+        ],
+        "nearBoundary": 20
+      }
+    }
+  ]
+}

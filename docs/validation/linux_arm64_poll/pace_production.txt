@@ -1,0 +1,26 @@
+Linux (none) 6.12.115-0-virt #1-Alpine SMP PREEMPT_DYNAMIC 2026-11-01 10:34:06 aarch64 Linux
+3.22.8
+3
+00:00 +0: withdrawal checks the route even before paused PCM reaches the driver
+00:00 +1: unsealed output times out only while the driver owns PCM
+00:00 +2: freeze uses whole stereo frames without freeing driver-owned bytes
+00:00 +3: rejects route loss while opening (watch=true)
+00:00 +4: rejects route loss while opening (watch=false)
+00:00 +5: failed unwatch closes the output and releases a blocked write
+00:00 +6: pending raw PCM completes a split frame before deciding to rebuffer
+00:00 +7: worker refills a pending decoded block before classifying starvation
+00:00 +8: decoded writes share scheduled capacity and resume at exact byte offset
+00:00 +9: decoder window copies reused FFI blocks and rejects evicted audio
+00:00 +10: PCM boundaries submit short tails with no padding or device drain
+00:00 +11: keep a partial successor together while the previous audio drains
+00:00 +12: three queued markers cap admission until actual consumption
+00:00 +13: poll short triples until progress stalls and release only consumed PCM
+00:00 +14: only device-submitted successors allow slower triple polling
+00:00 +15: poll near a short queued successor without releasing it early
+00:00 +16: raw PCM retains its device cadence and polls promptly near EOF
+00:00 +17: a blocked decoder can refill returned frames in the same pump
+00:00 +18: partial returns coalesce only while the device has ample audio
+00:00 +19: All tests passed!
+MODE=SOAK3
+{"minOverlapMs": 57446, "clients": [{"exitCode": 0, "startNs": 4062232335, "stopNs": 61906163946, "userUs": 7081492, "systemUs": 2043648, "seams": 2399, "gapsAfter": {}, "elapsedMs": 57647, "maxRssBytes": 193654784}, {"exitCode": 0, "startNs": 4062251210, "stopNs": 61907554071, "userUs": 7095953, "systemUs": 2015471, "seams": 2399, "gapsAfter": {}, "elapsedMs": 57645, "maxRssBytes": 194478080}]}
+EXIT=0

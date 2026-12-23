@@ -1,0 +1,243 @@
+{
+  "exitCode": 1,
+  "runs": [
+    {
+      "condition": "MODE=SIX",
+      "commonMs": 68944,
+      "clients": [
+        {
+          "count": 180,
+          "capacityMs": 15,
+          "startNs": 4056720918,
+          "stopNs": 73426159784,
+          "cpuUs": 18393350,
+          "pid": 501,
+          "elapsedMs": 69163,
+          "peakProgressRssBytes": 189530112,
+          "wave": {
+            "start": 10680,
+            "frames": 3317760,
+            "covered": 3329872,
+            "different": [
+              3295522,
+              3295522
+            ],
+            "maxError": [
+              9482,
+              9482
+            ],
+            "first": {
+              "frame": 18360,
+              "channel": 0,
+              "expected": -476,
+              "actual": 0
+            },
+            "passed": false
+          },
+          "gapCount": 2,
+          "gapFrames": 177,
+          "nearBoundary": 2,
+          "longest": [
+            18360,
+            120
+          ],
+          "firstGaps": [
+            [
+              18360,
+              120
+            ],
+            [
+              18434,
+              57
+            ]
+          ]
+        },
+        {
+          "count": 180,
+          "capacityMs": 15,
+          "startNs": 4056718460,
+          "stopNs": 73432457951,
+          "cpuUs": 18383519,
+          "pid": 502,
+          "elapsedMs": 69160,
+          "peakProgressRssBytes": 192401408,
+          "wave": {
+            "start": 10560,
+            "frames": 3317760,
+            "covered": 3329754,
+            "different": [
+              3288180,
+              3288180
+            ],
+            "maxError": [
+              9407,
+              9407
+            ],
+            "first": {
+              "frame": 18438,
+              "channel": 0,
+              "expected": 4,
+              "actual": 0
+            },
+            "passed": false
+          },
+          "gapCount": 1,
+          "gapFrames": 50,
+          "nearBoundary": 1,
+          "longest": [
+            18434,
+            50
+          ],
+          "firstGaps": [
+            [
+              18434,
+              50
+            ]
+          ]
+        },
+        {
+          "count": 180,
+          "capacityMs": 15,
+          "startNs": 4061653085,
+          "stopNs": 73432872826,
+          "cpuUs": 18071594,
+          "pid": 512,
+          "elapsedMs": 69171,
+          "peakProgressRssBytes": 193089536,
+          "wave": {
+            "start": 10560,
+            "frames": 3317760,
+            "covered": 3329690,
+            "different": [
+              0,
+              0
+            ],
+            "maxError": [
+              1,
+              1
+            ],
+            "first": null,
+            "passed": true
+          }
+        }
+      ]
+    },
+    {
+      "condition": "MODE=BASE",
+      "commonMs": 68958,
+      "clients": [
+        {
+          "count": 180,
+          "capacityMs": 15,
+          "startNs": 74085068910,
+          "stopNs": 143438598901,
+          "cpuUs": 15293380,
+          "pid": 775,
+          "elapsedMs": 69159,
+          "peakProgressRssBytes": 188833792,
+          "wave": {
+            "start": 10560,
+            "frames": 3317760,
+            "covered": 3329887,
+            "different": [
+              2938438,
+              2938438
+            ],
+            "maxError": [
+              9434,
+              9434
+            ],
+            "first": {
+              "frame": 369180,
+              "channel": 0,
+              "expected": -1588,
+              "actual": 0
+            },
+            "passed": false
+          },
+          "gapCount": 1,
+          "gapFrames": 39,
+          "nearBoundary": 0,
+          "longest": [
+            369180,
+            39
+          ],
+          "firstGaps": [
+            [
+              369180,
+              39
+            ]
+          ]
+        },
+        {
+          "count": 180,
+          "capacityMs": 15,
+          "startNs": 74093425535,
+          "stopNs": 143425366401,
+          "cpuUs": 15372815,
+          "pid": 786,
+          "elapsedMs": 69145,
+          "peakProgressRssBytes": 187637760,
+          "wave": {
+            "start": 8640,
+            "frames": 3317760,
+            "covered": 3329880,
+            "different": [
+              0,
+              0
+            ],
+            "maxError": [
+              1,
+              1
+            ],
+            "first": null,
+            "passed": true
+          }
+        },
+        {
+          "count": 180,
+          "capacityMs": 15,
+          "startNs": 74091661285,
+          "stopNs": 143436091651,
+          "cpuUs": 15344868,
+          "pid": 781,
+          "elapsedMs": 69162,
+          "peakProgressRssBytes": 188297216,
+          "wave": {
+            "start": 9600,
+            "frames": 3317760,
+            "covered": 3329776,
+            "different": [
+              2938148,
+              2938148
+            ],
+            "maxError": [
+              9729,
+              9729
+            ],
+            "first": {
+              "frame": 369180,
+              "channel": 0,
+              "expected": -1588,
+              "actual": 0
+            },
+            "passed": false
+          },
+          "gapCount": 1,
+          "gapFrames": 16,
+          "nearBoundary": 0,
+          "longest": [
+            369180,
+            16
+          ],
+          "firstGaps": [
+            [
+              369180,
+              16
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

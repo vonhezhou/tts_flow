@@ -1,0 +1,24 @@
+{
+  "monitorFrames": 1920,
+  "empty": {
+    "4800": 1798002700346677,
+    "9600": 1798002700487315
+  },
+  "stats": {
+    "packets": 2,
+    "drained": 1,
+    "totalDryUs": 42036,
+    "longestDryUs": 42036,
+    "dryOverMs": 1
+  },
+  "mixer": {
+    "4800": {
+      "lastTakeUs": 1798002700333413,
+      "firstMissUs": 1798002700346703,
+      "requestedFrames": 1920,
+      "misses": 4,
+      "resumeUs": 1798002700383604,
+      "sinkFrames": 1920
+    }
+  }
+}
