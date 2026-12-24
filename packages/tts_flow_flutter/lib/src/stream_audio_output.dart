@@ -4,6 +4,11 @@ import 'dart:typed_data';
 import 'package:stream_audio/stream_audio.dart';
 import 'package:tts_flow_dart/tts_flow_dart.dart';
 
+// v0.1.0 没有余量查询。新版本同名实例方法优先，旧版保留双段准入。
+extension on AudioSequence {
+  bool canPrefetchPcm(PcmInput input) => false;
+}
+
 typedef _Playback = ({
   AudioSequence player,
   SequenceStream stream,
@@ -13,6 +18,7 @@ typedef _Playback = ({
 /// 有序播放独立音频流，输入封口与设备播放终态分别上报。
 final class StreamAudioOutput
     implements
+        TtsPcmPrefetchOutput,
         PlaybackSessionStop,
         PlaybackTimelineReporter,
         PendingPlaybackResume {
@@ -20,26 +26,46 @@ final class StreamAudioOutput
   new({
     this.outputId = 'stream-audio',
     AudioBufferLimits? buffers,
-    this.prefetchThirdPcm = false,
+    bool? prefetchThirdPcm,
     this.prefetchDecoderAfterPcm = false,
-  }) : _buffers = buffers ?? AudioBufferLimits();
+  }) : _thirdPcm = prefetchThirdPcm,
+       _buffers = buffers ?? AudioBufferLimits();
 
   @override
   final String outputId;
 
-  /// 在支持三个边界的后端允许第三段同格式裸 PCM 提前写入。
+  @override
+  bool canPrefetchPcm(TtsAudioSpec next) {
+    final pcm = next.pcm;
+    return pcm != null &&
+        acceptsSpec(next) &&
+        _input == null &&
+        _disposal == null &&
+        (_player?.canPrefetchPcm(
+              PcmInput(sampleRate: pcm.sampleRateHz, channels: pcm.channels),
+            ) ??
+            false);
+  }
+
+  /// 显式选择固定三段预取。未指定时由播放器根据短 PCM 余量决定。
   /// 仅改变播放准入，合成提前量由 TtsFlowConfig 单独决定。
-  final bool prefetchThirdPcm;
+  bool get prefetchThirdPcm => _thirdPcm == true;
+  final bool? _thirdPcm;
 
   /// 在支持三个边界的输出上，允许两段已封口的裸 PCM 后提前解码一条请求。
   /// 只有首块格式匹配才共享输出。此选项不改变合成准入策略。
   final bool prefetchDecoderAfterPcm;
   final AudioBufferLimits _buffers;
-  Future<AudioSequence> _createSequence() => AudioSequence.create(
-    buffers: _buffers,
-    prefetchThirdPcm: prefetchThirdPcm,
-    prefetchDecoderAfterPcm: prefetchDecoderAfterPcm,
-  );
+  Future<AudioSequence> _createSequence() => _thirdPcm == null
+      ? AudioSequence.create(
+          buffers: _buffers,
+          prefetchDecoderAfterPcm: prefetchDecoderAfterPcm,
+        )
+      : AudioSequence.create(
+          buffers: _buffers,
+          prefetchThirdPcm: prefetchThirdPcm,
+          prefetchDecoderAfterPcm: prefetchDecoderAfterPcm,
+        );
   AudioSequence? _player;
   Future<void>? _initializing;
   Future<void>? _disposal;

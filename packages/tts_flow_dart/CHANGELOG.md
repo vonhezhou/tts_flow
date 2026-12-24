@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Use adaptive admission for short PCM on compatible outputs. Fixed backlog policies keep their configured limits.
+- Negotiate the actual sample rate, channel count, bit depth and encoding of fixed PCM sources.
+
 ## 0.3.1
 
 - Align Git package versions for external provider and Flutter consumers. No core API changes.

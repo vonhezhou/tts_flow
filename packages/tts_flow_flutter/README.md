@@ -63,7 +63,9 @@ final completed = await played;
 
 默认起播水位 60 ms、恢复水位 120 ms、解码容量 500 ms。写入容量包含已提交但尚未播放的 PCM。独立 MP3、ADTS 和 Ogg Opus 请求可共享兼容的 PCM 输出。文件内的网络分块继续按顺序写入同一个请求。
 
-短句使用同格式裸 PCM 时，可以显式允许第三段提前写入。下例同时放宽合成准入和输出准入，两个开关默认都保留两段上限。提前发起的合成在用户取消时可能已经消耗额度。
+使用支持余量查询的 stream_audio 时，`StreamAudioOutput()` 与默认 TtsFlowConfig 自动为短 PCM 预取。同一输出的当前段剩余不足 60 ms、后续已封口内容也不足 60 ms 时，按设备上限逐条增加，最多六段。普通长句、压缩流和缺少查询能力的 v0.1.0 仍按两段合成。当前 Git 依赖锁定 v0.1.0，需要配套新版源码才能启用自适应。提前合成可能消耗网络额度，固定两条可设置 `TtsBoundedPlaybackBacklogPolicy(maxOutstandingPlaybackRequests: 2)`。
+
+下例固定三段。显式传入 `prefetchThirdPcm: false` 保留旧双段模式。
 
 ```dart
 final flow = TtsFlow(

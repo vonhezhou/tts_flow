@@ -19,9 +19,12 @@ request starts writing only after the previous write finishes or is canceled.
 Physical speaker playback may still be observable after a write finishes, but
 this does not imply concurrent mixing or concurrent output writes.
 
-By default, two playback requests may be outstanding: after A's output write finishes, B can begin
-synthesis while A is still physically playing. For a queued playback backend,
-limit the amount of synthesized-but-not-yet-terminal audio with:
+The default `TtsAdaptivePlaybackBacklogPolicy` lets B begin synthesis while A
+plays. For short PCM, the same output may implement `TtsPcmPrefetchOutput`
+to admit one more compatible request at a time, up to six including A.
+The hint is checked at queue admission. An output change, unknown PCM
+descriptor or missing hint keeps the two-request limit. To pin a fixed limit
+(for example, to control billable synthesis), use the following configuration.
 
 ```dart
 const TtsFlowConfig(

@@ -34,6 +34,27 @@ void main() {
   group('M3 format negotiator', () {
     const negotiator = TtsFormatNegotiator();
 
+    test(
+      'fixed PCM sources preserve mono when the output also supports stereo',
+      () {
+        for (final provider in <FileContentProvider>[
+          RawBytesContentProvider(bytes: Uint8List(4), audioSpec: _pcmSpec),
+          WavFileContentProvider.fromPcm('unused.pcm', _pcmDescriptor),
+        ]) {
+          final spec = negotiator.negotiateSpec(
+            engineCapabilities: provider.supportedCapabilities,
+            outputCapabilities: {
+              PcmCapability(channels: {1, 2}, bitsPerSample: {16, 24}),
+            },
+            preferredOrder: const [TtsAudioFormat.pcm],
+            preferredSampleRateHz: 48000,
+            requestKey: 'mono',
+          );
+          expect(spec.requirePcm, _pcmDescriptor);
+        }
+      },
+    );
+
     test('negotiates PCM descriptor honoring preferred sample rate', () {
       final resolved = negotiator.negotiateSpec(
         engineCapabilities: {

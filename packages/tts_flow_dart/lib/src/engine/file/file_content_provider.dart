@@ -3,10 +3,10 @@ import 'dart:typed_data';
 import 'package:tts_flow_dart/src/core/audio_capability.dart';
 import 'package:tts_flow_dart/src/core/audio_spec.dart';
 
-/// Converts a TtsAudioFormat to the appropriate AudioCapability subclass.
-AudioCapability _formatToCapability(TtsAudioFormat format) {
-  return switch (format) {
-    TtsAudioFormat.pcm => PcmCapability(),
+AudioCapability _capability(TtsAudioSpec spec) {
+  final pcm = spec.pcm;
+  return switch (spec.format) {
+    TtsAudioFormat.pcm => pcm == null ? PcmCapability() : PcmCapability.fixed(pcm),
     TtsAudioFormat.mp3 => const Mp3Capability(),
     TtsAudioFormat.opus => const OpusCapability(),
     TtsAudioFormat.aac => const AacCapability(),
@@ -38,7 +38,7 @@ final class RawBytesContentProvider implements FileContentProvider {
         _supportedCapabilities = Set.unmodifiable(
           supportedCapabilities ??
               <AudioCapability>{
-                _formatToCapability(audioSpec.format),
+                _capability(audioSpec),
               },
         );
 

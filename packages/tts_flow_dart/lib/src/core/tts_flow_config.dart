@@ -12,9 +12,7 @@ final class TtsFlowConfig {
     ],
     this.openPcmPlaybackEarly = false,
     this.queueFailurePolicy = TtsQueueFailurePolicy.failFast,
-    this.synthesisAdmissionPolicy = const TtsBoundedPlaybackBacklogPolicy(
-      maxOutstandingPlaybackRequests: 2,
-    ),
+    this.synthesisAdmissionPolicy = const TtsAdaptivePlaybackBacklogPolicy(),
     this.activeSynthesisShutdownTimeout = const Duration(seconds: 5),
   });
 
@@ -29,9 +27,9 @@ final class TtsFlowConfig {
 
   /// Determines how far synthesis may run ahead of physical playback.
   ///
-  /// The default allows one request of lookahead: when one request's output
-  /// write ends, the next queued request may begin even if prior audio is
-  /// still playing.
+  /// The default allows two outstanding requests, or up to six for compatible
+  /// short PCM when the output reports room. Use [TtsBoundedPlaybackBacklogPolicy]
+  /// for a fixed limit.
   final TtsSynthesisAdmissionPolicy synthesisAdmissionPolicy;
 
   /// Maximum time [TtsFlow.dispose] waits for an active engine stream to

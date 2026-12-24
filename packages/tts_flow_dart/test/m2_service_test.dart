@@ -98,6 +98,69 @@ void main() {
       },
     );
 
+    for (final fixed in [false, true]) {
+      test('PCM hint respects the synthesis cap, fixed=$fixed', () async {
+        final output = _ShortPcmSpeaker();
+        final service = TtsFlow(
+          engine: SineTtsEngine(
+            engineId: 'short',
+            supportsStreaming: true,
+            chunkCount: 1,
+          ),
+          defaultOutput: output,
+          config: fixed
+              ? const TtsFlowConfig(
+                  synthesisAdmissionPolicy: TtsBoundedPlaybackBacklogPolicy(
+                    maxOutstandingPlaybackRequests: 2,
+                  ),
+                )
+              : const TtsFlowConfig(),
+        );
+        addTearDown(service.dispose);
+        await service.init();
+        final items = List.generate(7, (i) => service.speak('chunk $i'));
+        final limit = fixed ? 2 : 6;
+        await items[limit - 1].synthesisResult;
+        await Future<void>.delayed(Duration.zero);
+        expect(
+          output.startedRequestKeys,
+          items.take(limit).map((item) => item.requestKey),
+        );
+        await service.pauseSession();
+        output.completePlayback(items.first.requestKey);
+        await Future<void>.delayed(Duration.zero);
+        expect(output.startedRequestKeys, hasLength(limit));
+        await service.resumeSession();
+        await items[limit].synthesisResult;
+        expect(output.startedRequestKeys.last, items[limit].requestKey);
+        await service.stopSession();
+        expect(items.any((item) => item.hasActivePlayback), isFalse);
+      });
+    }
+
+    test('additional lookahead cannot use another output’s capacity', () async {
+      final a = _ShortPcmSpeaker();
+      final b = _ShortPcmSpeaker();
+      final service = TtsFlow(
+        engine: SineTtsEngine(
+          engineId: 'short',
+          supportsStreaming: true,
+          chunkCount: 1,
+        ),
+        defaultOutput: a,
+      );
+      addTearDown(service.dispose);
+      await service.init();
+      final first = service.speak('one');
+      await service.speak('two').synthesisResult;
+      final next = service.speak('other', output: b);
+      await Future<void>.delayed(Duration.zero);
+      expect(b.startedRequestKeys, isEmpty);
+      a.completePlayback(first.requestKey);
+      await next.synthesisResult;
+      expect(b.startedRequestKeys, [next.requestKey]);
+    });
+
     test(
       'bounded playback backlog keeps one request synthesized ahead of playback',
       () async {
@@ -2592,6 +2655,13 @@ final class _PlaybackControllableTestOutput
     await _completed.close();
     await _failed.close();
   }
+}
+
+final class _ShortPcmSpeaker extends _PlaybackControllableTestOutput
+    implements TtsPcmPrefetchOutput {
+  _ShortPcmSpeaker() : super(outputId: 'pcm');
+  @override
+  bool canPrefetchPcm(TtsAudioSpec next) => next.pcm != null;
 }
 
 final class _OpeningSpeaker extends _PlaybackControllableTestOutput

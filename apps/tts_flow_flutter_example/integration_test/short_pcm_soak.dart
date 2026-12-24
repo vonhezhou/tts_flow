@@ -57,15 +57,39 @@ void main() {
       final sealed = <String>{};
       final depths = [0, 0, 0, 0];
       var completed = 0;
-      var buffering = 0;
+      final buffering = {'startup': 0, 'boundary': 0, 'rebuffer': 0};
+      final playing = <String>{};
+      String? firstKey;
+      var started = false;
       final states = output.playbackStates.listen((event) {
-        if (event.snapshot.state.name != 'buffering') return;
-        buffering++;
+        final snapshot = event.snapshot;
+        if (snapshot.state.name == 'playing' ||
+            snapshot.state.name == 'draining') {
+          started = true;
+          playing.add(event.requestKey);
+        }
+        if (snapshot.state.name != 'buffering') return;
+        final startup =
+            !started &&
+            completed == 0 &&
+            event.requestKey == firstKey &&
+            snapshot.position == Duration.zero;
+        final String phase;
+        if (startup) {
+          phase = 'startup';
+        } else if (playing.contains(event.requestKey) ||
+            snapshot.position > Duration.zero) {
+          phase = 'rebuffer';
+        } else {
+          phase = 'boundary';
+        }
+        buffering[phase] = buffering[phase]! + 1;
         if (nodeClock) {
           final index = expected.indexOf(event.requestKey);
           final data = jsonEncode({
             'slots': slots,
             'completed': completed,
+            'phase': phase,
             'request': index < 0 ? null : completed + index + 1,
             'positionUs': event.snapshot.position.inMicroseconds,
           });
@@ -76,6 +100,7 @@ void main() {
       addTearDown(states.cancel);
       final ends = output.playbackCompletedEvents.listen((event) {
         expect(event.requestKey, expected.removeAt(0));
+        playing.remove(event.requestKey);
         sealed.remove(event.requestKey);
         completed++;
       });
@@ -83,6 +108,7 @@ void main() {
       final clock = Stopwatch()..start();
       Future<void> submit() async {
         final item = flow.speak('short');
+        firstKey ??= item.requestKey;
         expected.add(item.requestKey);
         final end = item.events.last;
         expect(await item.synthesisResult, isA<TtsSynthesisCompletedResult>());
@@ -107,7 +133,8 @@ void main() {
             'completed': completed,
             'elapsedMs': clock.elapsedMilliseconds,
             'depths': depths,
-            'bufferingSnapshots': buffering,
+            'bufferingSnapshots': buffering.values.reduce((a, b) => a + b),
+            'bufferingByPhase': buffering,
             'rssBytes': ProcessInfo.currentRss,
           });
           // ignore: avoid_print

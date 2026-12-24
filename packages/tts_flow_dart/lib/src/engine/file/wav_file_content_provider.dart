@@ -34,7 +34,7 @@ final class WavFileContentProvider implements FileContentProvider {
 
   @override
   Set<AudioCapability> get supportedCapabilities => {
-        PcmCapability(),
+        PcmCapability.fixed(_pcmDescriptor),
       };
 
   @override

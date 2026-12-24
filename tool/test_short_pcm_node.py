@@ -1,3 +1,4 @@
+import json
 import unittest
 
 from check_short_pcm_node import check, correlate_render, delayed_write, slot_timing, timer_activity
@@ -9,6 +10,33 @@ class ShortNodeTest(unittest.TestCase):
                 'PCM_TIMING buffering 12000 3 5 1 2',
                 'PCM_RESUME 3 0', 'PCM_TAP full 1',
                 f'PCM_NODE 0 {host} 576 0:0:576']
+
+    def test_buffering_and_node_continuity_are_independent(self):
+        def trace(phase, *, request=1):
+            phases = dict(startup=0, boundary=0, rebuffer=0)
+            rows = []
+            if phase:
+                phases[phase] += 1
+                rows.append('FLOW_BUFFER ' + json.dumps(dict(
+                    slots=2, request=request, completed=0, positionUs=0, phase=phase)))
+            rows.append('FLOW_SHORT ' + json.dumps(dict(
+                slots=2, ms=12, completed=1, depths=[0, 1, 0, 0],
+                bufferingSnapshots=len(rows), bufferingByPhase=phases)))
+            return rows + self.group(1000)
+
+        for phase in [None, 'startup', 'boundary', 'rebuffer']:
+            result = check(trace(phase), 2)
+            self.assertTrue(result['continuous'])
+            self.assertEqual(result['playbackBuffering'], int(phase in ('boundary', 'rebuffer')))
+        with self.assertRaisesRegex(ValueError, 'Invalid buffering phase'):
+            check(trace('startup', request=2), 2)
+        lines = trace('startup')
+        lines[0] = lines[0].replace('startup', 'boundary')
+        with self.assertRaisesRegex(ValueError, 'Incomplete buffering phases'):
+            check(lines, 2)
+        lines = trace(None)
+        lines[-1] = 'PCM_NODE 0 1000 577 0:0:288 289:288:288'
+        self.assertFalse(check(lines, 2)['continuous'])
 
     def test_reopen_is_not_continuous_even_if_both_taps_match(self):
         lines = ['FLOW_BUFFER {"slots":2}',

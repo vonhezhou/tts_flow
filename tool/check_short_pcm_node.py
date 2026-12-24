@@ -210,13 +210,26 @@ def correlate_render(lines, length, changes, *, request_frames):
 def check(lines, slots, *, pause_mode=3):
     samples = [json.loads(s.split('FLOW_SHORT ')[1]) for s in lines if 'FLOW_SHORT ' in s]
     events = [json.loads(s.split('FLOW_BUFFER ')[1]) for s in lines if 'FLOW_BUFFER ' in s]
-    if not samples or not events:
+    if not samples:
         raise ValueError('Missing request samples')
     last = samples[-1]
     if (any(row['slots'] != slots for row in events + samples)
             or last['bufferingSnapshots'] != len(events)
             or sum(last['depths']) != last['completed']):
         raise ValueError('Incomplete request trace')
+    # 旧记录没有阶段字段，保留逐帧结论，不推断其起播或交接状态。
+    phases = last.get('bufferingByPhase')
+    if phases is not None or any('phase' in event for event in events):
+        counts = dict(startup=0, boundary=0, rebuffer=0)
+        for event in events:
+            phase = event.get('phase')
+            if phase not in counts or (phase == 'startup' and (
+                    event.get('request') != 1 or event.get('completed') != 0
+                    or event.get('positionUs') != 0)):
+                raise ValueError('Invalid buffering phase')
+            counts[phase] += 1
+        if phases != counts:
+            raise ValueError('Incomplete buffering phases')
     duration = last['ms'] * 1000
     generations = []
     starts = [i for i, s in enumerate(lines) if s.startswith('PCM_TIMING buffering 0 ')]
@@ -247,6 +260,8 @@ def check(lines, slots, *, pause_mode=3):
         raise ValueError('Missing PCM generations')
     spans = [g['contentSpanUs'] for g in generations]
     return dict(slots=slots, events=events, generations=generations,
+                bufferingByPhase=phases,
+                playbackBuffering=None if phases is None else phases['boundary'] + phases['rebuffer'],
                 restartIntervalsUs=[b[0]-a[1] for a, b in zip(spans, spans[1:])],
                 continuous=len(generations) == 1 and generations[0]['continuous'])
 
@@ -289,4 +304,4 @@ if __name__ == '__main__':
             if actual != expected or args.queue_stride > total:
                 parser.error('Unexpected delayed queue boundaries')
     print(json.dumps(reports, indent=2))
-    sys.exit(0 if all(r['continuous'] for r in reports) else 1)
+    sys.exit(0 if all(r['continuous'] and not r['playbackBuffering'] for r in reports) else 1)

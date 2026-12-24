@@ -63,6 +63,32 @@ mixin TtsUtteranceQueueMixin on TtsFlowEventBus {
   int get outstandingPlaybackRequestCount;
 
   @protected
+  bool ownsAllPlayback(TtsOutput output);
+
+  bool _canPrefetchPcm() {
+    if (config.synthesisAdmissionPolicy is! TtsAdaptivePlaybackBacklogPolicy ||
+        outstandingPlaybackRequestCount < 2 ||
+        outstandingPlaybackRequestCount >= 6) {
+      return false;
+    }
+    final request = scheduler.first.request;
+    final output = request.output ?? defaultOutput;
+    if (output == null ||
+        output is! TtsPcmPrefetchOutput ||
+        !ownsAllPlayback(output)) {
+      return false;
+    }
+    // 只探测已初始化的同一输出。协商失败由正常出队路径按请求上报。
+    try {
+      final spec = resolveAudioSpec(request, output);
+      return spec.pcm != null &&
+          (output as TtsPcmPrefetchOutput).canPrefetchPcm(spec);
+    } on TtsError {
+      return false;
+    }
+  }
+
+  @protected
   void releaseRequestIdentity(String requestKey);
 
   @protected
@@ -102,6 +128,7 @@ mixin TtsUtteranceQueueMixin on TtsFlowEventBus {
 
         final admissionSnapshot = TtsSynthesisAdmissionSnapshot(
           pendingRequestCount: scheduler.length,
+          canPrefetchPcm: _canPrefetchPcm(),
           outstandingPlaybackRequestCount: outstandingPlaybackRequestCount,
         );
         if (!config.synthesisAdmissionPolicy.allowsNextSynthesis(

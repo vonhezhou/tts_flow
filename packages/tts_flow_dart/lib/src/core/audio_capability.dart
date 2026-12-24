@@ -88,6 +88,15 @@ final class PcmCapability extends AudioCapability {
     }
   }
 
+  /// Exact wire format of an existing PCM source that cannot resample.
+  PcmCapability.fixed(PcmDescriptor pcm)
+    : this(
+        sampleRatesHz: {pcm.sampleRateHz},
+        bitsPerSample: {pcm.bitsPerSample},
+        channels: {pcm.channels},
+        encodings: {pcm.encoding},
+      );
+
   PcmCapability.wav() : this(encodings: Set.from(PcmEncoding.values));
 
   final int minSampleRateHz;

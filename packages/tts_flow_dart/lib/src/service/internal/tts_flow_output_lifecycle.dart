@@ -87,6 +87,11 @@ mixin TtsFlowOutputLifecycle on TtsUtteranceQueueMixin {
 
   @override
   @protected
+  bool ownsAllPlayback(TtsOutput output) =>
+      _playbackOutputs.values.every((active) => identical(active, output));
+
+  @override
+  @protected
   void releaseRequestIdentity(String requestKey) {
     _utteranceIdsByRequestKey.remove(requestKey);
     final controller = _requestEventControllers.remove(requestKey);

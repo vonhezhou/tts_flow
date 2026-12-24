@@ -3,6 +3,7 @@ import 'dart:collection';
 final class QueueScheduler<T> {
   final Queue<T> _queue = Queue<T>();
 
+  T get first => _queue.first;
   int get length => _queue.length;
   bool get isEmpty => _queue.isEmpty;
 

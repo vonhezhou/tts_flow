@@ -1,3 +1,22 @@
+import 'package:tts_flow_dart/src/core/audio_spec.dart';
+
+/// Optional output hint. Only sealed, compatible short PCM may ask for more.
+abstract interface class TtsPcmPrefetchOutput {
+  /// Returns a synchronous hint for [next] without reserving a playback slot.
+  bool canPrefetchPcm(TtsAudioSpec next);
+}
+
+/// Keeps one request ahead unless the current output has room for short PCM.
+final class TtsAdaptivePlaybackBacklogPolicy
+    implements TtsSynthesisAdmissionPolicy {
+  const TtsAdaptivePlaybackBacklogPolicy();
+
+  @override
+  bool allowsNextSynthesis(TtsSynthesisAdmissionSnapshot snapshot) =>
+      snapshot.outstandingPlaybackRequestCount < 2 ||
+      (snapshot.outstandingPlaybackRequestCount < 6 && snapshot.canPrefetchPcm);
+}
+
 /// Decides whether a flow may begin its next queued synthesis request.
 ///
 /// The policy governs synthesis look-ahead only. It does not create a
@@ -12,8 +31,12 @@ abstract interface class TtsSynthesisAdmissionPolicy {
 final class TtsSynthesisAdmissionSnapshot {
   const TtsSynthesisAdmissionSnapshot({
     required this.pendingRequestCount,
+    this.canPrefetchPcm = false,
     required this.outstandingPlaybackRequestCount,
   });
+
+  /// The same playback output can take one more short PCM request.
+  final bool canPrefetchPcm;
 
   /// Number of text requests still waiting to begin synthesis.
   final int pendingRequestCount;

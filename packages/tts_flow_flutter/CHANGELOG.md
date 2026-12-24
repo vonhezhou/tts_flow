@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Let StreamAudioOutput report short PCM prefetch capacity to the default synthesis policy. The pinned stream_audio v0.1.0 falls back to two outstanding requests.
+
 ## 0.3.1
 
 - Add `tts_flow.dart` to import the matching core API and adapter together.
