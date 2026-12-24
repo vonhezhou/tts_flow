@@ -7,11 +7,12 @@ import subprocess
 import tempfile
 import wave
 from array import array
+from stream_audio_source import stream_audio_root
 from pathlib import Path
 
 from align_mimo_mp3 import FIXTURE, ROOT, prepare_capture
 
-EXPORTER = ROOT.parent / "stream_audio/build/validation/pcm_sequence/ExportMp3"
+EXPORTER = stream_audio_root() / 'build/validation/pcm_sequence/ExportMp3'
 LIMIT = 16 * 1024
 
 

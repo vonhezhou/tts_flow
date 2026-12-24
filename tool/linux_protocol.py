@@ -1,8 +1,9 @@
 """生成私有 Linux PulseAudio 17.0 协议计时副本，不改动套接字和共享内存实现。"""
+from stream_audio_source import stream_audio_root
 from pathlib import Path
 import sys
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[2]/'stream_audio/tool/pcm_sequence'))
+sys.path.insert(0, str(stream_audio_root() / 'tool/pcm_sequence'))
 from pulse_protocol_trace import generate
 
 

@@ -1,11 +1,13 @@
-"""离线验证两个工作树在独立应用中的依赖边界和公开 API。"""
+"""验证独立应用中的 Git 版本、依赖边界和公开 API。"""
 
+import argparse
 import json
+import re
 from pathlib import Path
 import shutil
 import subprocess
 import tempfile
-from urllib.parse import urljoin
+from urllib.parse import unquote, urljoin, urlparse
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -18,7 +20,33 @@ PLUGINS = {
 }
 
 
-def check(app, dependencies, source, expected, *, flutter):
+AUDIO_URL = "https://github.com/vonhezhou/stream_audio.git"
+FLOW_URL = "https://github.com/vonhezhou/tts_flow.git"
+
+
+def audio_revision():
+    # 工作区可直接引用插件子包，但所有声明必须与主包固定在同一提交。
+    refs = set()
+    for spec in [ROOT / "packages/tts_flow_flutter/pubspec.yaml",
+                 ROOT / "apps/tts_flow_flutter_example/pubspec.yaml"]:
+        text = spec.read_text(encoding="utf-8")
+        names = re.findall(r"^  (stream_audio\w*):$", text, re.M)
+        for name in names:
+            match = re.search(rf"^  {name}:\n    git:\n      url: {re.escape(AUDIO_URL)}\n"
+                              rf"      ref: ([0-9a-f]{{40}})\n      path: packages/{name}$", text, re.M)
+            if not match:
+                raise SystemExit(f"Invalid Git pin for {name} in {spec}")
+            refs.add(match[1])
+    if len(refs) != 1:
+        raise SystemExit(f"Expected one stream_audio revision: {refs}")
+    return refs.pop()
+
+
+def git_dependency(name, url, revision):
+    return f"  {name}:\n    git:\n      url: {url}\n      ref: {revision}\n      path: packages/{name}"
+
+
+def check(app, dependencies, source, expected, *, flutter, online=False):
     if flutter:
         subprocess.run(["flutter", "create", "--empty", "--no-pub",
                         "--platforms=" + ",".join(PLUGINS), str(app)], check=True)
@@ -35,15 +63,25 @@ dependencies:
 {dependencies}
 """, encoding="utf-8")
     (app / ("lib/main.dart" if flutter else "main.dart")).write_text(source, encoding="utf-8")
-    subprocess.run([sdk, "pub", "get", "--offline"], cwd=app, check=True)
+    subprocess.run([sdk, "pub", "get"] + ([] if online else ["--offline"]), cwd=app, check=True)
     config = app / ".dart_tool/package_config.json"
     packages = json.loads(config.read_text(encoding="utf-8"))["packages"]
     roots = {p["name"]: urljoin(config.as_uri(), p["rootUri"]).rstrip("/")
              for p in packages}
     local = {name: uri for name, uri in roots.items()
              if name.startswith(("stream_audio", "tts_flow", "just_audio"))}
-    if local != expected or ("flutter" in roots) != flutter:
+    if set(local) != set(expected) or ("flutter" in roots) != flutter:
         raise SystemExit(f"{app.name} 依赖边界异常: {local}, flutter={'flutter' in roots}")
+    for name, revision in expected.items():
+        package = Path(unquote(urlparse(local[name]).path))
+        if revision.startswith("file:"):
+            if local[name] != revision:
+                raise SystemExit(f"{name} is not from the isolated copy")
+        else:
+            actual = subprocess.check_output(["git", "-C", str(package), "rev-parse", "HEAD"],
+                                             text=True).strip()
+            if actual != revision or package.parts[-2:] != ("packages", name):
+                raise SystemExit(f"{name} expected {revision}, got {actual} at {package}")
     if flutter:
         manifest = app / ".flutter-plugins-dependencies"
         plugins = json.loads(manifest.read_text(encoding="utf-8"))["plugins"]
@@ -57,25 +95,31 @@ dependencies:
 
 
 def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--git-ref", help="Use this pushed tts_flow commit instead of local sources")
+    ref = parser.parse_args().git_ref
+    if ref and not re.fullmatch("[0-9a-f]{40}", ref):
+        parser.error("--git-ref requires a full commit SHA")
+    revision = audio_revision()
     with tempfile.TemporaryDirectory() as directory:
         root = Path(directory).resolve()
-        audio = {}
+        audio = {name: revision for name in ["stream_audio", "stream_audio_platform_interface",
+                                             "stream_audio_desktop", *PLUGINS.values()]}
         flow = {}
-        for repo, packages, paths in [
-            ("stream_audio", ["stream_audio", "stream_audio_platform_interface",
-                              "stream_audio_desktop", *sorted(set(PLUGINS.values()))], audio),
-            ("tts_flow", ["tts_flow_dart", "tts_flow_flutter"], flow),
-        ]:
-            for name in packages:
-                path = Path(repo, "packages", name)
-                source = ROOT if repo == "tts_flow" else ROOT.parent / repo
-                shutil.copytree(source / "packages" / name, root / path,
+        for name in ("tts_flow_dart", "tts_flow_flutter"):
+            dest = root / "tts_flow/packages" / name
+            if not ref:
+                shutil.copytree(ROOT / "packages" / name, dest,
                                 ignore=shutil.ignore_patterns(".dart_tool", "build", "test",
                                                              ".gradle", "Pods", ".symlinks"))
-                paths[name] = (root / path).as_uri()
+            flow[name] = ref or dest.as_uri()
 
-        core = flow["tts_flow_dart"]
-        check(root / "core_check", "  tts_flow_dart:\n    path: ../tts_flow/packages/tts_flow_dart",
+        def dependency(name):
+            if ref:
+                return git_dependency(name, FLOW_URL, ref)
+            return f"  {name}:\n    path: ../tts_flow/packages/{name}"
+
+        check(root / "core_check", dependency("tts_flow_dart"),
               """import 'package:tts_flow_dart/tts_flow_dart.dart';
 
 Future<void> main() async {
@@ -96,11 +140,9 @@ Future<void> main() async {
     await flow.dispose();
   }
 }
-""", {"tts_flow_dart": core}, flutter=False)
+""", {"tts_flow_dart": flow["tts_flow_dart"]}, flutter=False, online=bool(ref))
         sdk = "  flutter:\n    sdk: flutter"
-        check(root / "audio_check", sdk + """
-  stream_audio:
-    path: ../stream_audio/packages/stream_audio""",
+        check(root / "audio_check", sdk + "\n" + git_dependency("stream_audio", AUDIO_URL, revision),
               """import 'package:stream_audio/stream_audio.dart';
 
 Future<void> main() async {
@@ -112,14 +154,8 @@ Future<void> main() async {
     await sequence.dispose();
   }
 }
-""", audio, flutter=True)
-        # 适配包声明的是 hosted 核心，显式选择本次工作树的版本。
-        check(root / "adapter_check", sdk + """
-  tts_flow_flutter:
-    path: ../tts_flow/packages/tts_flow_flutter
-dependency_overrides:
-  tts_flow_dart:
-    path: ../tts_flow/packages/tts_flow_dart""",
+""", audio, flutter=True, online=bool(ref))
+        check(root / "adapter_check", sdk + "\n" + dependency("tts_flow_flutter"),
               """import 'package:tts_flow_flutter/tts_flow_flutter.dart';
 
 Future<void> main() async {
@@ -127,7 +163,7 @@ Future<void> main() async {
   await output.init();
   await output.dispose();
 }
-""", {**audio, **flow}, flutter=True)
+""", {**audio, **flow}, flutter=True, online=bool(ref))
 
 
 if __name__ == "__main__":

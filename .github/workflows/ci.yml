@@ -19,11 +19,17 @@ jobs:
         with:
           flutter-version-file: .fvmrc
           cache: true
-      - uses: ./.github/actions/stream-audio
       - run: flutter pub get
       - run: dart run melos run check
+      - run: python3 -m pip install numpy==2.2.6
       - run: python3 -m unittest discover -s tool -p 'test_*.py'
-      - run: python3 -B tool/check_playback_consumers.py
+      - name: Verify standalone consumers
+        run: |
+          if [[ "$GITHUB_EVENT_NAME" == push ]]; then
+            python3 -B tool/check_playback_consumers.py --git-ref "$GITHUB_SHA"
+          else
+            python3 -B tool/check_playback_consumers.py
+          fi
 
   coverage:
     name: Build coverage reports
@@ -34,7 +40,6 @@ jobs:
         with:
           flutter-version-file: .fvmrc
           cache: true
-      - uses: ./.github/actions/stream-audio
       - run: flutter pub get
       - run: dart test --coverage=coverage
         working-directory: packages/tts_flow_dart

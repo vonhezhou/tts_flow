@@ -9,6 +9,7 @@ from array import array
 import subprocess
 import tempfile
 from collections import Counter
+from stream_audio_source import stream_audio_root
 from pathlib import Path
 
 
@@ -134,8 +135,7 @@ def prepare_capture(directory):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--exporter", type=Path, default=ROOT.parent /
-                        "stream_audio/build/validation/pcm_sequence/ExportMp3")
+    parser.add_argument("--exporter", type=Path, default=stream_audio_root() / 'build/validation/pcm_sequence/ExportMp3')
     parser.add_argument("--report", type=Path, help="New JSON file with per-event measurements")
     args = parser.parse_args()
     with tempfile.TemporaryDirectory() as tmp:

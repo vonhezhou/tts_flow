@@ -3,10 +3,11 @@ import argparse
 from bisect import bisect_left
 import gzip
 import json
+from stream_audio_source import stream_audio_root
 from pathlib import Path
 import sys
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'stream_audio/tool/m6'))
+sys.path.insert(0, str(stream_audio_root() / 'tool/m6'))
 from scheduler_overlap import activity_points, common_intervals, inside
 from sequence_timing import main_cpu, node_clock, render_timing
 

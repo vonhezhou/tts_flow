@@ -26,7 +26,6 @@ jobs:
         with:
           flutter-version-file: .fvmrc
           cache: true
-      - uses: ./.github/actions/stream-audio
       - run: flutter pub get
       - run: dart pub publish --dry-run
         working-directory: ${{ matrix.package }}
@@ -48,7 +47,7 @@ jobs:
           case "$RELEASE_TAG" in
             tts_flow_dart-v*) package=packages/tts_flow_dart ;;
             tts_flow_flutter-v*)
-              echo "tts_flow_flutter uses a local stream_audio dependency and is not publishable" >&2
+              echo "tts_flow_flutter uses a pinned Git stream_audio dependency and is not publishable" >&2
               exit 1 ;;
             tts_flow_mimo-v*) package=packages/tts_flow_mimo ;;
             tts_flow_gemini-v*) package=packages/tts_flow_gemini ;;
@@ -59,7 +58,6 @@ jobs:
           test "$version" = "$pubspec_version"
           grep -Eq "^##[[:space:]]+\[?$version\]?([[:space:]]|$)" "$package/CHANGELOG.md"
           echo "PACKAGE=$package" >> "$GITHUB_ENV"
-      - uses: ./.github/actions/stream-audio
       - run: flutter pub get
       - run: dart pub publish --dry-run
         working-directory: ${{ env.PACKAGE }}

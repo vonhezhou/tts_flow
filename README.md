@@ -17,7 +17,7 @@ Provider stream-fixture policy: [provider playback fixtures](./docs/provider_pla
 Google Gemini streaming TTS setup and offline validation:
 [tts_flow_gemini](./packages/tts_flow_gemini/README.md).
 
-Check out the matching stream_audio repository beside tts_flow before running workspace commands. See the [playback migration plan](./docs/stream_audio_migration.md).
+Run `flutter pub get` at the root. Pub fetches all seven stream_audio packages from the same pinned public Git revision over HTTPS. No sibling checkout is required. See the [standalone Flutter setup](packages/tts_flow_flutter/README.md). See the [playback migration plan](./docs/stream_audio_migration.md).
 
 The maintained online adapters are MiMo and Gemini. Azure and OpenAI adapters
 are no longer included; third-party providers can implement `TtsEngine`.

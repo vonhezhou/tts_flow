@@ -18,7 +18,6 @@ jobs:
         with:
           flutter-version-file: .fvmrc
           cache: true
-      - uses: ./.github/actions/stream-audio
       - run: flutter pub get
       - name: Run jitter regressions with audio output
         working-directory: apps/tts_flow_flutter_example

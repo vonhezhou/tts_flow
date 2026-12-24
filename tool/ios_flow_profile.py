@@ -1,6 +1,7 @@
 """仅对本次启动的 iOS 模拟器测试采集 GC 后的 Dart 类实例数。"""
 import argparse
 import json
+from stream_audio_source import stream_audio_root
 from pathlib import Path
 import re
 import subprocess
@@ -89,7 +90,7 @@ def simulator_command(udid, total, *, verbose=False):
     if not any(d['udid'] == udid for runtime, group in devices['devices'].items()
                if '.iOS-' in runtime for d in group):
         raise ValueError('Expected a booted iOS simulator UDID')
-    tools = ROOT.parent/'stream_audio/build/validation/m6'
+    tools = stream_audio_root() / 'build/validation/m6'
     fixtures = tools/'sequence-fixtures.json'
     probe = tools/'ios_footprint'
     if not probe.is_file() or not fixtures.is_file():

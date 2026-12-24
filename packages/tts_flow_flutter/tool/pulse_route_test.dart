@@ -18,6 +18,9 @@ Future<String> _pactl(List<String> args) async {
   return result.stdout.toString().trim();
 }
 
+String get _fixtureRoot =>
+    '${Platform.environment["STREAM_AUDIO_ROOT"]!}/example/assets/audio';
+
 Future<void> _moveActiveStream() async {
   final inputs = await _pactl(['list', 'short', 'sink-inputs']);
   final id = inputs.split('\n').single.split('\t').first;
@@ -168,9 +171,8 @@ void _suspendedWave(String signals, bool move) {
       final original = StreamAudioPlatform.instance;
       StreamAudioLinux.registerWith();
       addTearDown(() => StreamAudioPlatform.instance = original);
-      final bytes = await File(
-        '../../../stream_audio/example/assets/audio/opus_speech_8s.ogg',
-      ).readAsBytes();
+      final bytes = await File('$_fixtureRoot/opus_speech_8s.ogg')
+          .readAsBytes();
       final output = StreamAudioOutput(
         buffers: AudioBufferLimits(
           inputCapacityBytes: 8192,
@@ -436,9 +438,7 @@ void _mixedBackpressure(String dir, int capacity) {
     StreamAudioLinux.registerWith();
     addTearDown(() => StreamAudioPlatform.instance = original);
     final ogg = _CountedOgg(
-      await File(
-        '../../../stream_audio/example/assets/audio/opus_speech_8s.ogg',
-      ).readAsBytes(),
+      await File('$_fixtureRoot/opus_speech_8s.ogg').readAsBytes(),
     );
     final pcm = _DistinctPcm(await File('$dir/pcm.raw').readAsBytes());
     final output = StreamAudioOutput(
@@ -556,9 +556,8 @@ void _oggRoute(String signals, String target, bool switchRoute, bool shared) {
         ),
         engine: MixedFiles(
           files,
-          interrupted: await File(
-            '../../../stream_audio/example/assets/audio/opus_independent_first.ogg',
-          ).readAsBytes(),
+          interrupted: await File('$_fixtureRoot/opus_independent_first.ogg')
+              .readAsBytes(),
         ),
         defaultOutput: nested
             ? PrioritizedOutput(
@@ -1287,9 +1286,8 @@ void main() {
       final original = StreamAudioPlatform.instance;
       StreamAudioLinux.registerWith();
       addTearDown(() => StreamAudioPlatform.instance = original);
-      final bytes = await File(
-        '../../../stream_audio/example/assets/audio/opus_speech_8s.ogg',
-      ).readAsBytes();
+      final bytes = await File('$_fixtureRoot/opus_speech_8s.ogg')
+          .readAsBytes();
       final output = StreamAudioOutput(
         buffers: AudioBufferLimits(
           maxWriteBytes: 997,

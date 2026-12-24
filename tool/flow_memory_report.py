@@ -1,9 +1,10 @@
 """复核 TtsFlow 私有空输出长播的请求进度和进程内存。"""
 import json
+from stream_audio_source import stream_audio_root
 from pathlib import Path
 import sys
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'stream_audio/tool/pcm_sequence'))
+sys.path.insert(0, str(stream_audio_root() / 'tool/pcm_sequence'))
 from pulse_memory_report import memory_windows, resource_samples
 
 

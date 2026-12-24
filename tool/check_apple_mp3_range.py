@@ -8,6 +8,7 @@ import tempfile
 import wave
 from array import array
 from collections import Counter
+from stream_audio_source import stream_audio_root
 from pathlib import Path
 
 from align_mimo_mp3 import ROOT, decode, prepare_capture, samples
@@ -224,8 +225,7 @@ def evaluate(root, exporter, short=False):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--exporter", type=Path, default=ROOT.parent /
-                        "stream_audio/build/validation/pcm_sequence/ExportMp3")
+    parser.add_argument("--exporter", type=Path, default=stream_audio_root() / 'build/validation/pcm_sequence/ExportMp3')
     parser.add_argument("--report", type=Path)
     parser.add_argument("--short", action="store_true", help="Compare bounded Swift output with raw PCM and verified ranges")
     args = parser.parse_args()

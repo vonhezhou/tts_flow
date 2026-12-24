@@ -1,7 +1,7 @@
 #!/bin/sh
 set -eu
 cd "$(dirname "$0")/.."
-src=../stream_audio/packages/stream_audio_darwin/darwin/stream_audio_darwin/Sources/stream_audio_darwin
+src="$(python3 -B tool/stream_audio_source.py)"/packages/stream_audio_darwin/darwin/stream_audio_darwin/Sources/stream_audio_darwin
 sdk=$(cd "$(dirname "$(command -v flutter)")/.." && pwd -P)
 framework="$sdk/bin/cache/artifacts/engine/darwin-x64/FlutterMacOS.xcframework/macos-arm64_x86_64"
 out=$(mktemp -d)

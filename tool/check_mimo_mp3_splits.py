@@ -5,6 +5,7 @@ import json
 import math
 import subprocess
 import tempfile
+from stream_audio_source import stream_audio_root
 from pathlib import Path
 
 from align_mimo_mp3 import ROOT, decode, prepare_capture, samples
@@ -108,8 +109,7 @@ def source_position(source, reference):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--exporter", type=Path, default=ROOT.parent /
-                        "stream_audio/build/validation/pcm_sequence/ExportMp3")
+    parser.add_argument("--exporter", type=Path, default=stream_audio_root() / 'build/validation/pcm_sequence/ExportMp3')
     parser.add_argument("--report", type=Path, help="New JSON file with event groups per split")
     args = parser.parse_args()
     with tempfile.TemporaryDirectory() as tmp:

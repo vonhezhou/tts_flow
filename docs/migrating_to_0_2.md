@@ -7,9 +7,9 @@ package still declared `0.1.0`.
 
 ## Playback changes after 0.2.0
 
-For the current checkout, place the matching `stream_audio` repository next
-to `tts_flow` and run `flutter pub get` at the workspace root. The Flutter
-adapter uses a local path and has publishing disabled. The version constraints
+Run `flutter pub get` at the workspace root. The Flutter adapter resolves
+stream_audio from a pinned public Git commit and loads the core from its own
+Git checkout. Publishing to pub.dev remains disabled. The version constraints
 below describe the original 0.2.0 release.
 
 Replace `SpeakerOutput` and `JustAudioBackend` with `StreamAudioOutput()`.

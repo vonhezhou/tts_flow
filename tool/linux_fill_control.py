@@ -1,6 +1,7 @@
 """私有 PulseAudio 单流中断对照。两段有标记的 100 ms 单声道 PCM。"""
 import json
 import os
+from stream_audio_source import stream_audio_root
 from pathlib import Path
 import struct
 import sys
@@ -9,7 +10,7 @@ import time
 
 from linux_wake import queue_samples
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[2]/'stream_audio/tool/pcm_sequence'))
+sys.path.insert(0, str(stream_audio_root() / 'tool/pcm_sequence'))
 from linux_wave import private_server, recording
 from pulse_control import load
 

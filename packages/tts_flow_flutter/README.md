@@ -1,6 +1,23 @@
 # tts_flow_flutter
 
-Flutter 3.47+ 和 Dart 3.13+。联调时将包含 AudioSequence 的 stream_audio 仓库放在 tts_flow 旁边，在工作区根目录执行 flutter pub get。当前适配包使用本地路径，暂不发布。
+Flutter 3.47+ 和 Dart 3.13+。在工作区根目录运行 `flutter pub get` 即可，无需克隆相邻仓库或配置 SSH。插件及实现包固定使用 [stream_audio 54bd194](https://github.com/vonhezhou/stream_audio/tree/54bd1942ec37e1aa984730c22a8d1545ba001a24)。适配包当前通过 Git 分发，仍未开放 pub.dev 发布。
+
+### 独立项目接入
+
+```yaml
+dependencies:
+  flutter:
+    sdk: flutter
+  tts_flow_flutter:
+    git:
+      url: https://github.com/vonhezhou/tts_flow.git
+      ref: main
+      path: packages/tts_flow_flutter
+```
+
+首次试用可用 `main`，正式项目请将 `ref` 替换为验收过的 tts_flow 完整提交号并提交应用的 `pubspec.lock`。适配包通过同仓库相对引用取得同一次提交中的 `tts_flow_dart`。显式导入核心库的应用应使用相同 Git URL 和 ref 添加 `packages/tts_flow_dart`。如果其他引擎仍声明 hosted 核心版本，可在应用根目录用 `dependency_overrides` 将核心统一到同一个 Git 提交。
+
+### 播放
 
 ```dart
 final output = StreamAudioOutput();

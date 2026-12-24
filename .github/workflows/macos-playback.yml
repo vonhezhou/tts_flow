@@ -18,7 +18,6 @@ jobs:
         with:
           flutter-version-file: .fvmrc
           cache: true
-      - uses: ./.github/actions/stream-audio
       - run: flutter pub get
       - run: flutter test integration_test/provider_backpressure_test.dart -d macos
         working-directory: apps/tts_flow_flutter_example

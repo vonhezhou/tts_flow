@@ -55,7 +55,10 @@ dependencies:
 
 dev_dependencies:
   stream_audio_platform_interface:
-    path: ../../../stream_audio/packages/stream_audio_platform_interface
+    git:
+      url: https://github.com/vonhezhou/stream_audio.git
+      ref: 54bd1942ec37e1aa984730c22a8d1545ba001a24
+      path: packages/stream_audio_platform_interface
   flutter_test:
     sdk: flutter
   integration_test:

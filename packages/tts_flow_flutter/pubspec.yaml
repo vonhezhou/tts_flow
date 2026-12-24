@@ -14,17 +14,31 @@ dependencies:
   flutter:
     sdk: flutter
   stream_audio:
-    path: ../../../stream_audio/packages/stream_audio
-  tts_flow_dart: ^0.2.0
+    git:
+      url: https://github.com/vonhezhou/stream_audio.git
+      ref: 54bd1942ec37e1aa984730c22a8d1545ba001a24
+      path: packages/stream_audio
+  # Git 使用者自动解析同一提交的核心包，无需另行覆盖尚未发布的 API。
+  tts_flow_dart:
+    path: ../tts_flow_dart
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
   mocktail: ^1.0.5
   stream_audio_desktop:
-    path: ../../../stream_audio/packages/stream_audio_desktop
+    git:
+      url: https://github.com/vonhezhou/stream_audio.git
+      ref: 54bd1942ec37e1aa984730c22a8d1545ba001a24
+      path: packages/stream_audio_desktop
   stream_audio_linux:
-    path: ../../../stream_audio/packages/stream_audio_linux
+    git:
+      url: https://github.com/vonhezhou/stream_audio.git
+      ref: 54bd1942ec37e1aa984730c22a8d1545ba001a24
+      path: packages/stream_audio_linux
   stream_audio_platform_interface:
-    path: ../../../stream_audio/packages/stream_audio_platform_interface
+    git:
+      url: https://github.com/vonhezhou/stream_audio.git
+      ref: 54bd1942ec37e1aa984730c22a8d1545ba001a24
+      path: packages/stream_audio_platform_interface
   very_good_analysis: ^11.0.0

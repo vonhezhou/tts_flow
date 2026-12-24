@@ -5,6 +5,7 @@ import json
 from itertools import product
 import math
 import os
+from stream_audio_source import stream_audio_root
 from pathlib import Path
 import struct
 import subprocess
@@ -12,7 +13,7 @@ import sys
 import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
-AUDIO = ROOT.parent / 'stream_audio'
+AUDIO = stream_audio_root()
 SIGNALS = AUDIO / 'tool/m6/results/2026-12-22/pulse/signal9600/signals.json'
 sys.path.insert(0, str(AUDIO / 'tool/pcm_sequence'))
 from linux_wave import private_server, recording, wait_for
@@ -391,6 +392,7 @@ def check_same_sink(command, bundle, cancel):
 
 
 def main():
+    os.environ['STREAM_AUDIO_ROOT'] = str(AUDIO)
     command = ['flutter']
     options = []
     if sys.platform == 'darwin':

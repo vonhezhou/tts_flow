@@ -1,13 +1,14 @@
 """本地文件引擎混排回采。用独立解码 PCM 生成同一时长的连续转换参考。"""
 import json
 import os
+from stream_audio_source import stream_audio_root
 from pathlib import Path
 import subprocess
 import sys
 import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
-AUDIO = ROOT.parent / 'stream_audio'
+AUDIO = stream_audio_root()
 sys.path.insert(0, str(AUDIO / 'tool/pcm_sequence'))
 from linux_wave import private_server, recording
 from pulse_client_play import gap_evidence, locate_gaps, write_intervals

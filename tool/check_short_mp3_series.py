@@ -3,6 +3,7 @@
 import json
 import subprocess
 import tempfile
+from stream_audio_source import stream_audio_root
 from pathlib import Path
 from statistics import median
 
@@ -37,7 +38,7 @@ def measure(exporter, paths, mode):
 
 
 def main():
-    exporter = ROOT.parent / "stream_audio/build/validation/pcm_sequence/ExportMp3"
+    exporter = stream_audio_root() / 'build/validation/pcm_sequence/ExportMp3'
     with tempfile.TemporaryDirectory() as tmp:
         paths = prepare_capture(Path(tmp))[1:9]
         results = {mode: measure(exporter, paths, mode)

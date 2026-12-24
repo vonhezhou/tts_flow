@@ -277,4 +277,4 @@ macOS Debug 自带 App，使用默认播放参数和 MiMo 默认音色。点击�
 - [适配层测试](../packages/tts_flow_flutter/test/src/stream_audio_output_test.dart)通过平台桩覆盖路由丢失、重新连接失败后的下一请求和取消后的迟到错误。模拟器使用无效音频验证失败事件，物理路由和中断暂缓。
 - Android 本轮启动只读模拟器时 adb 返回 unauthorized，未能进入应用测试，已退出该模拟器。保留[历史 Android 结果](playback_regression.md)，不计入本轮。Windows 仅检查 Dart 层与依赖选择。
 - [短队列历史失败](validation/linux_arm64_poll/admission_credit_partial.json)保留。分析器现在会保存未对齐的静音区间及相邻提交位置，无法归因时标记 unresolved，波形失败仍算失败。原始回采缺失，不能从旧日志确定根因。极限负载暂缓。
-- 两库可分别开发。Flutter 适配器仍以相邻路径依赖 stream_audio，发布前需要固定可获取的插件版本，核对 CI 引用并恢复适配包发布预检。详见[迁移说明](stream_audio_migration.md#当前联调入口)。
+- 两库可分别开发。Flutter 适配器已固定公开的 stream_audio Git 提交。发布到 pub.dev 前仍需切换为可发布的托管依赖并恢复适配包发布预检。详见[迁移说明](stream_audio_migration.md#当前联调入口)。
