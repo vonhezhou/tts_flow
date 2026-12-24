@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:io';
 import 'dart:typed_data';
 
+import 'package:flutter/foundation.dart' show visibleForTesting;
 import 'package:http/http.dart' as http;
 import 'package:http/io_client.dart';
 import 'package:tts_flow_dart/tts_flow_dart.dart';
@@ -31,6 +32,12 @@ final class MimoReaderEngine extends MimoTtsEngine {
   final http.Client _client;
   final bool _ownsClient;
   final _cache = <(String, String, TtsAudioSpec), Uint8List>{};
+  @visibleForTesting
+  int get cachedBufferBytes => _cache.values.fold<int>(
+    0,
+    (total, pcm) => total + pcm.buffer.lengthInBytes,
+  );
+
   int _bytes = 0;
   bool _disposed = false;
   static const _entryLimit = 512 * 1024;
@@ -99,7 +106,8 @@ final class MimoReaderEngine extends MimoTtsEngine {
       _bytes -= _cache.remove(_cache.keys.first)!.length;
     }
     _bytes += buffer.length;
-    _cache[key] = buffer.takeBytes();
+    // takeBytes 可能让短视图长期持有扩容后的整块内存，按有效长度复制后再缓存。
+    _cache[key] = buffer.toBytes();
   }
 
   late final ReaderConnections connections;

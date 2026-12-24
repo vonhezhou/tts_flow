@@ -114,6 +114,16 @@ void main() {
       expect(calls, 20);
     },
   );
+  test('缓存只持有有效 PCM，淘汰后底层缓冲区也受总预算限制', () async {
+    bytes = 360960;
+    for (var i = 0; i < 6; i++) {
+      await read('$i').drain<void>();
+    }
+    expect(engine.cachedBufferBytes, 5 * bytes);
+    await read('1').drain<void>();
+    expect(calls, 6);
+  });
+
   test('PCM byte budget evicts before the entry count limit', () async {
     bytes = 512 * 1024;
     for (var i = 0; i < 5; i++) {
