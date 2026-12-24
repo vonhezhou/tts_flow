@@ -17,6 +17,15 @@ dependencies:
 
 可使用仓库标签或对应的完整提交号并提交应用的 `pubspec.lock`。适配包通过同仓库相对引用取得同一次提交中的 `tts_flow_dart`。显式导入核心库的应用应使用相同 Git URL 和 ref 添加 `packages/tts_flow_dart`。如果其他引擎仍声明 hosted 核心版本，可在应用根目录用 `dependency_overrides` 将核心统一到同一个 Git 提交。
 
+### Linux 构建
+
+Ubuntu 24.04 安装 Flutter 桌面开发工具后，还需安装播放器和 `audio_decoder` 使用的开发库。即使应用只用播放接口，Flutter 也会编译转换插件。
+
+```sh
+sudo apt install libpulse-dev libavcodec-dev libavutil-dev libswresample-dev \
+  libopus-dev libopusfile-dev libogg-dev libgstreamer1.0-dev libgstreamer-plugins-base1.0-dev
+```
+
 ### 播放
 
 ```dart
