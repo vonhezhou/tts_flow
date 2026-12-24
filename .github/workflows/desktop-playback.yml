@@ -46,37 +46,29 @@ jobs:
           echo PULSE_SINK=sa1 >> "$GITHUB_ENV"
       - run: flutter pub get
       - name: Copy pinned plugin workspace without modifying the Pub cache
-        id: ready
         shell: bash
         run: |
-          git clone --local --no-hardlinks "$(python tool/stream_audio_source.py | tr -d "\r")" audio-ci
+          git clone --local --no-hardlinks "$(python tool/stream_audio_source.py | tr -d '\r')" audio-ci
           test "$(git -C audio-ci rev-parse HEAD)" = "$(python -c 'from tool.check_playback_consumers import audio_revision; print(audio_revision())' | tr -d '\r')"
           cd audio-ci
           flutter pub get
-      - name: Stream audio sequences and PCM boundaries
-        working-directory: audio-ci/example
-        run: >-
-          ${{ runner.os == 'Linux' && 'xvfb-run -a' || '' }}
-          flutter test -d ${{ matrix.target }} -r expanded
-          integration_test/pcm_sequence_test.dart integration_test/decoded_sequence_test.dart integration_test/desktop_wave_test.dart
-      - name: PulseAudio monitor
-        if: ${{ !cancelled() && steps.ready.outcome == 'success' && runner.os == 'Linux' }}
-        working-directory: audio-ci/example
-        run: >-
-          ${{ runner.os == 'Linux' && 'xvfb-run -a' || '' }}
-          flutter test -d ${{ matrix.target }} -r expanded
-          integration_test/linux_monitor_test.dart
-      - name: Native MP3 conversion
-        if: ${{ !cancelled() && steps.ready.outcome == 'success' }}
-        working-directory: apps/tts_flow_flutter_example
-        run: >-
-          ${{ runner.os == 'Linux' && 'xvfb-run -a' || '' }}
-          flutter test -d ${{ matrix.target }} -r expanded
-          integration_test/decoder_regression_test.dart
-      - name: Playback controls and fragmented streams
-        if: ${{ !cancelled() && steps.ready.outcome == 'success' }}
-        working-directory: apps/tts_flow_flutter_example
-        run: >-
-          ${{ runner.os == 'Linux' && 'xvfb-run -a' || '' }}
-          flutter test -d ${{ matrix.target }} -r expanded
-          integration_test/playback_regression_test.dart integration_test/stream_audio_jitter_test.dart
+      # Flutter 桌面集成测试在同一命令内重启应用可能丢失调试连接。
+      - name: Run each native suite in a separate Flutter process
+        shell: bash
+        run: |
+          failed=0
+          run_suite() {
+            echo "::group::$1"
+            ${{ runner.os == 'Linux' && 'xvfb-run -a' || '' }} flutter test -d ${{ matrix.target }} -r expanded "integration_test/${1}_test.dart" || failed=1
+            echo "::endgroup::"
+          }
+          cd audio-ci/example
+          run_suite pcm_sequence
+          run_suite decoded_sequence
+          run_suite desktop_wave
+          if [[ "$RUNNER_OS" == Linux ]]; then run_suite linux_monitor; fi
+          cd ../../apps/tts_flow_flutter_example
+          run_suite decoder_regression
+          run_suite playback_regression
+          run_suite stream_audio_jitter
+          exit "$failed"

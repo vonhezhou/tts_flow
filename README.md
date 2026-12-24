@@ -49,8 +49,10 @@ with `FLUTTER_STORAGE_BASE_URL=https://storage.flutter-io.cn fvm install`.
   and rejects either report below the current 76% line-coverage baseline.
 - `macOS playback regression` provides manually triggered native stream_audio
   jitter and playback-control diagnostics.
-- `Windows playback regression` provides the same manually triggered native
-  diagnostics. These suites exercise system decoders and playback clocks.
+- [Desktop playback](.github/workflows/desktop-playback.yml) runs on demand
+  on Windows and Linux. It checks the pinned plugin and example with virtual
+  outputs, local audio fixtures and native decoders. Linux also captures the
+  PulseAudio monitor. See the [test guide](docs/playback_regression.md).
   Deterministic playback regressions run with a controlled `AudioConnection` in `CI`.
   Test boundaries, target coverage and the remaining device evidence are
   recorded in [platform verification](./docs/platform_verification.md).

@@ -10,6 +10,16 @@ flutter test integration_test/playback_regression_test.dart -d macos
 flutter test integration_test/example_ui_test.dart -d macos
 ```
 
+## Windows 和 Linux 桌面回归
+
+在 GitHub Actions 手动启动 [Desktop playback](../.github/workflows/desktop-playback.yml)，或在仓库根目录运行
+`gh workflow run desktop-playback.yml --ref main`。无需供应商密钥。测试复制 Pub 实际解析出的插件工作树，核对提交后再运行插件示例，避免改动缓存。
+
+- 插件检查 PCM 分段位置、独立解码、暂停与撤回。波形用例逐字节比较分段提交给系统的 PCM 和独立解码基准，检查是否复用同一个输出。
+- Linux 使用 Xvfb 和 PulseAudio 的 `sa1` 虚拟输出，另从 `sa1.monitor` 回采六种输入，核对频率和声道。不会录制麦克风。
+- Windows 在一次性托管运行器上安装 VB-CABLE。脚本校验压缩包与 DevCon 的 SHA-256 和驱动目录签名，要求唯一可用的输出为虚拟声卡。此处检查 WinMM 提交与播放进度，不回采系统混音。
+- 朗读示例验证 MP3 转单声道 WAV、暂停恢复、停止、切句、分块与供给中断。虚拟输出结果不覆盖扬声器听感、蓝牙切换或物理设备延迟。
+
 ## Android 离线回放的首帧
 
 在示例目录设置 `DEVICE` 为 Android 模拟器 ID。Gradle 8.14 使用 JDK 17。如果 Flutter 取到了 Android Studio 自带的 JDK 25，可在当前终端为 Gradle 指定本机 JDK 17。
