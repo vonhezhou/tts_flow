@@ -7,7 +7,8 @@ from pathlib import Path
 import shutil
 import subprocess
 import tempfile
-from urllib.parse import unquote, urljoin, urlparse
+from urllib.parse import urljoin, urlparse
+from urllib.request import url2pathname
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -21,25 +22,27 @@ PLUGINS = {
 
 
 AUDIO_URL = "https://github.com/vonhezhou/stream_audio.git"
+AUDIO_TAG = "v0.1.0"
+AUDIO_SHA = "224aa7637c1a295b755dbae0badfa3354249a4d1"
 FLOW_URL = "https://github.com/vonhezhou/tts_flow.git"
 
 
 def audio_revision():
-    # 工作区可直接引用插件子包，但所有声明必须与主包固定在同一提交。
-    refs = set()
+    # Pub 会将 Git 包内相对路径的 ref 转成解析后的完整提交号。
+    names = set()
     for spec in [ROOT / "packages/tts_flow_flutter/pubspec.yaml",
                  ROOT / "apps/tts_flow_flutter_example/pubspec.yaml"]:
         text = spec.read_text(encoding="utf-8")
-        names = re.findall(r"^  (stream_audio\w*):$", text, re.M)
-        for name in names:
+        for name in re.findall(r"^  (stream_audio\w*):$", text, re.M):
             match = re.search(rf"^  {name}:\n    git:\n      url: {re.escape(AUDIO_URL)}\n"
-                              rf"      ref: ([0-9a-f]{{40}})\n      path: packages/{name}$", text, re.M)
-            if not match:
+                              rf"      ref: (\S+)\n      path: packages/{name}$", text, re.M)
+            expected = AUDIO_TAG if name == "stream_audio" else AUDIO_SHA
+            if not match or match[1] != expected:
                 raise SystemExit(f"Invalid Git pin for {name} in {spec}")
-            refs.add(match[1])
-    if len(refs) != 1:
-        raise SystemExit(f"Expected one stream_audio revision: {refs}")
-    return refs.pop()
+            names.add(name)
+    if "stream_audio" not in names:
+        raise SystemExit("Missing stream_audio dependency")
+    return AUDIO_SHA
 
 
 def git_dependency(name, url, revision):
@@ -73,7 +76,7 @@ dependencies:
     if set(local) != set(expected) or ("flutter" in roots) != flutter:
         raise SystemExit(f"{app.name} 依赖边界异常: {local}, flutter={'flutter' in roots}")
     for name, revision in expected.items():
-        package = Path(unquote(urlparse(local[name]).path))
+        package = Path(url2pathname(urlparse(local[name]).path))
         if revision.startswith("file:"):
             if local[name] != revision:
                 raise SystemExit(f"{name} is not from the isolated copy")
@@ -106,7 +109,7 @@ def main():
         audio = {name: revision for name in ["stream_audio", "stream_audio_platform_interface",
                                              "stream_audio_desktop", *PLUGINS.values()]}
         flow = {}
-        for name in ("tts_flow_dart", "tts_flow_flutter"):
+        for name in ("tts_flow_dart", "tts_flow_flutter", "tts_flow_mimo", "tts_flow_gemini"):
             dest = root / "tts_flow/packages" / name
             if not ref:
                 shutil.copytree(ROOT / "packages" / name, dest,
@@ -142,7 +145,7 @@ Future<void> main() async {
 }
 """, {"tts_flow_dart": flow["tts_flow_dart"]}, flutter=False, online=bool(ref))
         sdk = "  flutter:\n    sdk: flutter"
-        check(root / "audio_check", sdk + "\n" + git_dependency("stream_audio", AUDIO_URL, revision),
+        check(root / "audio_check", sdk + "\n" + git_dependency("stream_audio", AUDIO_URL, AUDIO_TAG),
               """import 'package:stream_audio/stream_audio.dart';
 
 Future<void> main() async {
@@ -155,6 +158,7 @@ Future<void> main() async {
   }
 }
 """, audio, flutter=True, online=bool(ref))
+        adapter = {name: flow[name] for name in ("tts_flow_dart", "tts_flow_flutter")}
         check(root / "adapter_check", sdk + "\n" + dependency("tts_flow_flutter"),
               """import 'package:tts_flow_flutter/tts_flow_flutter.dart';
 
@@ -163,6 +167,43 @@ Future<void> main() async {
   await output.init();
   await output.dispose();
 }
+""", {**audio, **adapter}, flutter=True, online=bool(ref))
+
+        # 宿主同时导入核心库、引擎和播放器，不能依赖工作区隐式统一来源。
+        engines = {name: rev for name, rev in flow.items() if name != "tts_flow_flutter"}
+        providers = "\n".join(map(dependency, ["tts_flow_mimo", "tts_flow_gemini"]))
+        check(root / "engine_check", providers,
+              """import 'package:tts_flow_gemini/tts_flow.dart';
+import 'package:tts_flow_mimo/tts_flow.dart';
+
+Future<void> main() async {
+  for (final engine in <TtsEngine>[
+    MimoTtsEngine(apiKey: 'offline'),
+    GeminiTtsEngine(apiKey: 'offline'),
+  ]) {
+    final flow = TtsFlow(engine: engine, defaultOutput: MemoryOutput());
+    try {
+      await flow.init();
+    } finally {
+      await flow.dispose();
+    }
+  }
+}
+""", engines, flutter=False, online=bool(ref))
+        check(root / "reader_check", "\n".join([
+            sdk, providers, dependency("tts_flow_flutter"),
+            git_dependency("stream_audio", AUDIO_URL, AUDIO_TAG),
+        ]), """import 'package:stream_audio/stream_audio.dart';
+import 'package:tts_flow_flutter/tts_flow.dart';
+import 'package:tts_flow_gemini/tts_flow_gemini.dart';
+import 'package:tts_flow_mimo/tts_flow_mimo.dart';
+
+TtsFlow reader(String key, bool mimo) => TtsFlow(
+  engine: mimo ? MimoTtsEngine(apiKey: key) : GeminiTtsEngine(apiKey: key),
+  defaultOutput: StreamAudioOutput(buffers: AudioBufferLimits()),
+);
+
+void main() {}
 """, {**audio, **flow}, flutter=True, online=bool(ref))
 
 

@@ -14,7 +14,7 @@ Architecture, scope, and extension boundaries: [architecture](./docs/architectur
 Migration and release baseline: [migrating to 0.2](./docs/migrating_to_0_2.md).
 Provider stream-fixture policy: [provider playback fixtures](./docs/provider_playback_fixtures.md).
 
-Google Gemini streaming TTS setup and offline validation:
+Provider setup and offline validation: [tts_flow_mimo](./packages/tts_flow_mimo/README.md) and
 [tts_flow_gemini](./packages/tts_flow_gemini/README.md).
 
 Run `flutter pub get` at the root. Pub fetches all seven stream_audio packages from the same pinned public Git revision over HTTPS. No sibling checkout is required. See the [standalone Flutter setup](packages/tts_flow_flutter/README.md). See the [playback migration plan](./docs/stream_audio_migration.md).
@@ -60,11 +60,11 @@ with `FLUTTER_STORAGE_BASE_URL=https://storage.flutter-io.cn fvm install`.
   secret is configured. It sends a short fixed text and checks that the audio
   stream is non-empty, complete, and in the expected format. Configure
   `MIMO_API_KEY` only when you intend to run the MiMo live check.
-- Git tag `v0.3.0` versions all four packages together. The Flutter adapter
-  pins stream_audio v0.1.0 by commit. See the [Git installation guide](packages/tts_flow_flutter/README.md).
+- Git tag `v0.3.1` versions all four packages together. The Flutter adapter
+  uses the stream_audio v0.1.0 tag. CI checks the resolved commit. See the [Git installation guide](packages/tts_flow_flutter/README.md).
   CI checks standalone consumers and builds the example in release mode on
   Android, iOS (unsigned), Windows and Linux. These builds do not test playback.
-- `Release validation` is available manually for every publishable package. A
+- `Release validation` is available manually for the Dart core. The three adapters currently use Git distribution. A
   pub.dev validation tag must identify exactly one package — for example
   `tts_flow_dart-v0.2.1` — and must match that package's `pubspec.yaml` version
   and top-level changelog entry before its publish dry-run begins.

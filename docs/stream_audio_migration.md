@@ -13,11 +13,11 @@
 
 - 应用接入、升级与取消语义见 [Flutter 适配包](../packages/tts_flow_flutter/README.md) 和 [迁移指南](migrating_to_0_2.md)。
 - 默认业务验收使用 `StreamAudioOutput()`，起播 60 ms、恢复 120 ms、解码容量 500 ms。第三段预取和提前解码均关闭。下文短队列对照不作为默认参数的验收结果。
-- 本地与 CI 均使用 HTTPS 和完整提交号 `224aa7637c1a295b755dbae0badfa3354249a4d1`。更新插件时同步修改 Flutter 适配包及示例的 Git ref。独立消费检查会核对插件七个包的来源和实际提交。
+- 主包使用 HTTPS 和标签 `v0.1.0`，Pub 将同仓库实现包的相对引用解析为完整提交号 `224aa7637c1a295b755dbae0badfa3354249a4d1`。更新时同步修改适配包、示例及消费检查中的标签和提交号。独立消费检查会核对插件七个包的来源和实际提交。
 
 ### 独立消费与本地联调
 
-- 在根目录执行 `flutter pub get` 后，`python3 -B tool/check_playback_consumers.py` 用临时应用检查本次工作树的纯 Dart 核心、独立播放器和 Flutter 适配包。已推送的提交可用 `--git-ref <tts_flow 完整提交号>` 从 GitHub 直接接入，CI 的 main 推送使用此模式。
+- 在根目录执行 `flutter pub get` 后，`python3 -B tool/check_playback_consumers.py` 用临时应用检查本次工作树的纯 Dart 核心、独立播放器、Flutter 适配包、纯 Dart 双引擎及 Flutter 组合接入。已推送的提交可用 `--git-ref <tts_flow 完整提交号>` 从 GitHub 直接接入，CI 的 main 推送使用此模式。
 - 本地联合开发可在未跟踪的 `pubspec_overrides.yaml` 中用 `dependency_overrides` 将七个插件包一起指向本地检出，结束后移除覆盖并重新运行 `flutter pub get`。固定版本验收使用无覆盖的工作区。
 - Python 验收工具优先读取 `STREAM_AUDIO_ROOT`，未设置时从 Pub 的包配置定位插件。需要额外编译原生探针或写入构建文件时，请设置 `STREAM_AUDIO_ROOT` 指向单独的可写插件工作树，避免修改 Pub 缓存。
 

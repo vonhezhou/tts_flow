@@ -1,6 +1,6 @@
 name: tts_flow_dart
 description: A clean, extensible TTS framework with pluggable engine and output.
-version: 0.3.0
+version: 0.3.1
 homepage: https://github.com/vonhezhou/tts_flow/tree/main/packages/tts_flow_dart
 resolution: workspace
 

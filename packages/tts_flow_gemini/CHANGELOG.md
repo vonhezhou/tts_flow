@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.1
+
+- Add `tts_flow.dart` to import the matching core API and adapter together.
+- Resolve tts_flow_dart from the same Git checkout as the engine, without a hosted dependency or an app override.
+
 ## 0.3.0
 
 - Reject non-mono audio and conflicting sample rates on every SSE audio part.

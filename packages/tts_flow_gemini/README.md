@@ -30,9 +30,20 @@ excluding the terminating blank line. A larger event fails the request with
 and preserves HTTP status classification. These limits do not bound transport
 buffers or total process memory.
 
+For Git installs, use the bundled core entry point. The engine and core resolve
+from one commit, without a separate hosted dependency or an override.
+
+```yaml
+dependencies:
+  tts_flow_gemini:
+    git:
+      url: https://github.com/vonhezhou/tts_flow.git
+      ref: v0.3.1
+      path: packages/tts_flow_gemini
+```
+
 ```dart
-import 'package:tts_flow_dart/tts_flow_dart.dart';
-import 'package:tts_flow_gemini/tts_flow_gemini.dart';
+import 'package:tts_flow_gemini/tts_flow.dart';
 
 Future<void> synthesize(String apiKey) async {
   final flow = TtsFlow(

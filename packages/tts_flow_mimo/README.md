@@ -2,18 +2,34 @@
 
 Optional Xiaomi MiMo V2.5 TTS adapter for `tts_flow_dart`.
 
-```dart
-import 'package:tts_flow_dart/tts_flow_dart.dart';
-import 'package:tts_flow_mimo/tts_flow_mimo.dart';
+For Git installs, use the bundled core entry point. The engine and core resolve
+from one commit, without a separate hosted dependency or an override.
 
-Future<void> main() async {
+```yaml
+dependencies:
+  tts_flow_mimo:
+    git:
+      url: https://github.com/vonhezhou/tts_flow.git
+      ref: v0.3.1
+      path: packages/tts_flow_mimo
+```
+
+```dart
+import 'package:tts_flow_mimo/tts_flow.dart';
+
+Future<void> synthesize(String apiKey) async {
   final flow = TtsFlow(
-    engine: MimoTtsEngine(apiKey: 'MIMO_API_KEY'),
+    engine: MimoTtsEngine(apiKey: apiKey),
     defaultOutput: WavFileOutput('speech.wav'),
   );
-  await flow.init();
-  flow.preferredFormat = TtsAudioFormat.pcm;
-  await flow.dispose();
+  try {
+    await flow.init();
+    flow.preferredFormat = TtsAudioFormat.pcm;
+    final request = flow.speak('你好，TtsFlow。');
+    await request.chunks.drain<void>();
+  } finally {
+    await flow.dispose();
+  }
 }
 ```
 

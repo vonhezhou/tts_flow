@@ -4,6 +4,8 @@ Flutter 3.47+ 和 Dart 3.13+。在工作区根目录运行 `flutter pub get` 即
 
 ### 独立项目接入
 
+下面以 MiMo 为例。使用 Gemini 时将 `tts_flow_mimo` 换成 `tts_flow_gemini`，同时替换包路径和引擎类。只使用自定义引擎时可省略服务商包。
+
 ```yaml
 dependencies:
   flutter:
@@ -11,11 +13,29 @@ dependencies:
   tts_flow_flutter:
     git:
       url: https://github.com/vonhezhou/tts_flow.git
-      ref: v0.3.0
+      ref: v0.3.1
       path: packages/tts_flow_flutter
+  tts_flow_mimo:
+    git:
+      url: https://github.com/vonhezhou/tts_flow.git
+      ref: v0.3.1
+      path: packages/tts_flow_mimo
 ```
 
-可使用仓库标签或对应的完整提交号并提交应用的 `pubspec.lock`。适配包通过同仓库相对引用取得同一次提交中的 `tts_flow_dart`。显式导入核心库的应用应使用相同 Git URL 和 ref 添加 `packages/tts_flow_dart`。如果其他引擎仍声明 hosted 核心版本，可在应用根目录用 `dependency_overrides` 将核心统一到同一个 Git 提交。
+```dart
+import 'package:tts_flow_flutter/tts_flow.dart';
+import 'package:tts_flow_mimo/tts_flow_mimo.dart';
+
+TtsFlow createReader(String apiKey) => TtsFlow(
+  engine: MimoTtsEngine(apiKey: apiKey),
+  defaultOutput: StreamAudioOutput(),
+);
+```
+
+- `tts_flow.dart` 已导出配套核心 API，不需要再声明 `tts_flow_dart` 或添加 `dependency_overrides`。原有 `tts_flow_flutter.dart` 仍只导出适配层。
+- 如果项目直接导入 `package:tts_flow_dart/tts_flow_dart.dart`，请对所有 tts_flow 包使用同一完整提交号。Pub 将仓库内相对依赖解析为 SHA，显式核心依赖使用标签会与 SHA 冲突。运行 `git ls-remote https://github.com/vonhezhou/tts_flow.git 'refs/tags/v0.3.1^{}'` 获取该标签的提交号。
+- 需要下文的 `AudioBufferLimits` 时，按 [stream_audio 接入示例](https://github.com/vonhezhou/stream_audio/tree/v0.1.0) 添加 `stream_audio`，使用相同的 HTTPS 地址和 `ref: v0.1.0`。提交应用的 `pubspec.lock`。
+- Android 最低 API 24，在线合成需在主清单声明 `android.permission.INTERNET`。iOS 最低 15，macOS 最低 12，沙盒应用需开启出站网络权限。
 
 ### Linux 构建
 
@@ -29,16 +49,17 @@ sudo apt install libpulse-dev libavcodec-dev libavutil-dev libswresample-dev \
 ### 播放
 
 ```dart
-final output = StreamAudioOutput();
-final flow = TtsFlow(engine: engine, defaultOutput: output);
+final flow = createReader(apiKey);
 await flow.init();
 final request = flow.speak('Hello');
-final terminal = request.events.last;
+final played = request.events.any(
+  (event) => event.type == TtsRequestEventType.requestPlaybackCompleted,
+);
 final result = await request.synthesisResult;
-final lastEvent = await terminal;
+final completed = await played;
 ```
 
-`result` 表示合成与写入的结果。`lastEvent.type` 为 `TtsRequestEventType.requestPlaybackCompleted` 才表示正常播完，停止和失败也会结束事件流。连续朗读时可先提交后继请求，避免每句等待前一句播放结束。output.playbackPositionEvents 提供请求进度。关闭页面时释放 Flow。暂停和恢复作用于整个播放序列，停止可以移除单个请求。
+`result` 表示合成与写入的结果。`completed` 为 `true` 才表示正常播完，停止和失败也会结束事件流。连续朗读时可先提交后继请求，避免每句等待前一句播放结束。output.playbackPositionEvents 提供请求进度。关闭页面时释放 Flow。暂停和恢复作用于整个播放序列，停止可以移除单个请求。
 
 默认起播水位 60 ms、恢复水位 120 ms、解码容量 500 ms。写入容量包含已提交但尚未播放的 PCM。独立 MP3、ADTS 和 Ogg Opus 请求可共享兼容的 PCM 输出。文件内的网络分块继续按顺序写入同一个请求。
 

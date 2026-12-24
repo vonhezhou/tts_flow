@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.1
+
+- Align Git package versions for external provider and Flutter consumers. No core API changes.
+
 ## 0.3.0
 
 - Add opt-in `TtsFlowConfig.openPcmPlaybackEarly` for fixed-format PCM on

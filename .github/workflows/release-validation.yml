@@ -11,15 +11,8 @@ permissions:
 jobs:
   publish-dry-run:
     if: github.event_name == 'workflow_dispatch'
-    name: Validate ${{ matrix.package }}
+    name: Validate tts_flow_dart
     runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        package:
-          - packages/tts_flow_dart
-          - packages/tts_flow_mimo
-          - packages/tts_flow_gemini
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2.23.0
@@ -28,7 +21,7 @@ jobs:
           cache: true
       - run: flutter pub get
       - run: dart pub publish --dry-run
-        working-directory: ${{ matrix.package }}
+        working-directory: packages/tts_flow_dart
 
   tagged-package:
     if: github.event_name == 'push'
@@ -46,11 +39,9 @@ jobs:
         run: |
           case "$RELEASE_TAG" in
             tts_flow_dart-v*) package=packages/tts_flow_dart ;;
-            tts_flow_flutter-v*)
-              echo "tts_flow_flutter uses a pinned Git stream_audio dependency and is not publishable" >&2
+            tts_flow_flutter-v*|tts_flow_mimo-v*|tts_flow_gemini-v*)
+              echo "Git-only package. Use a repository version tag instead." >&2
               exit 1 ;;
-            tts_flow_mimo-v*) package=packages/tts_flow_mimo ;;
-            tts_flow_gemini-v*) package=packages/tts_flow_gemini ;;
             *) echo "Unsupported release tag: $RELEASE_TAG" >&2; exit 1 ;;
           esac
           version="${RELEASE_TAG#$(basename "$package")-v}"

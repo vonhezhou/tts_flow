@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.1
+
+- Add `tts_flow.dart` to import the matching core API and adapter together.
+- Use the stream_audio v0.1.0 Git tag so apps can also depend on the plugin directly. CI verifies the resolved commit.
+
 ## 0.3.0
 
 - Replace `SpeakerOutput`, `SpeakerBackend` and the just_audio dependency with
