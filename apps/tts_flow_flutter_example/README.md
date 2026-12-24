@@ -10,6 +10,8 @@ below with `fvm` when your global SDK differs.
 
 ## 播放验证
 
+换机后可直接运行[移动端真机验收脚本](../../docs/mobile_acceptance.md)，采集默认预取、播放控制、故障恢复与缓存指标。
+
 换机时只需克隆 tts_flow。v0.4.0 通过 HTTPS 获取 stream_audio v0.2.0 及同一提交的各平台实现。移除旧的本地路径覆盖，在仓库根目录执行以下命令，最后一行按提示选择已连接设备。
 
 ```sh

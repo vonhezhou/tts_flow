@@ -73,6 +73,7 @@ void main() {
           }
           if (event.snapshot.state.name == 'paused') {
             data.putIfAbsent('paused', now);
+            data.putIfAbsent('pauseHead', () => pos);
           }
           if (pos > 0) {
             data.putIfAbsent('progress', now);
@@ -145,8 +146,23 @@ void main() {
         () => find.text('Reading paused.').evaluate().isNotEmpty,
         'paused',
       );
-      await tester.pump(const Duration(milliseconds: 80));
-      final frozen = first['position']!;
+      await until(() => first.containsKey('paused'), 'player paused');
+      // AudioTrack 暂停后仍可能补报最后一个混音周期，同状态快照间隔为 100 ms。
+      // 等位置稳定后再检查冻结，限制尾部推进量以避免把持续播放误判为暂停。
+      final initial = first['pauseHead']!;
+      var frozen = initial;
+      final stable = Stopwatch()..start();
+      await until(() {
+        expect(reader!.flow.isSessionPaused, isTrue);
+        final position = first['position']!;
+        expect(position, inInclusiveRange(frozen, initial + 100000));
+        if (position != frozen) {
+          frozen = position;
+          stable.reset();
+        }
+        return stable.elapsed >= const Duration(milliseconds: 300);
+      }, 'paused position settles');
+      actions['pauseTailUs'] = frozen - initial;
       actions['pausedPosition'] = frozen;
       await tester.pump(const Duration(milliseconds: 400));
       expect(first['position'], frozen);

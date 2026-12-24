@@ -2,6 +2,8 @@
 
 [Default playback acceptance results](docs/default_playback_acceptance.md)
 
+[Android and iOS device acceptance](docs/mobile_acceptance.md)
+
 `tts_flow` is an extensible online-TTS streaming framework for Dart and
 Flutter. It keeps provider audio encoded on the low-latency playback path
 whenever the target player supports that format.
