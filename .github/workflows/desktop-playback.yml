@@ -1,0 +1,82 @@
+name: Desktop playback
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  playback:
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - target: windows
+            runner: windows-2025
+          - target: linux
+            runner: ubuntu-24.04
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Install unzip for the Flutter SDK
+        if: runner.os == 'Windows'
+        run: choco install unzip -y --no-progress
+      - name: Set up isolated WinMM output
+        if: runner.os == 'Windows'
+        run: ./tool/ci_windows_audio.ps1
+      - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2
+        with:
+          flutter-version-file: .fvmrc
+          cache: true
+      - name: Install Linux audio and GTK headers
+        if: matrix.target == 'linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y clang cmake ninja-build pkg-config libgtk-3-dev \
+            libpulse-dev libavcodec-dev libavutil-dev libswresample-dev \
+            libopus-dev libopusfile-dev libogg-dev \
+            libgstreamer1.0-dev libgstreamer-plugins-base1.0-dev \
+            gstreamer1.0-plugins-good gstreamer1.0-libav pulseaudio pulseaudio-utils xvfb xauth
+          pulseaudio --start --exit-idle-time=-1
+          pactl load-module module-null-sink sink_name=sa1 rate=48000 channels=2
+          pactl set-default-sink sa1
+          echo PULSE_SINK=sa1 >> "$GITHUB_ENV"
+      - run: flutter pub get
+      - name: Copy pinned plugin workspace without modifying the Pub cache
+        id: ready
+        shell: bash
+        run: |
+          git clone --local --no-hardlinks "$(python tool/stream_audio_source.py | tr -d "\r")" audio-ci
+          test "$(git -C audio-ci rev-parse HEAD)" = "$(python -c 'from tool.check_playback_consumers import audio_revision; print(audio_revision())' | tr -d '\r')"
+          cd audio-ci
+          flutter pub get
+      - name: Stream audio sequences and PCM boundaries
+        working-directory: audio-ci/example
+        run: >-
+          ${{ runner.os == 'Linux' && 'xvfb-run -a' || '' }}
+          flutter test -d ${{ matrix.target }} -r expanded
+          integration_test/pcm_sequence_test.dart integration_test/decoded_sequence_test.dart integration_test/desktop_wave_test.dart
+      - name: PulseAudio monitor
+        if: ${{ !cancelled() && steps.ready.outcome == 'success' && runner.os == 'Linux' }}
+        working-directory: audio-ci/example
+        run: >-
+          ${{ runner.os == 'Linux' && 'xvfb-run -a' || '' }}
+          flutter test -d ${{ matrix.target }} -r expanded
+          integration_test/linux_monitor_test.dart
+      - name: Native MP3 conversion
+        if: ${{ !cancelled() && steps.ready.outcome == 'success' }}
+        working-directory: apps/tts_flow_flutter_example
+        run: >-
+          ${{ runner.os == 'Linux' && 'xvfb-run -a' || '' }}
+          flutter test -d ${{ matrix.target }} -r expanded
+          integration_test/decoder_regression_test.dart
+      - name: Playback controls and fragmented streams
+        if: ${{ !cancelled() && steps.ready.outcome == 'success' }}
+        working-directory: apps/tts_flow_flutter_example
+        run: >-
+          ${{ runner.os == 'Linux' && 'xvfb-run -a' || '' }}
+          flutter test -d ${{ matrix.target }} -r expanded
+          integration_test/playback_regression_test.dart integration_test/stream_audio_jitter_test.dart
