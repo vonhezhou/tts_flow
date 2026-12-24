@@ -1,8 +1,8 @@
 # Changelog
 
-## Unreleased
+## 0.4.0
 
-- Let StreamAudioOutput report short PCM prefetch capacity to the default synthesis policy. The pinned stream_audio v0.1.0 falls back to two outstanding requests.
+- Let StreamAudioOutput report short PCM prefetch capacity to the default synthesis policy. Use stream_audio v0.2.0 directly for adaptive PCM playback.
 
 ## 0.3.1
 

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.0
+
+- Align the Git distribution with tts_flow_dart 0.4.0.
+
 ## 0.3.1
 
 - Add `tts_flow.dart` to import the matching core API and adapter together.

@@ -10,7 +10,16 @@ below with `fvm` when your global SDK differs.
 
 ## 播放验证
 
-将包含 AudioSequence 的 stream_audio 仓库放在 tts_flow 旁边。参见[原生播放回归](../../docs/playback_regression.md)。
+换机时只需克隆 tts_flow。v0.4.0 通过 HTTPS 获取 stream_audio v0.2.0 及同一提交的各平台实现。移除旧的本地路径覆盖，在仓库根目录执行以下命令，最后一行按提示选择已连接设备。
+
+```sh
+flutter pub get
+cd apps/tts_flow_flutter_example
+flutter devices
+flutter run --dart-define=TTS_SOURCE=replay
+```
+
+Android 使用 JDK 17 验证。若 Flutter 默认选用 Java 25，Gradle 8.14 会报版本不兼容，请为 Gradle 指定 JDK 17。iOS 真机需要在 Xcode 的 Runner 目标中配置开发团队与签名。其他测试见[原生播放回归](../../docs/playback_regression.md)。
 
 ### 在应用里验收默认播放路径
 
@@ -107,7 +116,9 @@ flutter test --no-pub -d macos --dart-define=RUN_MIMO_LIVE=true integration_test
 
 ### Reader 连续朗读
 
-在已导出 `MIMO_API_KEY` 的 fish 中执行以下命令，进入 Reader，点击 Read passage。仅在启动时显式选择 MiMo 且有进程环境或构建参数密钥时启用在线 Reader。单独在 Speaker 中切换音源或保存密钥不会开启在线 Reader。
+手机不会自动继承电脑的 fish 环境变量。真机验收可在仓库外创建仅本机可读的 JSON 文件，设置 `TTS_SOURCE` 为 `mimo` 并填写 `MIMO_API_KEY`，从示例目录执行 `flutter run --dart-define-from-file=/absolute/path/to/mimo.json`。仅使用开发密钥，构建参数会进入应用，勿提交密钥文件或分发含密钥的安装包。
+
+在 macOS 桌面上，从已导出 `MIMO_API_KEY` 的 fish 中执行以下命令，进入 Reader，点击 Read passage。仅在启动时显式选择 MiMo 且有进程环境或构建参数密钥时启用在线 Reader。单独在 Speaker 中切换音源或保存密钥不会开启在线 Reader。
 
 ```fish
 flutter run -d macos --dart-define=TTS_SOURCE=mimo

@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.4.0
 
 - Use adaptive admission for short PCM on compatible outputs. Fixed backlog policies keep their configured limits.
 - Negotiate the actual sample rate, channel count, bit depth and encoding of fixed PCM sources.

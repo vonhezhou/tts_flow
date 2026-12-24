@@ -4,11 +4,6 @@ import 'dart:typed_data';
 import 'package:stream_audio/stream_audio.dart';
 import 'package:tts_flow_dart/tts_flow_dart.dart';
 
-// v0.1.0 没有余量查询。新版本同名实例方法优先，旧版保留双段准入。
-extension on AudioSequence {
-  bool canPrefetchPcm(PcmInput input) => false;
-}
-
 typedef _Playback = ({
   AudioSequence player,
   SequenceStream stream,
@@ -56,16 +51,11 @@ final class StreamAudioOutput
   /// 只有首块格式匹配才共享输出。此选项不改变合成准入策略。
   final bool prefetchDecoderAfterPcm;
   final AudioBufferLimits _buffers;
-  Future<AudioSequence> _createSequence() => _thirdPcm == null
-      ? AudioSequence.create(
-          buffers: _buffers,
-          prefetchDecoderAfterPcm: prefetchDecoderAfterPcm,
-        )
-      : AudioSequence.create(
-          buffers: _buffers,
-          prefetchThirdPcm: prefetchThirdPcm,
-          prefetchDecoderAfterPcm: prefetchDecoderAfterPcm,
-        );
+  Future<AudioSequence> _createSequence() => AudioSequence.create(
+    buffers: _buffers,
+    prefetchThirdPcm: _thirdPcm,
+    prefetchDecoderAfterPcm: prefetchDecoderAfterPcm,
+  );
   AudioSequence? _player;
   Future<void>? _initializing;
   Future<void>? _disposal;

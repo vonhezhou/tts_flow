@@ -10,7 +10,7 @@ dependencies:
   tts_flow_mimo:
     git:
       url: https://github.com/vonhezhou/tts_flow.git
-      ref: v0.3.1
+      ref: v0.4.0
       path: packages/tts_flow_mimo
 ```
 

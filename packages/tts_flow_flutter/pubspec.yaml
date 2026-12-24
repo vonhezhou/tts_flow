@@ -1,7 +1,7 @@
 name: tts_flow_flutter
 publish_to: none
 description: Flutter playback and explicit audio-conversion adapters for tts_flow.
-version: 0.3.1
+version: 0.4.0
 homepage: https://github.com/vonhezhou/tts_flow/tree/main/packages/tts_flow_flutter
 resolution: workspace
 
@@ -16,7 +16,7 @@ dependencies:
   stream_audio:
     git:
       url: https://github.com/vonhezhou/stream_audio.git
-      ref: v0.1.0
+      ref: v0.2.0
       path: packages/stream_audio
   # Git 使用者自动解析同一提交的核心包，无需另行覆盖尚未发布的 API。
   tts_flow_dart:
@@ -29,16 +29,16 @@ dev_dependencies:
   stream_audio_desktop:
     git:
       url: https://github.com/vonhezhou/stream_audio.git
-      ref: 224aa7637c1a295b755dbae0badfa3354249a4d1
+      ref: 743e3ec6bfaef1e9271682931c8e2aac34d0e5a1
       path: packages/stream_audio_desktop
   stream_audio_linux:
     git:
       url: https://github.com/vonhezhou/stream_audio.git
-      ref: 224aa7637c1a295b755dbae0badfa3354249a4d1
+      ref: 743e3ec6bfaef1e9271682931c8e2aac34d0e5a1
       path: packages/stream_audio_linux
   stream_audio_platform_interface:
     git:
       url: https://github.com/vonhezhou/stream_audio.git
-      ref: 224aa7637c1a295b755dbae0badfa3354249a4d1
+      ref: 743e3ec6bfaef1e9271682931c8e2aac34d0e5a1
       path: packages/stream_audio_platform_interface
   very_good_analysis: ^11.0.0

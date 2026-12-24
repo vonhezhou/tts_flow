@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.0
+
+- Deliver subsequent PCM packets promptly to reduce playback underruns.
+
 ## 0.3.1
 
 - Add `tts_flow.dart` to import the matching core API and adapter together.

@@ -1,6 +1,6 @@
 # tts_flow_flutter
 
-Flutter 3.47+ 和 Dart 3.13+。在工作区根目录运行 `flutter pub get` 即可，无需克隆相邻仓库或配置 SSH。插件及实现包固定使用 [stream_audio v0.1.0](https://github.com/vonhezhou/stream_audio/tree/224aa7637c1a295b755dbae0badfa3354249a4d1)。适配包当前通过 Git 分发，仍未开放 pub.dev 发布。
+Flutter 3.47+ 和 Dart 3.13+。在工作区根目录运行 `flutter pub get` 即可，无需克隆相邻仓库或配置 SSH。插件及实现包固定使用 [stream_audio v0.2.0](https://github.com/vonhezhou/stream_audio/tree/743e3ec6bfaef1e9271682931c8e2aac34d0e5a1)。适配包当前通过 Git 分发，仍未开放 pub.dev 发布。
 
 ### 独立项目接入
 
@@ -13,12 +13,12 @@ dependencies:
   tts_flow_flutter:
     git:
       url: https://github.com/vonhezhou/tts_flow.git
-      ref: v0.3.1
+      ref: v0.4.0
       path: packages/tts_flow_flutter
   tts_flow_mimo:
     git:
       url: https://github.com/vonhezhou/tts_flow.git
-      ref: v0.3.1
+      ref: v0.4.0
       path: packages/tts_flow_mimo
 ```
 
@@ -33,8 +33,8 @@ TtsFlow createReader(String apiKey) => TtsFlow(
 ```
 
 - `tts_flow.dart` 已导出配套核心 API，不需要再声明 `tts_flow_dart` 或添加 `dependency_overrides`。原有 `tts_flow_flutter.dart` 仍只导出适配层。
-- 如果项目直接导入 `package:tts_flow_dart/tts_flow_dart.dart`，请对所有 tts_flow 包使用同一完整提交号。Pub 将仓库内相对依赖解析为 SHA，显式核心依赖使用标签会与 SHA 冲突。运行 `git ls-remote https://github.com/vonhezhou/tts_flow.git 'refs/tags/v0.3.1^{}'` 获取该标签的提交号。
-- 需要下文的 `AudioBufferLimits` 时，按 [stream_audio 接入示例](https://github.com/vonhezhou/stream_audio/tree/v0.1.0) 添加 `stream_audio`，使用相同的 HTTPS 地址和 `ref: v0.1.0`。提交应用的 `pubspec.lock`。
+- 如果项目直接导入 `package:tts_flow_dart/tts_flow_dart.dart`，请对所有 tts_flow 包使用同一完整提交号。Pub 将仓库内相对依赖解析为 SHA，显式核心依赖使用标签会与 SHA 冲突。运行 `git ls-remote https://github.com/vonhezhou/tts_flow.git 'refs/tags/v0.4.0^{}'` 获取该标签的提交号。
+- 需要下文的 `AudioBufferLimits` 时，按 [stream_audio 接入示例](https://github.com/vonhezhou/stream_audio/tree/v0.2.0) 添加 `stream_audio`，使用相同的 HTTPS 地址和 `ref: v0.2.0`。提交应用的 `pubspec.lock`。
 - Android 最低 API 24，在线合成需在主清单声明 `android.permission.INTERNET`。iOS 最低 15，macOS 最低 12，沙盒应用需开启出站网络权限。
 
 ### Linux 构建
@@ -63,7 +63,7 @@ final completed = await played;
 
 默认起播水位 60 ms、恢复水位 120 ms、解码容量 500 ms。写入容量包含已提交但尚未播放的 PCM。独立 MP3、ADTS 和 Ogg Opus 请求可共享兼容的 PCM 输出。文件内的网络分块继续按顺序写入同一个请求。
 
-使用支持余量查询的 stream_audio 时，`StreamAudioOutput()` 与默认 TtsFlowConfig 自动为短 PCM 预取。同一输出的当前段剩余不足 60 ms、后续已封口内容也不足 60 ms 时，按设备上限逐条增加，最多六段。普通长句、压缩流和缺少查询能力的 v0.1.0 仍按两段合成。当前 Git 依赖锁定 v0.1.0，需要配套新版源码才能启用自适应。提前合成可能消耗网络额度，固定两条可设置 `TtsBoundedPlaybackBacklogPolicy(maxOutstandingPlaybackRequests: 2)`。
+使用支持余量查询的 stream_audio 时，`StreamAudioOutput()` 与默认 TtsFlowConfig 自动为短 PCM 预取。同一输出的当前段剩余不足 60 ms、后续已封口内容也不足 60 ms 时，按设备上限逐条增加，最多六段。普通长句和压缩流仍按两段合成。提前合成可能消耗网络额度，固定两条可设置 `TtsBoundedPlaybackBacklogPolicy(maxOutstandingPlaybackRequests: 2)`。
 
 下例固定三段。显式传入 `prefetchThirdPcm: false` 保留旧双段模式。
 

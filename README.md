@@ -60,8 +60,8 @@ with `FLUTTER_STORAGE_BASE_URL=https://storage.flutter-io.cn fvm install`.
   secret is configured. It sends a short fixed text and checks that the audio
   stream is non-empty, complete, and in the expected format. Configure
   `MIMO_API_KEY` only when you intend to run the MiMo live check.
-- Git tag `v0.3.1` versions all four packages together. The Flutter adapter
-  uses the stream_audio v0.1.0 tag. CI checks the resolved commit. See the [Git installation guide](packages/tts_flow_flutter/README.md).
+- Git tag `v0.4.0` versions all four packages together. The Flutter adapter
+  uses the stream_audio v0.2.0 tag. CI checks the resolved commit. See the [Git installation guide](packages/tts_flow_flutter/README.md).
   CI checks standalone consumers and builds the example in release mode on
   Android, iOS (unsigned), Windows and Linux. These builds do not test playback.
 - `Release validation` is available manually for the Dart core. The three adapters currently use Git distribution. A

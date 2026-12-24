@@ -22,8 +22,8 @@ PLUGINS = {
 
 
 AUDIO_URL = "https://github.com/vonhezhou/stream_audio.git"
-AUDIO_TAG = "v0.1.0"
-AUDIO_SHA = "224aa7637c1a295b755dbae0badfa3354249a4d1"
+AUDIO_TAG = "v0.2.0"
+AUDIO_SHA = "743e3ec6bfaef1e9271682931c8e2aac34d0e5a1"
 FLOW_URL = "https://github.com/vonhezhou/tts_flow.git"
 
 
