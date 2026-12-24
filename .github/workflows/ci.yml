@@ -21,7 +21,7 @@ jobs:
           cache: true
       - run: flutter pub get
       - run: dart run melos run check
-      - run: python3 -m pip install numpy==2.2.6
+      - run: python3 -m pip install --only-binary=:all: numpy==2.4.2
       - run: python3 -m unittest discover -s tool -p 'test_*.py'
       - name: Verify standalone consumers
         run: |
