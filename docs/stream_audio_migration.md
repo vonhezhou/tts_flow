@@ -13,7 +13,7 @@
 
 - 应用接入、升级与取消语义见 [Flutter 适配包](../packages/tts_flow_flutter/README.md) 和 [迁移指南](migrating_to_0_2.md)。
 - 默认业务验收使用 `StreamAudioOutput()`，起播 60 ms、恢复 120 ms、解码容量 500 ms。第三段预取和提前解码均关闭。下文短队列对照不作为默认参数的验收结果。
-- 本地与 CI 均使用 HTTPS 和完整提交号 `322bd05d54e9254fd6b5a657488cb8735bee3c22`。更新插件时同步修改 Flutter 适配包及示例的 Git ref。独立消费检查会核对插件七个包的来源和实际提交。
+- 本地与 CI 均使用 HTTPS 和完整提交号 `224aa7637c1a295b755dbae0badfa3354249a4d1`。更新插件时同步修改 Flutter 适配包及示例的 Git ref。独立消费检查会核对插件七个包的来源和实际提交。
 
 ### 独立消费与本地联调
 

@@ -1,6 +1,6 @@
 # tts_flow_flutter
 
-Flutter 3.47+ 和 Dart 3.13+。在工作区根目录运行 `flutter pub get` 即可，无需克隆相邻仓库或配置 SSH。插件及实现包固定使用 [stream_audio v0.1.0](https://github.com/vonhezhou/stream_audio/tree/322bd05d54e9254fd6b5a657488cb8735bee3c22)。适配包当前通过 Git 分发，仍未开放 pub.dev 发布。
+Flutter 3.47+ 和 Dart 3.13+。在工作区根目录运行 `flutter pub get` 即可，无需克隆相邻仓库或配置 SSH。插件及实现包固定使用 [stream_audio v0.1.0](https://github.com/vonhezhou/stream_audio/tree/224aa7637c1a295b755dbae0badfa3354249a4d1)。适配包当前通过 Git 分发，仍未开放 pub.dev 发布。
 
 ### 独立项目接入
 
