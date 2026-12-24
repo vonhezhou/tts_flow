@@ -1,10 +1,10 @@
 # Changelog
 
-## Unreleased
+## 0.3.0
 
 - Replace `SpeakerOutput`, `SpeakerBackend` and the just_audio dependency with
   `StreamAudioOutput` backed by `stream_audio.AudioSequence`.
-- Pin stream_audio to public Git commit `54bd194` and resolve the core from the same tts_flow checkout. Publishing to pub.dev remains disabled.
+- Pin stream_audio to public Git commit `322bd05` and resolve the core from the same tts_flow checkout. Publishing to pub.dev remains disabled.
 - Upgrade `audio_decoder` to 0.8.1; keep the complete-payload conversion API.
 - Add native MP3 decoding and 24/16 kHz PCM resampling regressions.
 - Upgrade development lint rules to `very_good_analysis` 11 (Dart 3.13 tooling).

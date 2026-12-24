@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.3.0
 
 - Add opt-in `TtsFlowConfig.openPcmPlaybackEarly` for fixed-format PCM on
   idle, controllable playback outputs.

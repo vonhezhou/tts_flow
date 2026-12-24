@@ -1,6 +1,6 @@
 name: tts_flow_gemini
 description: Gemini streaming text-to-speech adapter for tts_flow_dart.
-version: 0.2.0
+version: 0.3.0
 homepage: https://github.com/vonhezhou/tts_flow/tree/main/packages/tts_flow_gemini
 resolution: workspace
 
@@ -10,7 +10,7 @@ environment:
 dependencies:
   googleai_dart: ^13.1.0
   http: ^1.6.0
-  tts_flow_dart: ^0.2.0
+  tts_flow_dart: ^0.3.0
 
 dev_dependencies:
   lints: ^6.1.0

@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.3.0
 
 - Add opt-in `requireDone` and `bodyIdleTimeout` for detecting interrupted
   or stalled synthesis streams.

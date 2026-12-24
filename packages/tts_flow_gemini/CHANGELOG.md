@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.3.0
 
 - Reject non-mono audio and conflicting sample rates on every SSE audio part.
 

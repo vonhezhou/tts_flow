@@ -38,10 +38,10 @@ dependencies:
   cupertino_icons: ^2.0.0
   logging: ^1.3.0
   logging_appenders: ^2.0.0+1
-  tts_flow_dart: ^0.2.0
-  tts_flow_flutter: ^0.2.0
-  tts_flow_mimo: ^0.2.0
-  tts_flow_gemini: ^0.2.0
+  tts_flow_dart: ^0.3.0
+  tts_flow_flutter: ^0.3.0
+  tts_flow_mimo: ^0.3.0
+  tts_flow_gemini: ^0.3.0
   http: ^1.6.0
   path: ^1.9.1
   path_provider: ^2.1.6
@@ -57,7 +57,7 @@ dev_dependencies:
   stream_audio_platform_interface:
     git:
       url: https://github.com/vonhezhou/stream_audio.git
-      ref: 54bd1942ec37e1aa984730c22a8d1545ba001a24
+      ref: 322bd05d54e9254fd6b5a657488cb8735bee3c22
       path: packages/stream_audio_platform_interface
   flutter_test:
     sdk: flutter
