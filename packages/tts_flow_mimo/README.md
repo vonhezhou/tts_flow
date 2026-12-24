@@ -38,9 +38,11 @@ The adapter uses `https://api.xiaomimimo.com/v1/chat/completions` with
 
 When the first SSE audio event contains at least two complete PCM16 samples
 and no partial sample, the adapter immediately emits all but its last sample.
-The retained sample can carry the final marker for a one-event response.
-Subsequent events keep one-event lookahead. Concatenate chunks in order and
-use `isLastChunk` for completion. Chunk boundaries can differ from SSE events.
+For PCM16 events aligned to complete samples, each subsequent event releases
+the previous sample and all but its own last sample in one chunk. The adapter
+retains just one sample for the final marker, so the second packet can play
+before the third arrives. Concatenate chunks in order and use `isLastChunk`
+for completion. Chunk boundaries can differ from SSE events.
 
 For client-side measurements, set `engine.onStage` before starting synthesis.
 The synchronous observer receives the request key and a `MimoStage` enum.

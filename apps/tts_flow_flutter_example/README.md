@@ -113,6 +113,8 @@ flutter test --no-pub -d macos --dart-define=RUN_MIMO_LIVE=true integration_test
 flutter run -d macos --dart-define=TTS_SOURCE=mimo
 ```
 
+在线 MiMo Reader 提前打开 PCM 输出，起播水位为 160 ms，其他音源沿用默认值。MiMo 常见首包为 7,680 字节，适配器保留最后一个采样后可播 7,678 字节，略低于该水位。第二包写入后即可起播，较短的完整句子在封口后直接起播。水位按可用音频长度判断，不额外设置定时器。第二包迟到会增加首句等待，避免在首包耗尽时中断。后续长时间断流仍可能缓冲。
+
 在线 Reader 按句向 MiMo 提交固定中文短文。每句对应一个请求，根据播放位置高亮当前句。离线演示仍将相邻短句合并，并使用示例引擎提供的句子时间。两种模式都最多保留两个未结束的朗读请求，播放完成后补入下一段。停止或重读会丢弃旧计划。正文仍在内存中。请求按需生成，不预先复制所有请求文本。
 
 正文超过 512 个 UTF-16 码元时，Reader 使用高 220 个逻辑像素的滚动区域展示当前句和后文，最多 6 个片段，通常不超过 512 个码元。切句后窗口从高亮句开始，长句可在窗口内滚动查看。停止时保留有进度的句子作为预览起点。该窗口用于跟读，不提供全文自由翻页。
@@ -150,7 +152,7 @@ flutter test --no-pub -d macos integration_test/reader_recovery_test.dart -r exp
 flutter test --no-pub -d macos --dart-define=RUN_MIMO_LIVE=true integration_test/reader_recovery_test.dart -r expanded
 ```
 
-分段验收使用相同的 Reader 页面和默认播放参数，传入五段共 18 句固定中文，覆盖 16 条缓存上限。第一条命令使用本地 HTTP 响应，在预取第三段首句时模拟断流。第二条会发送真实 MiMo 请求，预期首读 18 次，跨段回读 0 次，重读开头 2 次。正常启动仍显示三句短文。
+分段验收使用相同的 Reader 页面和上述 MiMo 播放参数，传入五段共 18 句固定中文，覆盖 16 条缓存上限。第一条命令使用本地 HTTP 响应，在预取第三段首句时模拟断流。第二条会发送真实 MiMo 请求，预期首读 18 次，跨段回读 0 次，重读开头 2 次。正常启动仍显示三句短文。
 
 ```fish
 flutter test --no-pub -d macos integration_test/reader_long_test.dart -r expanded

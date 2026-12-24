@@ -52,13 +52,13 @@ dependencies:
     git:
       url: https://github.com/vonhezhou/dart_edge_tts.git
       ref: 50bdd7d84bc230b545f2c04a8df3778d3d873b10
-
-dev_dependencies:
   stream_audio_platform_interface:
     git:
       url: https://github.com/vonhezhou/stream_audio.git
       ref: 224aa7637c1a295b755dbae0badfa3354249a4d1
       path: packages/stream_audio_platform_interface
+
+dev_dependencies:
   flutter_test:
     sdk: flutter
   integration_test:

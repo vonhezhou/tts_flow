@@ -167,6 +167,53 @@ void main() {
     });
   }
 
+  test('每个 PCM16 包到达就交付可播内容，无需等待下一包或 DONE', () async {
+    final body = StreamController<List<int>>();
+    final engine = MimoTtsEngine(
+      apiKey: 'fake',
+      requireDone: true,
+      httpClient: MockClient.streaming(
+        (_, _) async => http.StreamedResponse(body.stream, 200),
+      ),
+    );
+    final chunks = StreamIterator(
+      engine
+          .synthesize(
+            const TtsRequest(requestKey: 'jitter', text: 'test'),
+            SynthesisControl(),
+            _pcm,
+          )
+          .cast<TtsAudioChunk>(),
+    );
+    addTearDown(() async {
+      await chunks.cancel();
+      await body.close();
+      await engine.dispose();
+    });
+    final pcm = <int>[];
+    for (final length in [7680, 15360, 2, 7680]) {
+      final packet = List.generate(length, (i) => (pcm.length + i) % 251);
+      final offset = pcm.isEmpty ? 0 : pcm.length - 2;
+      pcm.addAll(packet);
+      final data = base64Encode(packet);
+      body.add(
+        utf8.encode(
+          'data: {"choices":[{"delta":{"audio":{"data":"$data"}}}]}\n\n',
+        ),
+      );
+      expect(await chunks.moveNext(), isTrue);
+      final chunk = chunks.current;
+      expect(chunk.isLastChunk, isFalse);
+      expect(chunk.bytes.length, pcm.length - 2 - offset);
+      expect(chunk.bytes, pcm.sublist(offset, pcm.length - 2));
+    }
+    body.add(utf8.encode('data: [DONE]\n\n'));
+    expect(await chunks.moveNext(), isTrue);
+    expect(chunks.current.bytes, pcm.sublist(pcm.length - 2));
+    expect(chunks.current.isLastChunk, isTrue);
+    expect(await chunks.moveNext(), isFalse);
+  });
+
   for (final status in [200, 401]) {
     test('bounded response $status stops reading and allows reuse', () async {
       var reads = 0;

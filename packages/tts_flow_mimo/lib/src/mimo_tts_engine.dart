@@ -163,18 +163,19 @@ class MimoTtsEngine with TtsEngineDefaults implements TtsEngine {
       await for (final audio in decoded) {
         if (control.isCanceled) return;
         if (pending == null) _mark(request.requestKey, MimoStage.firstPcm);
-        // 首个完整的多采样 PCM16 包立即起播，保留最后一个采样标记单包结束。
-        // 后续沿用整包前瞻，避免每包都拆分或复制音频。
-        if (pending == null && audio.length >= 4 && audio.length.isEven) {
+        // 每包只留下一个 PCM16 采样承载结束标记。整包等下一事件会耗尽首包。
+        // 首包直接用视图，后续把上次尾样和本包前缀合成一次写入。
+        if (audio.length >= 4 &&
+            audio.length.isEven &&
+            (pending == null || pending.length == 2)) {
           final split = audio.length - 2;
-          pending = Uint8List.sublistView(audio, split);
-          yield _chunk(
-            request,
-            resolvedFormat,
-            sequence++,
-            Uint8List.sublistView(audio, 0, split),
-            false,
-          );
+          final playable = pending == null
+              ? Uint8List.sublistView(audio, 0, split)
+              : (Uint8List(audio.length)
+                  ..setRange(0, 2, pending)
+                  ..setRange(2, audio.length, audio));
+          pending = audio.sublist(split);
+          yield _chunk(request, resolvedFormat, sequence++, playable, false);
           if (control.isCanceled) return;
           continue;
         }

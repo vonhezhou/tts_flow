@@ -1,6 +1,8 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:stream_audio_platform_interface/stream_audio_platform_interface.dart'
+    show AudioBufferLimits;
 import 'package:tts_flow_dart/tts_flow_dart.dart';
 import 'package:tts_flow_flutter/tts_flow_flutter.dart';
 
@@ -48,7 +50,13 @@ class _ReaderDemoPageState extends State<ReaderDemoPage> {
   String get _passage =>
       _chapter?.text ?? (_online ? widget.mimoPassage : _demoPassage);
 
-  final StreamAudioOutput _backend = StreamAudioOutput();
+  // MiMo 的 160 ms 首包会留一个采样作结束标记，等后续 PCM 或封口再起播。
+  // 水位按可播时长判断，首包较大或音频已预取时仍可直接播放。
+  late final _backend = StreamAudioOutput(
+    buffers: _online
+        ? AudioBufferLimits(startupWatermark: const Duration(milliseconds: 160))
+        : null,
+  );
   TtsFlow? _flow;
   ReadingSession? _readingSession;
   var _reading = false;
