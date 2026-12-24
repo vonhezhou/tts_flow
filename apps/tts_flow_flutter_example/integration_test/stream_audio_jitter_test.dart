@@ -7,11 +7,14 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
 
 import 'package:http/http.dart' as http;
+import 'package:stream_audio_platform_interface/stream_audio_platform_interface.dart'
+    show AudioException;
 import 'package:tts_flow_gemini/tts_flow_gemini.dart';
 import 'package:tts_flow_dart/tts_flow_dart.dart';
 import 'package:tts_flow_flutter/tts_flow_flutter.dart';
 
 import 'support/playback_test_host.dart';
+
 import 'package:tts_flow_flutter_example/provider_playback_fixture.dart';
 
 const _sampleAudioAsset = 'assets/audio/test_audio_yanfei.wav';
@@ -61,11 +64,7 @@ void main() {
         final fixture = await ProviderPlaybackFixture.load(
           manifestAsset: 'assets/fixtures/$provider/invalid/manifest.json',
         );
-        final result = await _runReplay(
-          engine: ProviderPlaybackFixtureEngine(fixture),
-        );
-        expect(result.playbackFailedEvents, hasLength(1));
-        expect(result.playbackCompletedEvents, isEmpty);
+        await _expectCorruptInput(fixture);
       }, timeout: const Timeout(Duration(seconds: 30)));
     }
   });
@@ -110,6 +109,7 @@ void main() {
           final fixture = await ProviderPlaybackFixture.load(
             manifestAsset: 'assets/fixtures/$provider/$kind/manifest.json',
           );
+          if (kind == 'invalid') return _expectCorruptInput(fixture);
           if (kind == 'jitter' && provider.startsWith('derived_')) {
             // 两个独立文件各有自己的编码头和尾部，仍按清单延迟供应第二段。
             await _replayPlaylist(fixture);
@@ -129,42 +129,37 @@ void main() {
                   : null,
             ),
           );
-          if (kind == 'invalid') {
-            expect(result.playbackFailedEvents, hasLength(1));
-            expect(result.playbackCompletedEvents, isEmpty);
-          } else {
+          expect(
+            result.playbackFailedEvents,
+            isEmpty,
+            reason: _describeRequestFailures(result.playbackFailedEvents)
+                .join('; '),
+          );
+          expect(result.playbackCompletedEvents, hasLength(1));
+          if (provider == 'edge_mp3') {
+            // 防止只播放前几个分片便误报整句完成。
             expect(
-              result.playbackFailedEvents,
-              isEmpty,
-              reason: _describeRequestFailures(result.playbackFailedEvents)
-                  .join('; '),
+              result
+                  .playbackCompletedEvents
+                  .single
+                  .playedDuration
+                  ?.inMilliseconds,
+              inInclusiveRange(7500, 8100),
             );
-            expect(result.playbackCompletedEvents, hasLength(1));
-            if (provider == 'edge_mp3') {
-              // 防止只播放前几个分片便误报整句完成。
-              expect(
-                result
-                    .playbackCompletedEvents
-                    .single
-                    .playedDuration
-                    ?.inMilliseconds,
-                inInclusiveRange(7500, 8100),
-              );
-            }
-            for (final waiting in result.waitingEvents) {
-              expect(waiting.requestKey, result.requestKey);
-            }
-            if (edgeGap) {
-              // 首包仅含 120 ms，部分解码器需要第二包才能起播。
-              expect(playingBeforeSecond, isNotNull);
-              expect(playing.isCompleted, isTrue);
-              debugPrint(
-                'EDGE_GAP playingBeforeSecond=$playingBeforeSecond waits=${result.waitingEvents.length}',
-              );
-            }
-            if (kind == 'jitter' && playingBeforeSecond != false) {
-              expect(result.waitingEvents, isNotEmpty);
-            }
+          }
+          for (final waiting in result.waitingEvents) {
+            expect(waiting.requestKey, result.requestKey);
+          }
+          if (edgeGap) {
+            // 首包仅含 120 ms，部分解码器需要第二包才能起播。
+            expect(playingBeforeSecond, isNotNull);
+            expect(playing.isCompleted, isTrue);
+            debugPrint(
+              'EDGE_GAP playingBeforeSecond=$playingBeforeSecond waits=${result.waitingEvents.length}',
+            );
+          }
+          if (kind == 'jitter' && playingBeforeSecond != false) {
+            expect(result.waitingEvents, isNotEmpty);
           }
         }, timeout: const Timeout(Duration(seconds: 30)));
       }
@@ -258,17 +253,13 @@ void main() {
         final fixture = await ProviderPlaybackFixture.load(
           manifestAsset: 'assets/fixtures/synthetic_mp3/$kind/manifest.json',
         );
+        if (kind == 'invalid') return _expectCorruptInput(fixture);
         final result = await _runReplay(
           engine: ProviderPlaybackFixtureEngine(fixture),
         );
-        if (kind == 'invalid') {
-          expect(result.playbackFailedEvents, hasLength(1));
-          expect(result.playbackCompletedEvents, isEmpty);
-        } else {
-          expect(result.playbackFailedEvents, isEmpty);
-          expect(result.playbackCompletedEvents, hasLength(1));
-          expect(result.waitingEvents, kind == 'jitter' ? isNotEmpty : isEmpty);
-        }
+        expect(result.playbackFailedEvents, isEmpty);
+        expect(result.playbackCompletedEvents, hasLength(1));
+        expect(result.waitingEvents, kind == 'jitter' ? isNotEmpty : isEmpty);
       }, timeout: const Timeout(Duration(seconds: 30)));
     }
   });
@@ -412,6 +403,53 @@ Future<void> _replayPlaylist(ProviderPlaybackFixture fixture) async {
     events.last.playedDuration?.inMilliseconds,
     inInclusiveRange(1720, 1720 + padding),
   );
+}
+
+// 写入阶段识别的坏帧会使请求失败。封口后识别的坏帧只使播放失败。
+// 等请求事件流关闭后核对唯一终态，避免在首个错误到达时漏掉重复通知。
+Future<void> _expectCorruptInput(ProviderPlaybackFixture fixture) async {
+  final service = TtsFlow(
+    engine: ProviderPlaybackFixtureEngine(fixture),
+    defaultOutput: StreamAudioOutput(),
+  );
+  try {
+    await service.init();
+    final request = service.speak('corrupt fixture');
+    final events = request.events.toList();
+    TtsError? writeError;
+    try {
+      await request.chunks.drain<void>();
+    } on TtsError catch (error) {
+      writeError = error;
+    }
+    final terminal = (await events)
+        .where(
+          (event) =>
+              event.type == TtsRequestEventType.requestSynthesisFailed ||
+              event.type == TtsRequestEventType.requestPlaybackFailed ||
+              event.type == TtsRequestEventType.requestPlaybackCompleted,
+        )
+        .single;
+    expect(terminal.requestKey, request.requestKey);
+    if (writeError != null) {
+      expect(terminal.type, TtsRequestEventType.requestSynthesisFailed);
+      expect(terminal.error, same(writeError));
+      expect(writeError.code, TtsErrorCode.outputWriteFailed);
+      expect(
+        writeError.cause,
+        isA<AudioException>().having(
+          (cause) => cause.code,
+          'code',
+          'malformedInput',
+        ),
+      );
+    } else {
+      expect(terminal.type, TtsRequestEventType.requestPlaybackFailed);
+      expect(terminal.error?.code, TtsErrorCode.outputPlaybackFailed);
+    }
+  } finally {
+    await service.dispose();
+  }
 }
 
 Future<_ReplayResult> _runReplay({

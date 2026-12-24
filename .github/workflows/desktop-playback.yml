@@ -41,6 +41,7 @@ jobs:
             libgstreamer1.0-dev libgstreamer-plugins-base1.0-dev \
             gstreamer1.0-plugins-good gstreamer1.0-libav pulseaudio pulseaudio-utils xvfb xauth
           pulseaudio --start --exit-idle-time=-1
+          pactl unload-module module-suspend-on-idle
           pactl load-module module-null-sink sink_name=sa1 rate=48000 channels=2
           pactl set-default-sink sa1
           echo PULSE_SINK=sa1 >> "$GITHUB_ENV"
@@ -62,6 +63,12 @@ jobs:
             ${{ runner.os == 'Linux' && 'xvfb-run -a' || '' }} flutter test -d ${{ matrix.target }} -r expanded "integration_test/${1}_test.dart" || failed=1
             echo "::endgroup::"
           }
+          if [[ "$RUNNER_OS" == Linux ]]; then
+            # 让虚拟设备持续按 10 ms 节拍工作，避免冷启动吞掉供给中断。
+            parec --device=sa1.monitor --rate=48000 --channels=2 --latency-msec=10 >/dev/null &
+            monitor=$!
+            trap 'kill "$monitor"' EXIT
+          fi
           cd audio-ci/example
           run_suite pcm_sequence
           run_suite decoded_sequence
@@ -71,4 +78,5 @@ jobs:
           run_suite decoder_regression
           run_suite playback_regression
           run_suite stream_audio_jitter
+          if [[ "$RUNNER_OS" == Linux ]]; then kill -0 "$monitor"; fi
           exit "$failed"
